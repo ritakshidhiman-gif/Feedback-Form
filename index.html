@@ -1,0 +1,3155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Feedback — 5-Point Skill & Presentation Rating</title>
+  <style>
+    /* =====================================================================
+       DESIGN TOKENS & BASE RESET (WHITE + SOFT INDIGO THEME)
+       ===================================================================== */
+    :root {
+      --bg-page: #f4f6fc;
+      --bg-card: #ffffff;
+      --bg-soft: #eef2ff;
+      --bg-soft-hover: #e0e7ff;
+      --text-main: #0f172a;
+      --text-sub: #475569;
+      --text-muted: #64748b;
+      --border-subtle: #e2e8f0;
+      --border-indigo: #c7d2fe;
+      --accent: #4f46e5;
+      --accent-hover: #4338ca;
+      --accent-deep: #312e81;
+      --success-bg: #ecfdf5;
+      --success-border: #a7f3d0;
+      --success-text: #065f46;
+      --danger-bg: #fef2f2;
+      --danger-border: #fecaca;
+      --danger-text: #b91c1c;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-pill: 999px;
+      --shadow-card: 0 2px 12px rgba(15, 23, 42, 0.05);
+      --shadow-btn: 0 4px 12px rgba(79, 70, 229, 0.22);
+      --shadow-modal: 0 24px 56px rgba(15, 23, 42, 0.25);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    svg.icon-sm {
+      width: 16px;
+      height: 16px;
+      min-width: 16px;
+      min-height: 16px;
+      max-width: 20px;
+      max-height: 20px;
+      display: inline-block;
+      vertical-align: middle;
+      flex-shrink: 0;
+    }
+
+    /* =====================================================================
+       TOP HEADER
+       ===================================================================== */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-indigo);
+    }
+
+    .top-header-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand-block {
+      min-width: 0;
+      flex: 1 1 210px;
+    }
+
+    #brandTitle {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      color: var(--text-main);
+      line-height: 1.25;
+      word-break: break-word;
+    }
+
+    .brand-subtitle {
+      margin: 2px 0 0;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 15px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-indigo);
+      background: var(--bg-soft);
+      color: var(--accent-deep);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .nav-pill-btn:hover {
+      background: var(--bg-soft-hover);
+    }
+
+    .nav-pill-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+      box-shadow: var(--shadow-btn);
+    }
+
+    .admin-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 15px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-indigo);
+      background: #ffffff;
+      color: var(--accent);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .admin-pill-btn:hover {
+      background: var(--bg-soft);
+    }
+
+    .admin-pill-btn.unlocked {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success-text);
+    }
+
+    /* =====================================================================
+       MAIN CONTAINER, CARDS & BANNERS
+       ===================================================================== */
+    .main-container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 18px 14px 56px;
+    }
+
+    @media (min-width: 640px) {
+      .main-container {
+        padding: 24px 20px 68px;
+      }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 18px 16px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .card {
+        padding: 22px 24px;
+        margin-bottom: 18px;
+      }
+    }
+
+    .card-heading {
+      margin: 0 0 4px;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .card-desc {
+      margin: 0 0 16px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .toast-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid transparent;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .toast-banner.show {
+      display: flex;
+    }
+
+    .toast-banner.success {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success-text);
+    }
+
+    .toast-banner.error {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger-text);
+    }
+
+    .toast-banner.info {
+      background: var(--bg-soft);
+      border-color: var(--border-indigo);
+      color: var(--accent-deep);
+    }
+
+    .toast-close-btn {
+      background: none;
+      border: none;
+      color: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    /* =====================================================================
+       FORM CONTROLS & TIME UTILITIES
+       ===================================================================== */
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 600px) {
+      .form-grid-2 {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .form-grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 720px) {
+      .form-grid-3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .field-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .req-star {
+      color: #dc2626;
+      margin-left: 2px;
+    }
+
+    .text-input,
+    .textarea-input,
+    .select-input {
+      width: 100%;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--text-main);
+      background: #f8faff;
+      border: 1px solid #cbd5e1;
+      border-radius: var(--radius-md);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    }
+
+    .text-input:focus,
+    .textarea-input:focus,
+    .select-input:focus {
+      outline: none;
+      background: #ffffff;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14);
+    }
+
+    .text-input.error-field {
+      border-color: #dc2626;
+      background: #fef2f2;
+    }
+
+    .field-error-msg {
+      display: none;
+      margin-top: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--danger-text);
+    }
+
+    .field-error-msg.show {
+      display: block;
+    }
+
+    .time-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .mini-btn {
+      padding: 6px 12px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--bg-soft);
+      border: 1px solid var(--border-indigo);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .mini-btn:hover {
+      background: var(--bg-soft-hover);
+    }
+
+    .checkbox-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-sub);
+      cursor: pointer;
+    }
+
+    /* =====================================================================
+       LIVE AUTO-CALCULATED OVERALL RATING BANNER
+       ===================================================================== */
+    .overall-banner {
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%);
+      border: 1px solid var(--border-indigo);
+      margin-bottom: 18px;
+    }
+
+    .overall-banner-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .overall-pill {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .overall-banner-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .overall-banner-meta {
+      margin: 3px 0 0;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-sub);
+    }
+
+    .overall-score-display {
+      text-align: right;
+    }
+
+    .overall-score-num {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1.05;
+    }
+
+    .overall-score-denom {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-sub);
+    }
+
+    .progress-track {
+      margin-top: 12px;
+      height: 8px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--border-indigo);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      border-radius: var(--radius-pill);
+      transition: width 0.2s ease;
+    }
+
+    /* =====================================================================
+       5 ALWAYS-VISIBLE RATING QUESTIONS (1 TO 5 WITH LABELS)
+       ===================================================================== */
+    #questionsContainer {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .question-box {
+      background: #f8faff;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .question-box.rated {
+      background: #ffffff;
+      border-color: var(--border-indigo);
+    }
+
+    .question-box.invalid-box {
+      border-color: #dc2626;
+      background: #fef2f2;
+    }
+
+    .question-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .question-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .question-num-badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-soft);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .question-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .question-desc {
+      margin: 4px 0 0;
+      font-size: 12px;
+      color: var(--text-sub);
+    }
+
+    .question-status-pill {
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      background: #e2e8f0;
+      color: var(--text-sub);
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .question-status-pill.active {
+      background: var(--bg-soft);
+      color: var(--accent);
+    }
+
+    .rating-btn-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 7px;
+    }
+
+    .rating-choice-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      min-height: 54px;
+      padding: 7px 4px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--text-main);
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .rating-choice-btn:hover {
+      border-color: var(--accent);
+      background: var(--bg-soft);
+    }
+
+    .rating-choice-btn.selected {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(79, 70, 229, 0.24);
+    }
+
+    .choice-number {
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .choice-label {
+      font-size: 10px;
+      font-weight: 600;
+      line-height: 1.15;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .rating-choice-btn.selected .choice-label {
+      color: #e0e7ff;
+    }
+
+    @media (max-width: 420px) {
+      .rating-btn-row {
+        gap: 5px;
+      }
+
+      .rating-choice-btn {
+        padding: 7px 2px;
+        min-height: 56px;
+      }
+
+      .choice-label {
+        font-size: 9px;
+      }
+    }
+
+    /* =====================================================================
+       ACTION BUTTONS & CONFIRMATION CARD
+       ===================================================================== */
+    .submit-row {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 8px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--shadow-btn);
+      transition: background-color 0.15s ease;
+    }
+
+    @media (min-width: 600px) {
+      .btn-primary {
+        width: auto;
+        min-width: 195px;
+      }
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      background: #f8fafc;
+    }
+
+    .btn-danger {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--danger-border);
+      background: var(--danger-bg);
+      color: var(--danger-text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-danger:hover {
+      background: #fee2e2;
+    }
+
+    .btn-danger.armed {
+      background: #dc2626;
+      border-color: #dc2626;
+      color: #ffffff;
+    }
+
+    /* =====================================================================
+       ACTIVE PRESENTATION BANNER & ADMIN SESSION MANAGER
+       ===================================================================== */
+    .active-session-banner {
+      background: linear-gradient(135deg, #eef2ff 0%, #f8faff 100%);
+      border: 1px solid var(--border-indigo);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .active-session-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .session-live-badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .session-presenter-heading {
+      margin: 6px 0 2px;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .session-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px 14px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-indigo);
+      font-size: 13px;
+    }
+
+    @media (min-width: 640px) {
+      .session-meta-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .session-meta-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .session-meta-val {
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .schedule-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .schedule-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: #f8faff;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .schedule-item.is-active {
+      background: #eef2ff;
+      border-color: var(--accent);
+    }
+
+    .schedule-item-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .schedule-item-sub {
+      margin: 3px 0 0;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-sub);
+    }
+
+    .schedule-item-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .status-chip {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      font-size: 11px;
+      font-weight: 800;
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .confirmation-panel {
+      display: none;
+      margin-top: 18px;
+      padding: 18px;
+      border-radius: var(--radius-lg);
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+      color: var(--success-text);
+    }
+
+    .confirmation-panel.show {
+      display: block;
+    }
+
+    .confirmation-header-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .confirmation-title {
+      margin: 0 0 3px;
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .confirmation-sub {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .confirmation-sheet {
+      background: #ffffff;
+      border: 1px solid #d1fae5;
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      color: var(--text-main);
+      font-size: 13px;
+    }
+
+    .confirmation-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 5px 0;
+    }
+
+    .confirmation-item.total-row {
+      border-top: 1px solid #e2e8f0;
+      margin-top: 6px;
+      padding-top: 8px;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    /* =====================================================================
+       ADMIN LOGIN MODAL
+       ===================================================================== */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(15, 23, 42, 0.56);
+      backdrop-filter: blur(3px);
+      padding: 16px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 420px;
+      background: #ffffff;
+      border: 1px solid var(--border-indigo);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-modal);
+    }
+
+    .modal-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .modal-caption {
+      margin: 3px 0 0;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .modal-close-x {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+      background: #f8fafc;
+      color: var(--text-sub);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .password-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .password-row .text-input {
+      flex: 1;
+    }
+
+    .modal-footer-btns {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    /* =====================================================================
+       VIEW SWITCHING, ADMIN KPI CARDS & ON-PAGE EXCEL GRID
+       ===================================================================== */
+    .page-view {
+      display: none;
+    }
+
+    .page-view.active {
+      display: block;
+    }
+
+    .admin-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      background: var(--bg-soft);
+      border: 1px solid var(--border-indigo);
+      color: var(--accent-deep);
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    @media (min-width: 720px) {
+      .kpi-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .kpi-card {
+      background: #ffffff;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .kpi-label {
+      margin: 0;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+
+    .kpi-value {
+      margin: 6px 0 2px;
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1.15;
+    }
+
+    .kpi-sub {
+      margin: 0;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-sub);
+    }
+
+    .excel-toolbar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .excel-toolbar .select-input {
+      width: auto;
+      min-width: 155px;
+      padding: 9px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      background: #ffffff;
+    }
+
+    .excel-shell {
+      border: 1px solid #cbd5e1;
+      border-radius: var(--radius-md);
+      background: #ffffff;
+      overflow: hidden;
+    }
+
+    .formula-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      background: #f8faff;
+      border-bottom: 1px solid #cbd5e1;
+    }
+
+    .cell-coord-badge {
+      min-width: 44px;
+      padding: 5px 8px;
+      border-radius: 6px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent-deep);
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .fx-label {
+      font-size: 12px;
+      font-style: italic;
+      font-weight: 800;
+      color: var(--accent);
+      padding: 0 2px;
+      flex-shrink: 0;
+    }
+
+    .formula-bar-input {
+      flex: 1;
+      min-width: 0;
+      padding: 5px 10px;
+      border-radius: 6px;
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .formula-bar-input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .grid-scroll-wrap {
+      width: 100%;
+      overflow-x: auto;
+      max-height: 540px;
+      overflow-y: auto;
+    }
+
+    table.spreadsheet-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 1380px;
+      font-size: 12px;
+      color: var(--text-main);
+    }
+
+    table.spreadsheet-table thead th.alpha-col-th {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: #eef2ff;
+      color: var(--accent-deep);
+      font-weight: 800;
+      text-align: center;
+      padding: 6px 8px;
+      border: 1px solid #cbd5e1;
+      font-size: 11px;
+    }
+
+    table.spreadsheet-table thead th.field-col-th {
+      position: sticky;
+      top: 27px;
+      z-index: 4;
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 700;
+      text-align: left;
+      padding: 9px 10px;
+      border: 1px solid #3730a3;
+      white-space: nowrap;
+    }
+
+    table.spreadsheet-table td.row-index-td {
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      background: #f1f5f9;
+      color: var(--text-sub);
+      font-weight: 700;
+      text-align: center;
+      padding: 8px 6px;
+      border: 1px solid #cbd5e1;
+      width: 44px;
+      user-select: none;
+    }
+
+    table.spreadsheet-table td.sheet-cell {
+      padding: 8px 10px;
+      border: 1px solid #cbd5e1;
+      vertical-align: top;
+      cursor: pointer;
+    }
+
+    table.spreadsheet-table tbody tr:nth-child(even) td.sheet-cell {
+      background: #f8faff;
+    }
+
+    table.spreadsheet-table td.sheet-cell:hover {
+      background: #eef2ff;
+    }
+
+    table.spreadsheet-table td.sheet-cell.active-cell {
+      background: #e0e7ff !important;
+      outline: 2px solid var(--accent);
+      outline-offset: -2px;
+    }
+
+    table.spreadsheet-table tr.final-avg-row td.sheet-cell {
+      position: sticky;
+      bottom: 0;
+      z-index: 3;
+      background: var(--bg-soft);
+      color: var(--accent-deep);
+      font-weight: 800;
+      border-top: 2px solid var(--accent);
+      border-bottom: 2px solid var(--accent);
+    }
+
+    table.spreadsheet-table tr.final-avg-row td.row-index-td {
+      z-index: 4;
+      bottom: 0;
+      background: #e0e7ff;
+      color: var(--accent-deep);
+    }
+
+    .empty-grid-state {
+      padding: 28px 18px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-sub);
+    }
+  </style>
+</head>
+<body>
+  <!-- =====================================================================
+       TOP HEADER
+       ===================================================================== -->
+  <header class="top-header">
+    <div class="top-header-inner">
+      <div class="brand-block">
+        <h2 id="brandTitle">Student Feedback</h2>
+        <p class="brand-subtitle">5-Point Skill &amp; Presentation Rating</p>
+      </div>
+
+      <div class="header-actions" role="navigation" aria-label="Primary Actions">
+        <button type="button" id="tabGiveFeedback" class="nav-pill-btn active" onclick="switchToFeedbackView()">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+          </svg>
+          <span>Give Feedback</span>
+        </button>
+
+        <button type="button" id="btnAdminAccess" class="admin-pill-btn" onclick="onAdminHeaderClick()">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          </svg>
+          <span id="adminHeaderLabel">Admin</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       ADMIN LOGIN MODAL
+       ===================================================================== -->
+  <div id="adminLoginModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
+    <div class="modal-card">
+      <div class="modal-top">
+        <div>
+          <h2 id="loginModalTitle" class="modal-title">Admin Login</h2>
+          <p class="modal-caption">Enter admin password to open session controls &amp; Excel grid</p>
+        </div>
+        <button type="button" class="modal-close-x" onclick="closeAdminLoginModal()" aria-label="Close modal">✕</button>
+      </div>
+
+      <form id="adminLoginForm" onsubmit="handleAdminLoginSubmit(event)" style="margin-top: 14px;">
+        <div class="field-group">
+          <label for="adminPasswordInput" class="field-label">
+            <span>Admin Password <span class="req-star">*</span></span>
+          </label>
+          <div class="password-row">
+            <input
+              type="password"
+              id="adminPasswordInput"
+              class="text-input"
+              placeholder="Enter admin password"
+              autocomplete="current-password"
+            />
+            <button type="button" class="btn-secondary" onclick="togglePasswordVisibility()">
+              <span id="togglePwdText">Show</span>
+            </button>
+          </div>
+          <span id="adminPasswordError" class="field-error-msg">Wrong password. Please enter the correct admin password.</span>
+        </div>
+
+        <div class="modal-footer-btns">
+          <button type="button" class="btn-secondary" onclick="closeAdminLoginModal()">Cancel</button>
+          <button type="submit" class="btn-primary" style="width: auto; min-width: 112px; padding: 9px 16px; font-size: 13px;">
+            Unlock Admin
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MAIN CONTENT
+       ===================================================================== -->
+  <main class="main-container">
+    <div id="toastBanner" class="toast-banner" role="status" aria-live="polite">
+      <span id="toastBannerText"></span>
+      <button type="button" class="toast-close-btn" onclick="hideToastBanner()" aria-label="Dismiss notification">✕</button>
+    </div>
+
+    <!-- ===================================================================
+         GIVE FEEDBACK VIEW (DEFAULT ON LOAD)
+         =================================================================== -->
+    <section id="feedbackViewSection" class="page-view active">
+      <!-- Active Presentation Session Set by Admin -->
+      <div id="studentActiveSessionBanner" class="active-session-banner" aria-live="polite"></div>
+
+      <form id="feedbackForm" novalidate>
+        <!-- Reviewer Details Card -->
+        <div class="card">
+          <h2 class="card-heading">Reviewer Details</h2>
+          <p class="card-desc">Enter your name, class name, and confirm or update your submission time.</p>
+
+          <div class="form-grid-2">
+            <div class="field-group">
+              <label for="studentName" class="field-label">
+                <span>Your Name (Reviewer) <span class="req-star">*</span></span>
+              </label>
+              <input
+                type="text"
+                id="studentName"
+                class="text-input"
+                placeholder="Enter your name"
+                oninput="updateBrandTitleFromName(this.value)"
+              />
+              <span id="studentNameError" class="field-error-msg">Your name is required.</span>
+            </div>
+
+            <div class="field-group">
+              <label for="classNameField" class="field-label">
+                <span>Your Class Name <span class="req-star">*</span></span>
+              </label>
+              <input
+                type="text"
+                id="classNameField"
+                class="text-input"
+                placeholder="e.g., BCA 5th Sem"
+              />
+              <span id="classNameError" class="field-error-msg">Class name is required (e.g., BCA 5th Sem).</span>
+            </div>
+          </div>
+
+          <div class="field-group" style="margin-top: 14px;">
+            <label for="timeField" class="field-label">
+              <span>Time (HH:MM AM/PM) <span class="req-star">*</span></span>
+            </label>
+            <input
+              type="text"
+              id="timeField"
+              class="text-input"
+              style="max-width: 240px;"
+              placeholder="10:14 AM"
+            />
+            <span id="timeError" class="field-error-msg">Enter a valid time in HH:MM AM/PM format (e.g., 10:14 AM).</span>
+
+            <div class="time-toolbar">
+              <button type="button" class="mini-btn" onclick="syncCurrentClockTime(true)">Sync Current Time</button>
+              <label class="checkbox-inline">
+                <input type="checkbox" id="autoUpdateTimeChk" checked />
+                <span>Auto-update time on submit</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Rate Out of 5 (5 Questions) Card -->
+        <div class="card">
+          <h2 class="card-heading">Rate Out of 5 (5 Questions)</h2>
+          <p class="card-desc">Rate each skill and presentation category from 1 (Poor) to 5 (Excellent).</p>
+
+          <!-- Live Auto-Calculated Overall Rating Banner -->
+          <div class="overall-banner" aria-live="polite">
+            <div class="overall-banner-top">
+              <div>
+                <span class="overall-pill">AUTO-CALCULATED OVERALL RATING</span>
+                <h3 class="overall-banner-title">Average Across All 5 Questions</h3>
+                <p id="liveOverallMeta" class="overall-banner-meta">Total: 0 / 25 pts • 0 of 5 rated</p>
+              </div>
+              <div class="overall-score-display">
+                <span id="liveOverallScore" class="overall-score-num">0.00</span>
+                <span class="overall-score-denom">/ 5.00</span>
+              </div>
+            </div>
+            <div class="progress-track">
+              <div id="liveOverallProgress" class="progress-bar-fill"></div>
+            </div>
+          </div>
+
+          <!-- Always-Visible 5 Questions Container -->
+          <div id="questionsContainer"></div>
+          <span id="fiveQuestionsError" class="field-error-msg" style="margin-top: 10px;">
+            Please choose a rating from 1 to 5 for all 5 questions.
+          </span>
+        </div>
+
+        <!-- Optional Comment Card -->
+        <div class="card">
+          <label for="commentField" class="field-label" style="font-size: 16px;">Optional Comment</label>
+          <p class="card-desc" style="margin-bottom: 10px;">Share any additional remarks or suggestions (optional).</p>
+          <textarea
+            id="commentField"
+            class="textarea-input"
+            rows="3"
+            maxlength="400"
+            placeholder="Write optional feedback comment..."
+          ></textarea>
+        </div>
+
+        <!-- Submit Button -->
+        <div class="submit-row">
+          <button type="submit" class="btn-primary">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+            <span>Submit Feedback</span>
+          </button>
+        </div>
+      </form>
+
+      <!-- Confirmation Card -->
+      <div id="confirmationCard" class="confirmation-panel" aria-live="polite">
+        <div class="confirmation-header-row">
+          <div>
+            <h3 class="confirmation-title">Feedback Saved Successfully</h3>
+            <p id="confirmStudentLine" class="confirmation-sub"></p>
+          </div>
+          <button type="button" class="btn-secondary" onclick="submitAnotherResponse()">
+            Submit Another Response
+          </button>
+        </div>
+        <div id="confirmScoresSheet" class="confirmation-sheet"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         ADMIN DASHBOARD & ON-PAGE EXCEL VIEW
+         =================================================================== -->
+    <section id="adminViewSection" class="page-view">
+      <div class="admin-bar">
+        <span>Admin Dashboard Unlocked — Presentation Authority &amp; On-Page Excel Data</span>
+        <button type="button" class="btn-secondary" onclick="lockAdminSession()">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          </svg>
+          <span>Lock Admin</span>
+        </button>
+      </div>
+
+      <!-- Admin Presentation Session & Schedule Control Card -->
+      <div class="card">
+        <div style="display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
+          <div>
+            <h2 class="card-heading">Presentation Session &amp; Schedule Control</h2>
+            <p class="card-desc" style="margin-bottom: 10px;">
+              Set today&rsquo;s or tomorrow&rsquo;s presenter manually, assign subject and presentation timing, and choose which session is active for students.
+            </p>
+          </div>
+          <span id="editingSessionBadge" class="status-chip" style="display: none; background: #d97706;">Editing Session</span>
+        </div>
+
+        <form id="presentationSessionForm" onsubmit="handlePresentationSessionSave(event)" novalidate>
+          <input type="hidden" id="editingSessionId" value="" />
+
+          <div class="form-grid-3">
+            <div class="field-group">
+              <label for="presenterNameInput" class="field-label">
+                <span>Presenter Name <span class="req-star">*</span></span>
+              </label>
+              <input
+                type="text"
+                id="presenterNameInput"
+                class="text-input"
+                placeholder="e.g., Neha Verma"
+              />
+              <span id="presenterNameError" class="field-error-msg">Presenter name is required.</span>
+            </div>
+
+            <div class="field-group">
+              <label for="subjectNameInput" class="field-label">
+                <span>Subject Name <span class="req-star">*</span></span>
+              </label>
+              <input
+                type="text"
+                id="subjectNameInput"
+                class="text-input"
+                placeholder="e.g., Operating Systems"
+              />
+              <span id="subjectNameError" class="field-error-msg">Subject name is required.</span>
+            </div>
+
+            <div class="field-group">
+              <label for="sessionClassInput" class="field-label">
+                <span>Presentation Class / Batch <span class="req-star">*</span></span>
+              </label>
+              <input
+                type="text"
+                id="sessionClassInput"
+                class="text-input"
+                placeholder="e.g., BCA 5th Sem"
+              />
+              <span id="sessionClassError" class="field-error-msg">Presentation class is required.</span>
+            </div>
+          </div>
+
+          <div class="form-grid-3" style="margin-top: 14px;">
+            <div class="field-group">
+              <label for="sessionDateInput" class="field-label">
+                <span>Presentation Date / Day <span class="req-star">*</span></span>
+              </label>
+              <input
+                type="date"
+                id="sessionDateInput"
+                class="text-input"
+              />
+              <span id="sessionDateError" class="field-error-msg">Presentation date is required.</span>
+            </div>
+
+            <div class="field-group">
+              <label for="sessionStartTimeInput" class="field-label">
+                <span>Start Time <span class="req-star">*</span></span>
+              </label>
+              <input
+                type="text"
+                id="sessionStartTimeInput"
+                class="text-input"
+                placeholder="e.g., 10:15 AM"
+              />
+              <span id="sessionStartTimeError" class="field-error-msg">Start time is required (e.g., 10:15 AM).</span>
+            </div>
+
+            <div class="field-group">
+              <label for="sessionEndTimeInput" class="field-label">
+                <span>End Time / Slot Label</span>
+              </label>
+              <input
+                type="text"
+                id="sessionEndTimeInput"
+                class="text-input"
+                placeholder="e.g., 10:35 AM or Slot 1"
+              />
+            </div>
+          </div>
+
+          <div class="time-toolbar" style="margin-top: 14px;">
+            <label class="checkbox-inline">
+              <input type="checkbox" id="setAsActiveChk" checked />
+              <span>Set as Active Presentation immediately for students</span>
+            </label>
+
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <button type="button" id="btnCancelEditSession" class="btn-secondary" style="display: none;" onclick="cancelSessionEdit()">
+                Cancel Edit
+              </button>
+              <button type="submit" id="btnSaveSession" class="btn-primary" style="width: auto; min-width: 170px; padding: 9px 16px; font-size: 13px;">
+                Save &amp; Add Session
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <div style="margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border-subtle);">
+          <h3 style="margin: 0 0 4px; font-size: 14px; font-weight: 800; color: var(--text-main);">
+            Scheduled Presentations (Today / Upcoming)
+          </h3>
+          <p class="card-desc" style="margin-bottom: 8px;">
+            Click &ldquo;Set Active&rdquo; to switch which student presenter and subject appear on the feedback form.
+          </p>
+          <div id="presentationScheduleList" class="schedule-list"></div>
+        </div>
+      </div>
+
+      <!-- Summary KPI Cards -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <p class="kpi-label">Total Responses</p>
+          <p id="kpiTotalResponses" class="kpi-value">0</p>
+          <p id="kpiTotalSub" class="kpi-sub">All classes</p>
+        </div>
+        <div class="kpi-card">
+          <p class="kpi-label">Overall Average</p>
+          <p id="kpiOverallAvg" class="kpi-value">0.00</p>
+          <p class="kpi-sub">Out of 5.00</p>
+        </div>
+        <div class="kpi-card">
+          <p class="kpi-label">Highest Category</p>
+          <p id="kpiHighestCat" class="kpi-value" style="font-size: 16px;">—</p>
+          <p id="kpiHighestScore" class="kpi-sub">No data yet</p>
+        </div>
+        <div class="kpi-card">
+          <p class="kpi-label">Lowest Category</p>
+          <p id="kpiLowestCat" class="kpi-value" style="font-size: 16px;">—</p>
+          <p id="kpiLowestScore" class="kpi-sub">No data yet</p>
+        </div>
+      </div>
+
+      <!-- On-Page Excel Sheet Workspace -->
+      <div id="excelWorkspaceCard" class="card">
+        <h2 class="card-heading">On-Page Excel Spreadsheet</h2>
+        <p class="card-desc">
+          View all feedback rows directly inside the spreadsheet grid with A–P columns, formula bar, filters, and consolidated averages.
+        </p>
+
+        <div class="excel-toolbar">
+          <button
+            type="button"
+            id="btnOpenExcelGrid"
+            class="btn-primary"
+            style="width: auto; min-width: 0; padding: 9px 15px; font-size: 13px;"
+            onclick="focusExcelGridImmediately()"
+          >
+            Excel
+          </button>
+
+          <select
+            id="classFilterSelect"
+            class="select-input"
+            aria-label="Filter Excel rows by class"
+            onchange="handleClassFilterChange()"
+          >
+            <option value="ALL">All Classes</option>
+          </select>
+
+          <select
+            id="subjectFilterSelect"
+            class="select-input"
+            aria-label="Filter Excel rows by subject"
+            onchange="handleSubjectFilterChange()"
+          >
+            <option value="ALL">All Subjects</option>
+          </select>
+
+          <select
+            id="presenterFilterSelect"
+            class="select-input"
+            aria-label="Filter Excel rows by presenter"
+            onchange="handlePresenterFilterChange()"
+          >
+            <option value="ALL">All Presenters</option>
+          </select>
+
+          <button type="button" class="btn-secondary" onclick="copyExcelGridToClipboard()">
+            Copy Excel Grid
+          </button>
+
+          <button
+            type="button"
+            id="btnLoadSampleData"
+            class="btn-secondary"
+            onclick="loadSampleFeedbackData()"
+          >
+            Load Sample Data
+          </button>
+
+          <button
+            type="button"
+            id="btnClearAllData"
+            class="btn-danger"
+            onclick="handleClearAllClick()"
+          >
+            <span id="clearAllBtnLabel">Clear All Data</span>
+          </button>
+        </div>
+
+        <div class="excel-shell">
+          <div class="formula-bar" aria-label="Spreadsheet Formula Bar">
+            <span id="selectedCellCoord" class="cell-coord-badge">A1</span>
+            <span class="fx-label">fx</span>
+            <input
+              type="text"
+              id="formulaBarField"
+              class="formula-bar-input"
+              readonly
+              value="Click any cell in the grid to inspect its reference and value"
+            />
+          </div>
+
+          <div id="excelGridHost" class="grid-scroll-wrap"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    /* =====================================================================
+       CONSTANTS & APPLICATION STATE
+       ===================================================================== */
+    const QUESTIONS = [
+      {
+        code: 'Q1',
+        key: 'confidence',
+        shortTitle: 'Q1 Confidence',
+        title: 'Confidence',
+        description: 'Self-assurance, composure, and conviction while speaking or presenting.',
+      },
+      {
+        code: 'Q2',
+        key: 'communication',
+        shortTitle: 'Q2 Communication',
+        title: 'Communication Skills',
+        description: 'Clarity of speech, tone, pacing, and ability to express ideas effectively.',
+      },
+      {
+        code: 'Q3',
+        key: 'presentation',
+        shortTitle: 'Q3 Presentation',
+        title: 'Presentation Skills',
+        description: 'Structure, slide/visual organization, posture, and delivery quality.',
+      },
+      {
+        code: 'Q4',
+        key: 'clarity',
+        shortTitle: 'Q4 Clarity',
+        title: 'Clarity of Explanation',
+        description: 'How clearly concepts, examples, and answers were explained.',
+      },
+      {
+        code: 'Q5',
+        key: 'engagement',
+        shortTitle: 'Q5 Engagement',
+        title: 'Audience Engagement',
+        description: 'Ability to hold attention, encourage participation, and connect with listeners.',
+      },
+    ];
+
+    const RATING_LABELS = {
+      1: 'Poor',
+      2: 'Fair',
+      3: 'Good',
+      4: 'Very Good',
+      5: 'Excellent',
+    };
+
+    const EXCEL_COLS = [
+      { letter: 'A', header: 'Row #' },
+      { letter: 'B', header: 'Presenter Name' },
+      { letter: 'C', header: 'Subject' },
+      { letter: 'D', header: 'Presentation Timing' },
+      { letter: 'E', header: 'Presentation Date' },
+      { letter: 'F', header: 'Reviewer Name' },
+      { letter: 'G', header: 'Class' },
+      { letter: 'H', header: 'Submission Time' },
+      { letter: 'I', header: 'Q1 Confidence' },
+      { letter: 'J', header: 'Q2 Communication' },
+      { letter: 'K', header: 'Q3 Presentation' },
+      { letter: 'L', header: 'Q4 Clarity' },
+      { letter: 'M', header: 'Q5 Engagement' },
+      { letter: 'N', header: 'Overall Rating' },
+      { letter: 'O', header: 'Comment' },
+      { letter: 'P', header: 'Submitted At' },
+    ];
+
+    const STORAGE_KEY = 'student_feedback_entries_v1';
+    const SESSIONS_STORAGE_KEY = 'student_feedback_sessions_v1';
+    const ACTIVE_SESSION_STORAGE_KEY = 'student_feedback_active_session_v1';
+    const REQUIRED_ADMIN_PASS = 'Myclass123';
+
+    let selectedRatings = {};
+    let feedbackEntries = [];
+    let presentationSessions = [];
+    let activeSessionId = '';
+    let isAdminAuthenticated = false;
+    let activeClassFilter = 'ALL';
+    let activeSubjectFilter = 'ALL';
+    let activePresenterFilter = 'ALL';
+    let clearArmedTimer = null;
+    let isClearArmed = false;
+    let activeCellState = { ref: 'A1', valueText: '' };
+
+    /* =====================================================================
+       ESCAPE, DATE & TIME HELPERS
+       ===================================================================== */
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function updateBrandTitleFromName(rawName) {
+      const brandEl = document.getElementById('brandTitle');
+      if (!brandEl) return;
+      const trimmed = String(rawName ?? '').trim();
+      brandEl.textContent = trimmed ? `${trimmed} — Student Feedback` : 'Student Feedback';
+    }
+
+    function getCurrentFormattedTime() {
+      const now = new Date();
+      let hours = now.getHours();
+      const minutes = String(now.getMinutes()).padStart(2, '0');
+      const period = hours >= 12 ? 'PM' : 'AM';
+      hours = hours % 12;
+      if (hours === 0) hours = 12;
+      const hh = String(hours).padStart(2, '0');
+      return `${hh}:${minutes} ${period}`;
+    }
+
+    function validateTimeText(value) {
+      const cleaned = String(value ?? '').trim();
+      return /^(0?[1-9]|1[0-2]):[0-5][0-9]\s?(AM|PM)$/i.test(cleaned);
+    }
+
+    function formatTimeText(value) {
+      const cleaned = String(value ?? '').trim();
+      const match = cleaned.match(/^(0?[1-9]|1[0-2]):([0-5][0-9])\s?(AM|PM)$/i);
+      if (!match) return cleaned;
+      const hh = String(Number(match[1])).padStart(2, '0');
+      const mm = match[2];
+      const ap = match[3].toUpperCase();
+      return `${hh}:${mm} ${ap}`;
+    }
+
+    function syncCurrentClockTime(showFeedbackBanner) {
+      const timeInput = document.getElementById('timeField');
+      const timeErr = document.getElementById('timeError');
+      if (timeInput) {
+        timeInput.value = getCurrentFormattedTime();
+        timeInput.classList.remove('error-field');
+      }
+      if (timeErr) {
+        timeErr.classList.remove('show');
+      }
+      if (showFeedbackBanner) {
+        showToast('Synced time to current clock.', 'info');
+      }
+    }
+
+    function getTodayIsoDate() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function formatPresentationTiming(startTime, endTime) {
+      const s = String(startTime || '').trim();
+      const e = String(endTime || '').trim();
+      if (s && e) return `${s} - ${e}`;
+      return s || e || 'Scheduled Time';
+    }
+
+    function getDefaultPresentationSession() {
+      return {
+        id: 'session_default_1',
+        presenterName: 'Aarav Sharma',
+        subject: 'Computer Networks',
+        className: 'BCA 5th Sem',
+        date: getTodayIsoDate(),
+        startTime: '10:15 AM',
+        endTime: '10:35 AM',
+        timing: '10:15 AM - 10:35 AM',
+      };
+    }
+
+    function getActivePresentationSession() {
+      if (!presentationSessions.length) {
+        return {
+          id: '',
+          presenterName: 'No Presentation Scheduled',
+          subject: 'General Session',
+          className: 'All Classes',
+          date: getTodayIsoDate(),
+          startTime: '',
+          endTime: '',
+          timing: 'Add a session in Admin',
+        };
+      }
+      const found = presentationSessions.find((s) => s.id === activeSessionId);
+      if (found) return found;
+      activeSessionId = presentationSessions[0].id;
+      return presentationSessions[0];
+    }
+
+    function renderStudentActiveSessionBanner() {
+      const host = document.getElementById('studentActiveSessionBanner');
+      if (!host) return;
+      const active = getActivePresentationSession();
+      const timingText = active.timing || formatPresentationTiming(active.startTime, active.endTime);
+
+      host.innerHTML = `
+        <div class="active-session-top">
+          <div>
+            <span class="session-live-badge">ACTIVE PRESENTATION FOR FEEDBACK</span>
+            <h2 class="session-presenter-heading">Presenter: ${escapeHtml(active.presenterName)}</h2>
+          </div>
+          <span style="font-size: 12px; font-weight: 700; color: var(--accent-deep);">Set by Admin</span>
+        </div>
+        <div class="session-meta-grid">
+          <div>
+            <span class="session-meta-label">Subject</span>
+            <span class="session-meta-val">${escapeHtml(active.subject)}</span>
+          </div>
+          <div>
+            <span class="session-meta-label">Class / Batch</span>
+            <span class="session-meta-val">${escapeHtml(active.className)}</span>
+          </div>
+          <div>
+            <span class="session-meta-label">Date</span>
+            <span class="session-meta-val">${escapeHtml(active.date || getTodayIsoDate())}</span>
+          </div>
+          <div>
+            <span class="session-meta-label">Presentation Timing</span>
+            <span class="session-meta-val">${escapeHtml(timingText)}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function cancelSessionEdit() {
+      document.getElementById('editingSessionId').value = '';
+      document.getElementById('editingSessionBadge').style.display = 'none';
+      document.getElementById('btnCancelEditSession').style.display = 'none';
+      document.getElementById('btnSaveSession').textContent = 'Save & Add Session';
+      document.getElementById('presenterNameInput').value = '';
+      document.getElementById('subjectNameInput').value = '';
+      document.getElementById('sessionClassInput').value = '';
+      document.getElementById('sessionDateInput').value = getTodayIsoDate();
+      document.getElementById('sessionStartTimeInput').value = '';
+      document.getElementById('sessionEndTimeInput').value = '';
+      document.getElementById('setAsActiveChk').checked = true;
+    }
+
+    function startEditSession(sessionId) {
+      const target = presentationSessions.find((s) => s.id === sessionId);
+      if (!target) return;
+
+      document.getElementById('editingSessionId').value = target.id;
+      document.getElementById('editingSessionBadge').style.display = 'inline-block';
+      document.getElementById('btnCancelEditSession').style.display = 'inline-flex';
+      document.getElementById('btnSaveSession').textContent = 'Update Session';
+
+      document.getElementById('presenterNameInput').value = target.presenterName || '';
+      document.getElementById('subjectNameInput').value = target.subject || '';
+      document.getElementById('sessionClassInput').value = target.className || '';
+      document.getElementById('sessionDateInput').value = target.date || getTodayIsoDate();
+      document.getElementById('sessionStartTimeInput').value = target.startTime || '';
+      document.getElementById('sessionEndTimeInput').value = target.endTime || '';
+      document.getElementById('setAsActiveChk').checked = target.id === activeSessionId;
+
+      document.getElementById('presenterNameInput')?.focus();
+    }
+
+    function setActiveSessionById(sessionId) {
+      const target = presentationSessions.find((s) => s.id === sessionId);
+      if (!target) return;
+      activeSessionId = target.id;
+      saveSessionsToStorage();
+      renderStudentActiveSessionBanner();
+      renderPresentationScheduleList();
+      showToast(`Active presentation set to ${target.presenterName} (${target.subject}).`, 'success');
+    }
+
+    function deleteSessionById(sessionId) {
+      const targetId = String(sessionId || '').trim();
+      const target = presentationSessions.find((s) => s.id === targetId);
+      if (!target) {
+        showToast('Presentation session not found.', 'error');
+        return;
+      }
+
+      const deletedLabel = `${target.presenterName} (${target.subject})`;
+      presentationSessions = presentationSessions.filter((s) => s.id !== targetId);
+
+      if (!presentationSessions.length) {
+        activeSessionId = '';
+      } else if (activeSessionId === targetId) {
+        activeSessionId = presentationSessions[0].id;
+      }
+
+      if (document.getElementById('editingSessionId')?.value === targetId) {
+        cancelSessionEdit();
+      }
+
+      saveSessionsToStorage();
+      renderStudentActiveSessionBanner();
+      renderPresentationScheduleList();
+      showToast(`Deleted presentation session: ${deletedLabel}.`, 'success');
+    }
+
+    function renderPresentationScheduleList() {
+      const host = document.getElementById('presentationScheduleList');
+      if (!host) return;
+      if (presentationSessions.length) {
+        getActivePresentationSession();
+      }
+
+      if (!presentationSessions.length) {
+        host.innerHTML = `
+          <div class="empty-grid-state" style="background: #f8faff; border: 1px dashed #cbd5e1; border-radius: 12px;">
+            No scheduled presentations right now. Use the form above to add a presenter and subject.
+          </div>
+        `;
+        return;
+      }
+
+      host.innerHTML = presentationSessions
+        .map((s) => {
+          const isCurrent = s.id === activeSessionId;
+          const timingLabel = s.timing || formatPresentationTiming(s.startTime, s.endTime);
+          return `
+            <div class="schedule-item ${isCurrent ? 'is-active' : ''}">
+              <div>
+                <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                  <h4 class="schedule-item-title">${escapeHtml(s.presenterName)} — ${escapeHtml(s.subject)}</h4>
+                  ${isCurrent ? '<span class="status-chip">ACTIVE</span>' : ''}
+                </div>
+                <p class="schedule-item-sub">
+                  Class: <strong>${escapeHtml(s.className)}</strong> • Date: <strong>${escapeHtml(s.date || '—')}</strong> • Timing: <strong>${escapeHtml(timingLabel)}</strong>
+                </p>
+              </div>
+              <div class="schedule-item-actions">
+                ${
+                  !isCurrent
+                    ? `<button type="button" class="mini-btn" onclick="setActiveSessionById('${escapeHtml(s.id)}')">Set Active</button>`
+                    : ''
+                }
+                <button type="button" class="btn-secondary" style="padding: 6px 10px; font-size: 12px;" onclick="startEditSession('${escapeHtml(s.id)}')">
+                  Edit
+                </button>
+                <button type="button" class="btn-danger" style="padding: 6px 10px; font-size: 12px;" onclick="deleteSessionById('${escapeHtml(s.id)}')">
+                  Delete
+                </button>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    function handlePresentationSessionSave(event) {
+      if (event) event.preventDefault();
+
+      const editId = String(document.getElementById('editingSessionId')?.value || '').trim();
+      const pInput = document.getElementById('presenterNameInput');
+      const sInput = document.getElementById('subjectNameInput');
+      const cInput = document.getElementById('sessionClassInput');
+      const dInput = document.getElementById('sessionDateInput');
+      const stInput = document.getElementById('sessionStartTimeInput');
+      const etInput = document.getElementById('sessionEndTimeInput');
+      const makeActive = Boolean(document.getElementById('setAsActiveChk')?.checked);
+
+      const presenterName = String(pInput?.value || '').trim();
+      const subject = String(sInput?.value || '').trim();
+      const className = String(cInput?.value || '').trim();
+      const date = String(dInput?.value || '').trim() || getTodayIsoDate();
+      const startTime = String(stInput?.value || '').trim();
+      const endTime = String(etInput?.value || '').trim();
+
+      let valid = true;
+
+      const toggleErr = (el, errId, isBad) => {
+        el?.classList.toggle('error-field', isBad);
+        document.getElementById(errId)?.classList.toggle('show', isBad);
+        if (isBad) valid = false;
+      };
+
+      toggleErr(pInput, 'presenterNameError', !presenterName);
+      toggleErr(sInput, 'subjectNameError', !subject);
+      toggleErr(cInput, 'sessionClassError', !className);
+      toggleErr(dInput, 'sessionDateError', !date);
+      toggleErr(stInput, 'sessionStartTimeError', !startTime);
+
+      if (!valid) {
+        showToast('Please fill Presenter Name, Subject, Class, Date, and Start Time.', 'error');
+        return;
+      }
+
+      const timing = formatPresentationTiming(startTime, endTime);
+
+      if (editId) {
+        const idx = presentationSessions.findIndex((s) => s.id === editId);
+        if (idx !== -1) {
+          presentationSessions[idx] = {
+            ...presentationSessions[idx],
+            presenterName,
+            subject,
+            className,
+            date,
+            startTime,
+            endTime,
+            timing,
+          };
+          if (makeActive) activeSessionId = editId;
+        }
+        showToast(`Updated session for ${presenterName} (${subject}).`, 'success');
+      } else {
+        const newId = `session_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+        presentationSessions.push({
+          id: newId,
+          presenterName,
+          subject,
+          className,
+          date,
+          startTime,
+          endTime,
+          timing,
+        });
+        if (makeActive) activeSessionId = newId;
+        showToast(`Added presentation session for ${presenterName} (${subject}).`, 'success');
+      }
+
+      saveSessionsToStorage();
+      cancelSessionEdit();
+      renderStudentActiveSessionBanner();
+      renderPresentationScheduleList();
+    }
+
+    function showToast(message, variant) {
+      const banner = document.getElementById('toastBanner');
+      const textEl = document.getElementById('toastBannerText');
+      if (!banner || !textEl) return;
+      textEl.textContent = message;
+      banner.className = `toast-banner show ${variant || 'info'}`;
+    }
+
+    function hideToastBanner() {
+      const banner = document.getElementById('toastBanner');
+      if (banner) {
+        banner.className = 'toast-banner';
+      }
+    }
+
+    /* =====================================================================
+       LOCAL STORAGE PERSISTENCE
+       ===================================================================== */
+    function loadEntriesFromStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          feedbackEntries = [];
+        } else {
+          const parsed = JSON.parse(raw);
+          feedbackEntries = Array.isArray(parsed) ? parsed : [];
+        }
+      } catch (err) {
+        console.error('Error reading localStorage:', err);
+        feedbackEntries = [];
+      }
+
+      try {
+        const rawSessions = localStorage.getItem(SESSIONS_STORAGE_KEY);
+        if (rawSessions === null) {
+          presentationSessions = [getDefaultPresentationSession()];
+        } else {
+          const parsedSessions = JSON.parse(rawSessions);
+          presentationSessions = Array.isArray(parsedSessions) ? parsedSessions : [];
+        }
+
+        const savedActive = localStorage.getItem(ACTIVE_SESSION_STORAGE_KEY);
+        if (presentationSessions.length) {
+          activeSessionId =
+            savedActive && presentationSessions.some((s) => s.id === savedActive)
+              ? savedActive
+              : presentationSessions[0].id;
+        } else {
+          activeSessionId = '';
+        }
+      } catch (err) {
+        console.error('Error reading session storage:', err);
+        presentationSessions = [getDefaultPresentationSession()];
+        activeSessionId = presentationSessions[0].id;
+      }
+    }
+
+    function saveSessionsToStorage() {
+      try {
+        localStorage.setItem(SESSIONS_STORAGE_KEY, JSON.stringify(presentationSessions));
+        if (activeSessionId) {
+          localStorage.setItem(ACTIVE_SESSION_STORAGE_KEY, activeSessionId);
+        } else {
+          localStorage.removeItem(ACTIVE_SESSION_STORAGE_KEY);
+        }
+      } catch (err) {
+        console.error('Error saving sessions to localStorage:', err);
+        showToast('Could not save presentation schedule changes to storage.', 'error');
+      }
+    }
+
+    function saveEntriesToStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(feedbackEntries));
+      } catch (err) {
+        console.error('Error writing localStorage:', err);
+        showToast('Could not save feedback to browser storage.', 'error');
+      }
+    }
+
+    function saveSessionsToStorage() {
+      try {
+        localStorage.setItem(SESSIONS_STORAGE_KEY, JSON.stringify(presentationSessions));
+        localStorage.setItem(ACTIVE_SESSION_STORAGE_KEY, activeSessionId);
+      } catch (err) {
+        console.error('Error saving sessions to localStorage:', err);
+      }
+    }
+
+    /* =====================================================================
+       VIEW NAVIGATION & ADMIN AUTHENTICATION
+       ===================================================================== */
+    function refreshAdminHeaderButton() {
+      const btn = document.getElementById('btnAdminAccess');
+      const label = document.getElementById('adminHeaderLabel');
+      if (!btn || !label) return;
+      if (isAdminAuthenticated) {
+        btn.classList.add('unlocked');
+        label.textContent = 'Admin (Unlocked)';
+      } else {
+        btn.classList.remove('unlocked');
+        label.textContent = 'Admin';
+      }
+    }
+
+    function switchToFeedbackView() {
+      document.getElementById('tabGiveFeedback')?.classList.add('active');
+      document.getElementById('feedbackViewSection')?.classList.add('active');
+      document.getElementById('adminViewSection')?.classList.remove('active');
+      renderStudentActiveSessionBanner();
+      renderAllFiveQuestions();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function switchToAdminExcelView() {
+      document.getElementById('tabGiveFeedback')?.classList.remove('active');
+      document.getElementById('feedbackViewSection')?.classList.remove('active');
+      document.getElementById('adminViewSection')?.classList.add('active');
+      renderPresentationScheduleList();
+      renderAdminDashboardAndGrid();
+    }
+
+    function onAdminHeaderClick() {
+      if (isAdminAuthenticated) {
+        switchToAdminExcelView();
+      } else {
+        openAdminLoginModal();
+      }
+    }
+
+    function openAdminLoginModal() {
+      const modal = document.getElementById('adminLoginModal');
+      const input = document.getElementById('adminPasswordInput');
+      const errMsg = document.getElementById('adminPasswordError');
+      const toggleText = document.getElementById('togglePwdText');
+      if (!modal) return;
+
+      if (input) {
+        input.value = '';
+        input.type = 'password';
+        input.classList.remove('error-field');
+      }
+      if (toggleText) toggleText.textContent = 'Show';
+      if (errMsg) errMsg.classList.remove('show');
+
+      modal.classList.add('open');
+      setTimeout(() => input?.focus(), 40);
+    }
+
+    function closeAdminLoginModal() {
+      document.getElementById('adminLoginModal')?.classList.remove('open');
+    }
+
+    function togglePasswordVisibility() {
+      const input = document.getElementById('adminPasswordInput');
+      const toggleText = document.getElementById('togglePwdText');
+      if (!input || !toggleText) return;
+      if (input.type === 'password') {
+        input.type = 'text';
+        toggleText.textContent = 'Hide';
+      } else {
+        input.type = 'password';
+        toggleText.textContent = 'Show';
+      }
+    }
+
+    function handleAdminLoginSubmit(event) {
+      if (event) event.preventDefault();
+      const input = document.getElementById('adminPasswordInput');
+      const errMsg = document.getElementById('adminPasswordError');
+      const enteredPass = String(input?.value || '').trim();
+
+      if (enteredPass === REQUIRED_ADMIN_PASS) {
+        isAdminAuthenticated = true;
+        refreshAdminHeaderButton();
+        closeAdminLoginModal();
+        switchToAdminExcelView();
+        showToast('Admin unlocked. Showing on-page Excel spreadsheet.', 'success');
+      } else {
+        input?.classList.add('error-field');
+        errMsg?.classList.add('show');
+        input?.focus();
+      }
+    }
+
+    function lockAdminSession() {
+      isAdminAuthenticated = false;
+      resetClearAllState();
+      refreshAdminHeaderButton();
+      switchToFeedbackView();
+      showToast('Admin session locked.', 'info');
+    }
+
+    /* =====================================================================
+       5 RATING QUESTIONS & OVERALL SCORE CALCULATION
+       ===================================================================== */
+    function renderAllFiveQuestions() {
+      const container = document.getElementById('questionsContainer');
+      if (!container) return;
+
+      container.innerHTML = QUESTIONS.map((q, idx) => {
+        const qNumber = idx + 1;
+        const currentVal = selectedRatings[q.key] || 0;
+        const isRated = currentVal >= 1 && currentVal <= 5;
+
+        const choiceButtons = [1, 2, 3, 4, 5]
+          .map((num) => {
+            const active = currentVal === num;
+            return `
+              <button
+                type="button"
+                class="rating-choice-btn ${active ? 'selected' : ''}"
+                aria-pressed="${active ? 'true' : 'false'}"
+                aria-label="${escapeHtml(q.title)} - ${num} (${RATING_LABELS[num]})"
+                onclick="setQuestionRating('${q.key}', ${num})"
+              >
+                <span class="choice-number">${num}</span>
+                <span class="choice-label">${RATING_LABELS[num]}</span>
+              </button>
+            `;
+          })
+          .join('');
+
+        return `
+          <div class="question-box ${isRated ? 'rated' : ''}" id="qBox_${q.key}">
+            <div class="question-top">
+              <div>
+                <div class="question-title-wrap">
+                  <span class="question-num-badge">${q.code}</span>
+                  <h3 class="question-title">${qNumber}. ${escapeHtml(q.title)}</h3>
+                </div>
+                <p class="question-desc">${escapeHtml(q.description)}</p>
+              </div>
+              <span class="question-status-pill ${isRated ? 'active' : ''}">
+                ${isRated ? `${currentVal} / 5 • ${RATING_LABELS[currentVal]}` : 'Unrated'}
+              </span>
+            </div>
+            <div class="rating-btn-row" role="group" aria-label="${escapeHtml(q.title)} ratings 1 to 5">
+              ${choiceButtons}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      updateLiveOverallBanner();
+    }
+
+    function setQuestionRating(questionKey, ratingNum) {
+      const val = Number(ratingNum);
+      if (val < 1 || val > 5) return;
+      selectedRatings[questionKey] = val;
+      document.getElementById('fiveQuestionsError')?.classList.remove('show');
+      renderAllFiveQuestions();
+    }
+
+    function computeRatingsSummary(ratingsObj) {
+      let ratedCount = 0;
+      let totalPoints = 0;
+
+      QUESTIONS.forEach((q) => {
+        const v = Number(ratingsObj?.[q.key] || 0);
+        if (v >= 1 && v <= 5) {
+          ratedCount += 1;
+          totalPoints += v;
+        }
+      });
+
+      const average = ratedCount > 0 ? totalPoints / QUESTIONS.length : 0;
+      const pct = Math.max(0, Math.min(100, (average / 5) * 100));
+
+      return {
+        ratedCount,
+        totalPoints,
+        maxPoints: QUESTIONS.length * 5,
+        average,
+        avgText: average.toFixed(2),
+        pct,
+      };
+    }
+
+    function updateLiveOverallBanner() {
+      const summary = computeRatingsSummary(selectedRatings);
+      const scoreEl = document.getElementById('liveOverallScore');
+      const metaEl = document.getElementById('liveOverallMeta');
+      const barEl = document.getElementById('liveOverallProgress');
+
+      if (scoreEl) scoreEl.textContent = summary.avgText;
+      if (metaEl) {
+        metaEl.textContent = `Total: ${summary.totalPoints} / ${summary.maxPoints} pts • ${summary.ratedCount} of ${QUESTIONS.length} rated`;
+      }
+      if (barEl) barEl.style.width = `${summary.pct}%`;
+    }
+
+    /* =====================================================================
+       FEEDBACK SUBMISSION & CONFIRMATION
+       ===================================================================== */
+    function showConfirmationDetails(entry) {
+      const panel = document.getElementById('confirmationCard');
+      const studentLine = document.getElementById('confirmStudentLine');
+      const sheetBox = document.getElementById('confirmScoresSheet');
+      if (!panel || !studentLine || !sheetBox) return;
+
+      studentLine.textContent = `Reviewer: ${entry.studentName} (${entry.className}) • Presenter: ${entry.presenterName} — ${entry.subject} (${entry.presentationTiming})`;
+
+      const rowsHtml = QUESTIONS.map((q, idx) => {
+        const val = Number(entry.ratings[q.key] || 0);
+        return `
+          <div class="confirmation-item">
+            <span>${idx + 1}. ${escapeHtml(q.title)}</span>
+            <strong>${val} / 5 (${RATING_LABELS[val] || ''})</strong>
+          </div>
+        `;
+      }).join('');
+
+      const commentRow = entry.comment
+        ? `<div class="confirmation-item"><span>Comment</span><span>${escapeHtml(entry.comment)}</span></div>`
+        : '';
+
+      sheetBox.innerHTML = `
+        ${rowsHtml}
+        <div class="confirmation-item total-row">
+          <span>Overall Rating (5 Questions)</span>
+          <span>${Number(entry.overallRating).toFixed(2)} / 5.00</span>
+        </div>
+        ${commentRow}
+      `;
+
+      panel.classList.add('show');
+      panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function submitAnotherResponse() {
+      document.getElementById('confirmationCard')?.classList.remove('show');
+      document.getElementById('studentName')?.focus();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function handleFeedbackFormSubmit(event) {
+      if (event) event.preventDefault();
+
+      const nameInput = document.getElementById('studentName');
+      const classInput = document.getElementById('classNameField');
+      const timeInput = document.getElementById('timeField');
+      const autoTimeChk = document.getElementById('autoUpdateTimeChk');
+      const commentInput = document.getElementById('commentField');
+
+      const nameErr = document.getElementById('studentNameError');
+      const classErr = document.getElementById('classNameError');
+      const timeErr = document.getElementById('timeError');
+      const qErr = document.getElementById('fiveQuestionsError');
+
+      const studentName = String(nameInput?.value || '').trim();
+      const className = String(classInput?.value || '').trim();
+      let timeVal = String(timeInput?.value || '').trim();
+
+      if (autoTimeChk?.checked) {
+        timeVal = getCurrentFormattedTime();
+        if (timeInput) timeInput.value = timeVal;
+      }
+
+      let valid = true;
+
+      if (!studentName) {
+        nameInput?.classList.add('error-field');
+        nameErr?.classList.add('show');
+        valid = false;
+      } else {
+        nameInput?.classList.remove('error-field');
+        nameErr?.classList.remove('show');
+      }
+
+      if (!className) {
+        classInput?.classList.add('error-field');
+        classErr?.classList.add('show');
+        valid = false;
+      } else {
+        classInput?.classList.remove('error-field');
+        classErr?.classList.remove('show');
+      }
+
+      if (!validateTimeText(timeVal)) {
+        timeInput?.classList.add('error-field');
+        timeErr?.classList.add('show');
+        valid = false;
+      } else {
+        timeInput?.classList.remove('error-field');
+        timeErr?.classList.remove('show');
+      }
+
+      QUESTIONS.forEach((q) => {
+        const box = document.getElementById(`qBox_${q.key}`);
+        const v = Number(selectedRatings[q.key] || 0);
+        if (v < 1 || v > 5) {
+          box?.classList.add('invalid-box');
+          valid = false;
+        } else {
+          box?.classList.remove('invalid-box');
+        }
+      });
+
+      const allRated = QUESTIONS.every((q) => {
+        const v = Number(selectedRatings[q.key] || 0);
+        return v >= 1 && v <= 5;
+      });
+
+      if (!allRated) {
+        qErr?.classList.add('show');
+        valid = false;
+      } else {
+        qErr?.classList.remove('show');
+      }
+
+      if (!valid) {
+        showToast('Please complete Reviewer Name, Class Name, valid Time, and all 5 ratings (1–5).', 'error');
+        return;
+      }
+
+      const ratingsSnapshot = {};
+      QUESTIONS.forEach((q) => {
+        ratingsSnapshot[q.key] = Number(selectedRatings[q.key]);
+      });
+
+      const activeSession = getActivePresentationSession();
+      const presentationTiming = activeSession.timing || formatPresentationTiming(activeSession.startTime, activeSession.endTime);
+
+      const calc = computeRatingsSummary(ratingsSnapshot);
+      const nowIso = new Date().toLocaleString([], {
+        year: 'numeric',
+        month: 'short',
+        day: '2-digit',
+        hour: '2-digit',
+        minute: '2-digit',
+      });
+
+      const entry = {
+        id: `entry_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+        presenterName: activeSession.presenterName,
+        subject: activeSession.subject,
+        presentationTiming,
+        presentationDate: activeSession.date || getTodayIsoDate(),
+        studentName,
+        className,
+        time: formatTimeText(timeVal),
+        ratings: ratingsSnapshot,
+        overallRating: Number(calc.average.toFixed(2)),
+        comment: String(commentInput?.value || '').trim(),
+        submittedAt: nowIso,
+      };
+
+      feedbackEntries.push(entry);
+      saveEntriesToStorage();
+
+      showConfirmationDetails(entry);
+      showToast(`Submitted feedback from ${studentName} (Overall: ${entry.overallRating.toFixed(2)} / 5.00).`, 'success');
+
+      if (nameInput) nameInput.value = '';
+      updateBrandTitleFromName('');
+      if (commentInput) commentInput.value = '';
+      selectedRatings = {};
+      renderAllFiveQuestions();
+      if (autoTimeChk?.checked) {
+        syncCurrentClockTime(false);
+      }
+
+      if (isAdminAuthenticated) {
+        renderAdminDashboardAndGrid();
+      }
+    }
+
+    /* =====================================================================
+       ADMIN KPI CARDS & ON-PAGE EXCEL GRID
+       ===================================================================== */
+    function getEntriesForFilter() {
+      return feedbackEntries.filter((item) => {
+        const matchClass =
+          activeClassFilter === 'ALL' ||
+          String(item.className || '').trim() === activeClassFilter ||
+          String(item.sessionClass || '').trim() === activeClassFilter;
+        const matchSubject =
+          activeSubjectFilter === 'ALL' ||
+          String(item.subject || '').trim() === activeSubjectFilter;
+        const matchPresenter =
+          activePresenterFilter === 'ALL' ||
+          String(item.presenterName || '').trim() === activePresenterFilter;
+        return matchClass && matchSubject && matchPresenter;
+      });
+    }
+
+    function refreshClassFilterDropdown() {
+      const classSelect = document.getElementById('classFilterSelect');
+      const subjectSelect = document.getElementById('subjectFilterSelect');
+      const presenterSelect = document.getElementById('presenterFilterSelect');
+
+      const classes = Array.from(
+        new Set(
+          feedbackEntries
+            .map((item) => String(item.className || '').trim())
+            .filter(Boolean)
+        )
+      ).sort((a, b) => a.localeCompare(b));
+
+      const subjects = Array.from(
+        new Set(
+          feedbackEntries
+            .map((item) => String(item.subject || '').trim())
+            .filter(Boolean)
+        )
+      ).sort((a, b) => a.localeCompare(b));
+
+      const presenters = Array.from(
+        new Set(
+          feedbackEntries
+            .map((item) => String(item.presenterName || '').trim())
+            .filter(Boolean)
+        )
+      ).sort((a, b) => a.localeCompare(b));
+
+      if (activeClassFilter !== 'ALL' && !classes.includes(activeClassFilter)) {
+        activeClassFilter = 'ALL';
+      }
+      if (activeSubjectFilter !== 'ALL' && !subjects.includes(activeSubjectFilter)) {
+        activeSubjectFilter = 'ALL';
+      }
+      if (activePresenterFilter !== 'ALL' && !presenters.includes(activePresenterFilter)) {
+        activePresenterFilter = 'ALL';
+      }
+
+      if (classSelect) {
+        classSelect.innerHTML =
+          `<option value="ALL">All Classes</option>` +
+          classes.map((cls) => `<option value="${escapeHtml(cls)}">${escapeHtml(cls)}</option>`).join('');
+        classSelect.value = activeClassFilter;
+      }
+
+      if (subjectSelect) {
+        subjectSelect.innerHTML =
+          `<option value="ALL">All Subjects</option>` +
+          subjects.map((sub) => `<option value="${escapeHtml(sub)}">${escapeHtml(sub)}</option>`).join('');
+        subjectSelect.value = activeSubjectFilter;
+      }
+
+      if (presenterSelect) {
+        presenterSelect.innerHTML =
+          `<option value="ALL">All Presenters</option>` +
+          presenters.map((p) => `<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`).join('');
+        presenterSelect.value = activePresenterFilter;
+      }
+    }
+
+    function handleClassFilterChange() {
+      const select = document.getElementById('classFilterSelect');
+      activeClassFilter = select ? select.value : 'ALL';
+      renderAdminDashboardAndGrid();
+    }
+
+    function handleSubjectFilterChange() {
+      const select = document.getElementById('subjectFilterSelect');
+      activeSubjectFilter = select ? select.value : 'ALL';
+      renderAdminDashboardAndGrid();
+    }
+
+    function handlePresenterFilterChange() {
+      const select = document.getElementById('presenterFilterSelect');
+      activePresenterFilter = select ? select.value : 'ALL';
+      renderAdminDashboardAndGrid();
+    }
+
+    function focusExcelGridImmediately() {
+      if (!isAdminAuthenticated) {
+        openAdminLoginModal();
+        return;
+      }
+      switchToAdminExcelView();
+      const shell = document.querySelector('.excel-shell');
+      if (shell) {
+        shell.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+      showToast('Opened on-page Excel spreadsheet grid.', 'info');
+    }
+
+    function selectGridCell(coordRef, displayValue) {
+      activeCellState = { ref: coordRef, valueText: displayValue };
+      const coordBadge = document.getElementById('selectedCellCoord');
+      const formulaInput = document.getElementById('formulaBarField');
+      if (coordBadge) coordBadge.textContent = coordRef;
+      if (formulaInput) formulaInput.value = displayValue;
+
+      const cells = document.querySelectorAll('#onPageExcelTable td.sheet-cell');
+      cells.forEach((td) => {
+        td.classList.toggle('active-cell', td.getAttribute('data-coord') === coordRef);
+      });
+    }
+
+    function updateAdminKpis(filteredRows) {
+      const countEl = document.getElementById('kpiTotalResponses');
+      const subEl = document.getElementById('kpiTotalSub');
+      const avgEl = document.getElementById('kpiOverallAvg');
+      const highCatEl = document.getElementById('kpiHighestCat');
+      const highScoreEl = document.getElementById('kpiHighestScore');
+      const lowCatEl = document.getElementById('kpiLowestCat');
+      const lowScoreEl = document.getElementById('kpiLowestScore');
+
+      if (!countEl || !avgEl || !highCatEl || !highScoreEl || !lowCatEl || !lowScoreEl) return;
+
+      countEl.textContent = String(filteredRows.length);
+      if (subEl) {
+        subEl.textContent = activeClassFilter === 'ALL' ? 'All classes' : `Class: ${activeClassFilter}`;
+      }
+
+      if (!filteredRows.length) {
+        avgEl.textContent = '0.00';
+        highCatEl.textContent = '—';
+        highScoreEl.textContent = 'No data yet';
+        lowCatEl.textContent = '—';
+        lowScoreEl.textContent = 'No data yet';
+        return;
+      }
+
+      const overallAvg =
+        filteredRows.reduce((sum, item) => sum + (Number(item.overallRating) || 0), 0) /
+        filteredRows.length;
+      avgEl.textContent = overallAvg.toFixed(2);
+
+      const categoryStats = QUESTIONS.map((q) => {
+        const mean =
+          filteredRows.reduce((sum, item) => sum + (Number(item.ratings?.[q.key]) || 0), 0) /
+          filteredRows.length;
+        return { title: q.title, mean };
+      });
+
+      let highest = categoryStats[0];
+      let lowest = categoryStats[0];
+
+      categoryStats.forEach((cat) => {
+        if (cat.mean > highest.mean) highest = cat;
+        if (cat.mean < lowest.mean) lowest = cat;
+      });
+
+      highCatEl.textContent = highest.title;
+      highScoreEl.textContent = `${highest.mean.toFixed(2)} / 5.00 avg`;
+
+      lowCatEl.textContent = lowest.title;
+      lowScoreEl.textContent = `${lowest.mean.toFixed(2)} / 5.00 avg`;
+    }
+
+    function renderAdminDashboardAndGrid() {
+      refreshClassFilterDropdown();
+      const rows = getEntriesForFilter();
+      updateAdminKpis(rows);
+
+      const host = document.getElementById('excelGridHost');
+      if (!host) return;
+
+      if (!rows.length) {
+        const coordBadge = document.getElementById('selectedCellCoord');
+        const formulaInput = document.getElementById('formulaBarField');
+        if (coordBadge) coordBadge.textContent = 'A1';
+        if (formulaInput) {
+          formulaInput.value = feedbackEntries.length
+            ? `No entries found for class "${activeClassFilter}".`
+            : 'No entries yet. Submit feedback or click "Load Sample Data" to preview.';
+        }
+
+        host.innerHTML = `
+          <div class="empty-grid-state">
+            ${
+              feedbackEntries.length
+                ? `No feedback records match class <strong>${escapeHtml(activeClassFilter)}</strong>.`
+                : 'No feedback entries yet. Submit a response in <strong>Give Feedback</strong> or click <strong>Load Sample Data</strong> above.'
+            }
+          </div>
+        `;
+        return;
+      }
+
+      const qAverages = QUESTIONS.map((q) => {
+        const sum = rows.reduce((acc, item) => acc + (Number(item.ratings?.[q.key]) || 0), 0);
+        return (sum / rows.length).toFixed(2);
+      });
+
+      const finalOverallAvg = (
+        rows.reduce((acc, item) => acc + (Number(item.overallRating) || 0), 0) / rows.length
+      ).toFixed(2);
+
+      const alphaHeaderHtml = `
+        <tr>
+          <th class="alpha-col-th" style="width: 44px;"></th>
+          ${EXCEL_COLS.map((col) => `<th class="alpha-col-th">${col.letter}</th>`).join('')}
+        </tr>
+      `;
+
+      const titleHeaderHtml = `
+        <tr>
+          <th class="field-col-th" style="text-align: center;">1</th>
+          ${EXCEL_COLS.map((col) => `<th class="field-col-th">${escapeHtml(col.header)}</th>`).join('')}
+        </tr>
+      `;
+
+      const cellMap = {};
+
+      const dataRowsHtml = rows
+        .map((item, idx) => {
+          const excelRow = idx + 2;
+          const presenterStr = item.presenterName || '—';
+          const subjectStr = item.subject || '—';
+          const pTimingStr = item.presentationTiming || '—';
+          const pDateStr = item.presentationDate || '—';
+          const r1 = Number(item.ratings?.confidence || 0);
+          const r2 = Number(item.ratings?.communication || 0);
+          const r3 = Number(item.ratings?.presentation || 0);
+          const r4 = Number(item.ratings?.clarity || 0);
+          const r5 = Number(item.ratings?.engagement || 0);
+          const overallVal = Number(item.overallRating || 0).toFixed(2);
+          const commentStr = item.comment || '—';
+          const submittedStr = item.submittedAt || '—';
+
+          const cellsData = [
+            { text: String(idx + 1), formulaVal: `Row #${idx + 1}` },
+            { text: presenterStr, formulaVal: `Presenter: ${presenterStr}` },
+            { text: subjectStr, formulaVal: `Subject: ${subjectStr}` },
+            { text: pTimingStr, formulaVal: `Presentation Timing: ${pTimingStr}` },
+            { text: pDateStr, formulaVal: `Presentation Date: ${pDateStr}` },
+            { text: item.studentName, formulaVal: `Reviewer: ${item.studentName}` },
+            { text: item.className, formulaVal: item.className },
+            { text: item.time, formulaVal: item.time },
+            { text: String(r1), formulaVal: `${r1} / 5 (${RATING_LABELS[r1] || ''})` },
+            { text: String(r2), formulaVal: `${r2} / 5 (${RATING_LABELS[r2] || ''})` },
+            { text: String(r3), formulaVal: `${r3} / 5 (${RATING_LABELS[r3] || ''})` },
+            { text: String(r4), formulaVal: `${r4} / 5 (${RATING_LABELS[r4] || ''})` },
+            { text: String(r5), formulaVal: `${r5} / 5 (${RATING_LABELS[r5] || ''})` },
+            {
+              text: `${overallVal} / 5.00`,
+              formulaVal: `=AVERAGE(I${excelRow}:M${excelRow})  =>  ${overallVal} / 5.00`,
+            },
+            { text: commentStr, formulaVal: commentStr },
+            { text: submittedStr, formulaVal: submittedStr },
+          ];
+
+          const tdsHtml = cellsData
+            .map((cell, cIdx) => {
+              const coord = `${EXCEL_COLS[cIdx].letter}${excelRow}`;
+              cellMap[coord] = cell.formulaVal;
+              const isSelected = activeCellState.ref === coord;
+              const bolded = cIdx === 1 || cIdx === 13 ? `<strong>${escapeHtml(cell.text)}</strong>` : escapeHtml(cell.text);
+
+              return `
+                <td
+                  class="sheet-cell ${isSelected ? 'active-cell' : ''}"
+                  data-coord="${coord}"
+                  onclick="selectGridCell('${coord}', decodeURIComponent('${encodeURIComponent(cell.formulaVal)}'))"
+                >${bolded}</td>
+              `;
+            })
+            .join('');
+
+          return `
+            <tr>
+              <td class="row-index-td">${excelRow}</td>
+              ${tdsHtml}
+            </tr>
+          `;
+        })
+        .join('');
+
+      const lastDataRow = rows.length + 1;
+      const avgRowNum = lastDataRow + 1;
+
+      const avgCellsData = [
+        { text: 'AVG', formulaVal: `Consolidated averages across ${rows.length} entry row(s)` },
+        { text: `FINAL AVERAGE (${rows.length})`, formulaVal: `FINAL AVERAGE across ${rows.length} response(s)` },
+        { text: activeSubjectFilter === 'ALL' ? 'All Subjects' : activeSubjectFilter, formulaVal: activeSubjectFilter },
+        { text: '—', formulaVal: 'Consolidated Summary Row' },
+        { text: '—', formulaVal: 'Consolidated Summary Row' },
+        { text: '—', formulaVal: 'Consolidated Summary Row' },
+        { text: activeClassFilter === 'ALL' ? 'All Classes' : activeClassFilter, formulaVal: activeClassFilter },
+        { text: '—', formulaVal: 'Consolidated Summary Row' },
+        { text: `${qAverages[0]} / 5`, formulaVal: `=AVERAGE(I2:I${lastDataRow})  =>  ${qAverages[0]}` },
+        { text: `${qAverages[1]} / 5`, formulaVal: `=AVERAGE(J2:J${lastDataRow})  =>  ${qAverages[1]}` },
+        { text: `${qAverages[2]} / 5`, formulaVal: `=AVERAGE(K2:K${lastDataRow})  =>  ${qAverages[2]}` },
+        { text: `${qAverages[3]} / 5`, formulaVal: `=AVERAGE(L2:L${lastDataRow})  =>  ${qAverages[3]}` },
+        { text: `${qAverages[4]} / 5`, formulaVal: `=AVERAGE(M2:M${lastDataRow})  =>  ${qAverages[4]}` },
+        {
+          text: `${finalOverallAvg} / 5.00`,
+          formulaVal: `=AVERAGE(N2:N${lastDataRow})  =>  ${finalOverallAvg} / 5.00`,
+        },
+        { text: 'Consolidated Average', formulaVal: 'Consolidated Average across all filtered rows' },
+        { text: '—', formulaVal: 'Summary Row' },
+      ];
+
+      avgCellsData.forEach((cell, cIdx) => {
+        const coord = `${EXCEL_COLS[cIdx].letter}${avgRowNum}`;
+        cellMap[coord] = cell.formulaVal;
+      });
+
+      const summaryRowHtml = `
+        <tr class="final-avg-row">
+          <td class="row-index-td">${avgRowNum}</td>
+          ${avgCellsData
+            .map((cell, cIdx) => {
+              const coord = `${EXCEL_COLS[cIdx].letter}${avgRowNum}`;
+              const isSelected = activeCellState.ref === coord;
+              return `
+                <td
+                  class="sheet-cell ${isSelected ? 'active-cell' : ''}"
+                  data-coord="${coord}"
+                  onclick="selectGridCell('${coord}', decodeURIComponent('${encodeURIComponent(cell.formulaVal)}'))"
+                >${escapeHtml(cell.text)}</td>
+              `;
+            })
+            .join('')}
+        </tr>
+      `;
+
+      host.innerHTML = `
+        <table id="onPageExcelTable" class="spreadsheet-table">
+          <thead>
+            ${alphaHeaderHtml}
+            ${titleHeaderHtml}
+          </thead>
+          <tbody>
+            ${dataRowsHtml}
+            ${summaryRowHtml}
+          </tbody>
+        </table>
+      `;
+
+      const fallbackCoord = cellMap[activeCellState.ref] ? activeCellState.ref : 'N2';
+      selectGridCell(fallbackCoord, cellMap[fallbackCoord]);
+    }
+
+    function copyExcelGridToClipboard() {
+      const rows = getEntriesForFilter();
+      if (!rows.length) {
+        showToast('No spreadsheet rows to copy.', 'info');
+        return;
+      }
+
+      const headers = EXCEL_COLS.map((col) => col.header);
+      const bodyMatrix = rows.map((item, idx) => [
+        String(idx + 1),
+        item.presenterName || '—',
+        item.subject || '—',
+        item.presentationTiming || '—',
+        item.presentationDate || '—',
+        item.studentName,
+        item.className,
+        item.time,
+        String(Number(item.ratings?.confidence || 0)),
+        String(Number(item.ratings?.communication || 0)),
+        String(Number(item.ratings?.presentation || 0)),
+        String(Number(item.ratings?.clarity || 0)),
+        String(Number(item.ratings?.engagement || 0)),
+        Number(item.overallRating || 0).toFixed(2),
+        item.comment || '—',
+        item.submittedAt || '—',
+      ]);
+
+      const qAvgs = QUESTIONS.map((q) => {
+        const sum = rows.reduce((acc, item) => acc + (Number(item.ratings?.[q.key]) || 0), 0);
+        return (sum / rows.length).toFixed(2);
+      });
+
+      const finalAvg = (
+        rows.reduce((acc, item) => acc + (Number(item.overallRating) || 0), 0) / rows.length
+      ).toFixed(2);
+
+      const summaryRow = [
+        'AVG',
+        `FINAL AVERAGE (${rows.length})`,
+        activeSubjectFilter === 'ALL' ? 'All Subjects' : activeSubjectFilter,
+        '—',
+        '—',
+        '—',
+        activeClassFilter === 'ALL' ? 'All Classes' : activeClassFilter,
+        '—',
+        qAvgs[0],
+        qAvgs[1],
+        qAvgs[2],
+        qAvgs[3],
+        qAvgs[4],
+        finalAvg,
+        'Consolidated Average',
+        '—',
+      ];
+
+      const tsv = [headers, ...bodyMatrix, summaryRow]
+        .map((row) => row.map((val) => String(val ?? '').replace(/\t|\r?\n/g, ' ')).join('\t'))
+        .join('\n');
+
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = tsv;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(
+          ok ? 'Excel grid copied to clipboard. Ready to paste into Excel or Google Sheets.' : 'Copy was blocked by browser.',
+          ok ? 'success' : 'error'
+        );
+      } catch (err) {
+        console.error('Clipboard copy error:', err);
+        showToast('Failed to copy Excel grid.', 'error');
+      }
+    }
+
+    function loadSampleFeedbackData() {
+      const today = getTodayIsoDate();
+      const sampleRows = [
+        {
+          id: 'sample_1',
+          presenterName: 'Aarav Sharma',
+          subject: 'Computer Networks',
+          presentationTiming: '10:15 AM - 10:35 AM',
+          presentationDate: today,
+          studentName: 'Neha Verma',
+          className: 'BCA 5th Sem',
+          time: '10:22 AM',
+          ratings: { confidence: 5, communication: 4, presentation: 5, clarity: 4, engagement: 4 },
+          overallRating: 4.4,
+          comment: 'Clear slides and strong examples.',
+          submittedAt: 'Dec 2, 2026, 10:22 AM',
+        },
+        {
+          id: 'sample_2',
+          presenterName: 'Aarav Sharma',
+          subject: 'Computer Networks',
+          presentationTiming: '10:15 AM - 10:35 AM',
+          presentationDate: today,
+          studentName: 'Rohan Gupta',
+          className: 'BCA 5th Sem',
+          time: '10:25 AM',
+          ratings: { confidence: 4, communication: 5, presentation: 4, clarity: 5, engagement: 4 },
+          overallRating: 4.4,
+          comment: 'Very clear explanation of key points.',
+          submittedAt: 'Dec 2, 2026, 10:25 AM',
+        },
+        {
+          id: 'sample_3',
+          presenterName: 'Ananya Singh',
+          subject: 'Database Systems',
+          presentationTiming: '11:00 AM - 11:20 AM',
+          presentationDate: today,
+          studentName: 'Kabir Mehta',
+          className: 'B.Sc IT 3rd Year',
+          time: '11:14 AM',
+          ratings: { confidence: 4, communication: 4, presentation: 4, clarity: 4, engagement: 5 },
+          overallRating: 4.2,
+          comment: 'Great audience interaction and pacing.',
+          submittedAt: 'Dec 2, 2026, 11:14 AM',
+        },
+      ];
+
+      feedbackEntries = feedbackEntries.concat(sampleRows);
+      saveEntriesToStorage();
+      renderAdminDashboardAndGrid();
+      showToast('Added 3 sample presentation feedback rows to the Excel grid.', 'success');
+    }
+
+    function resetClearAllState() {
+      isClearArmed = false;
+      if (clearArmedTimer) {
+        clearTimeout(clearArmedTimer);
+        clearArmedTimer = null;
+      }
+      const btn = document.getElementById('btnClearAllData');
+      const label = document.getElementById('clearAllBtnLabel');
+      btn?.classList.remove('armed');
+      if (label) label.textContent = 'Clear All Data';
+    }
+
+    function handleClearAllClick() {
+      if (!feedbackEntries.length) {
+        showToast('There is no feedback data to clear.', 'info');
+        return;
+      }
+
+      if (!isClearArmed) {
+        isClearArmed = true;
+        const btn = document.getElementById('btnClearAllData');
+        const label = document.getElementById('clearAllBtnLabel');
+        btn?.classList.add('armed');
+        if (label) label.textContent = 'Confirm Clear All?';
+        showToast('Click "Confirm Clear All?" once more within 5 seconds to delete all records.', 'error');
+
+        clearArmedTimer = setTimeout(() => {
+          resetClearAllState();
+        }, 5000);
+        return;
+      }
+
+      resetClearAllState();
+      feedbackEntries = [];
+      activeClassFilter = 'ALL';
+      activeSubjectFilter = 'ALL';
+      activePresenterFilter = 'ALL';
+      saveEntriesToStorage();
+      renderAdminDashboardAndGrid();
+      showToast('All feedback entries have been cleared.', 'info');
+    }
+
+    /* =====================================================================
+       INITIALIZATION
+       ===================================================================== */
+    document.addEventListener('DOMContentLoaded', () => {
+      loadEntriesFromStorage();
+      refreshAdminHeaderButton();
+      updateBrandTitleFromName(document.getElementById('studentName')?.value || '');
+      renderStudentActiveSessionBanner();
+
+      const dateInput = document.getElementById('sessionDateInput');
+      if (dateInput && !dateInput.value) {
+        dateInput.value = getTodayIsoDate();
+      }
+
+      syncCurrentClockTime(false);
+      renderAllFiveQuestions();
+
+      document.getElementById('feedbackForm')?.addEventListener('submit', handleFeedbackFormSubmit);
+
+      const modalBackdrop = document.getElementById('adminLoginModal');
+      modalBackdrop?.addEventListener('click', (e) => {
+        if (e.target === modalBackdrop) {
+          closeAdminLoginModal();
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeAdminLoginModal();
+        }
+      });
+
+      document.getElementById('studentName')?.addEventListener('input', (e) => {
+        e.target.classList.remove('error-field');
+        document.getElementById('studentNameError')?.classList.remove('show');
+        updateBrandTitleFromName(e.target.value);
+      });
+
+      document.getElementById('classNameField')?.addEventListener('input', (e) => {
+        e.target.classList.remove('error-field');
+        document.getElementById('classNameError')?.classList.remove('show');
+      });
+
+      document.getElementById('timeField')?.addEventListener('input', (e) => {
+        e.target.classList.remove('error-field');
+        document.getElementById('timeError')?.classList.remove('show');
+      });
+    });
+  </script>
+</body>
+</html>
