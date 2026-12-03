@@ -44,9 +44,6 @@
           id="btnManualSync"
           class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white/15 hover:bg-white/25 border border-white/30 text-white transition cursor-pointer"
         >
-          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-          </svg>
           <span>Sync Data</span>
         </button>
 
@@ -56,9 +53,6 @@
           onclick="openExcelSheetView()"
           class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-500 hover:bg-emerald-600 text-white shadow-sm transition cursor-pointer"
         >
-          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M3 14h18M9 4v16M15 4v16M4 4h16a1 1 0 011 1v14a1 1 0 01-1 1H4a1 1 0 01-1-1V5a1 1 0 011-1z" />
-          </svg>
           <span>View in Excel</span>
         </button>
       </div>
@@ -74,6 +68,7 @@
       <button
         type="button"
         id="btnCloseAlert"
+        onclick="hideAlert()"
         class="text-xs font-bold px-2 py-1 rounded-lg hover:bg-black/5 cursor-pointer"
       >
         &#x2715;
@@ -127,9 +122,14 @@
         <!-- Active Session Banner -->
         <div
           id="activeSessionBanner"
-          class="mb-5 p-4 rounded-xl bg-amber-50 border border-amber-300 text-sm font-semibold text-amber-900"
+          class="mb-6 p-5 sm:p-6 rounded-2xl bg-gradient-to-br from-indigo-50 via-blue-50 to-white border-2 border-[#29489e] shadow-md text-[#162033]"
         >
-          No active presenter set yet. Once Admin sets a session, Presenter Name, Subject, and Timing will update here automatically.
+          <div class="flex items-center gap-3">
+            <span class="w-3 h-3 rounded-full bg-amber-500 animate-pulse"></span>
+            <span class="text-sm sm:text-base font-bold text-amber-900">
+              No active presenter set yet. Once Admin sets a session, Presenter Name, Subject, and Timing will update here automatically.
+            </span>
+          </div>
         </div>
 
         <form id="feedbackForm" novalidate class="space-y-4">
@@ -229,7 +229,6 @@
             <button
               type="submit"
               id="btnSubmitFeedback"
-              onclick="window.handleFeedbackFormSubmit && window.handleFeedbackFormSubmit(event)"
               class="w-full sm:w-auto px-6 py-3 rounded-xl bg-[#29489e] hover:bg-[#1e3a8a] text-white text-sm font-bold shadow-sm transition cursor-pointer"
             >
               Submit Feedback
@@ -254,7 +253,7 @@
       <div id="adminLoginCard" class="bg-white border border-[#dbe2ee] rounded-2xl p-6 max-w-md mx-auto shadow-sm">
         <h2 class="text-lg font-bold text-[#162033]">Admin Login Required</h2>
         <p class="text-sm text-[#5c6a82] mt-1 mb-4">
-          Enter Admin Password to manage presentation sessions and view the Excel results sheet.
+          Enter Admin Password to manage presentation sessions, customize rating questions, and view the Excel results sheet.
         </p>
 
         <form id="adminLoginForm" class="space-y-3">
@@ -266,7 +265,7 @@
               type="password"
               id="adminPassInput"
               required
-              placeholder="Enter password (e.g., admin123)"
+              placeholder="Enter password"
               class="w-full px-3.5 py-2.5 rounded-xl border border-[#dbe2ee] text-sm focus:outline-none focus:border-[#29489e]"
             />
           </div>
@@ -360,7 +359,7 @@
                   type="text"
                   id="sessionPresenter"
                   required
-                  placeholder="e.g., Muskan Jaswal"
+                  placeholder="Enter Name"
                   class="w-full px-3.5 py-2.5 rounded-xl border border-[#dbe2ee] text-sm"
                 />
               </div>
@@ -373,7 +372,7 @@
                   type="text"
                   id="sessionClass"
                   required
-                  placeholder="e.g., BCA 5th Sem"
+                  placeholder="e.g., BCA/BBA"
                   class="w-full px-3.5 py-2.5 rounded-xl border border-[#dbe2ee] text-sm"
                 />
               </div>
@@ -386,7 +385,7 @@
                   type="text"
                   id="sessionSubject"
                   required
-                  placeholder="e.g., Computer Network"
+                  placeholder="Enter Topic Name"
                   class="w-full px-3.5 py-2.5 rounded-xl border border-[#dbe2ee] text-sm"
                 />
               </div>
@@ -443,6 +442,36 @@
             <h3 class="text-sm font-bold text-[#162033] mb-2.5">Configured Sessions</h3>
             <div id="sessionList" class="space-y-2.5"></div>
           </div>
+        </div>
+
+        <!-- Topic-wise Customizable 5 Rating Questions Card -->
+        <div class="bg-white border border-[#dbe2ee] rounded-2xl p-4 sm:p-6 shadow-sm">
+          <div class="flex flex-wrap items-start justify-between gap-3 mb-4">
+            <div>
+              <h2 class="text-lg font-bold text-[#162033]">Customize 5 Rating Questions (Optional)</h2>
+              <p class="text-sm text-[#5c6a82] mt-0.5">
+                Default questions stay active by default. Edit below anytime if you want topic-specific questions.
+              </p>
+            </div>
+            <button
+              type="button"
+              id="btnResetDefaultQuestions"
+              onclick="resetDefaultQuestions()"
+              class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 hover:bg-slate-200 text-[#162033] border border-[#dbe2ee] transition cursor-pointer"
+            >
+              Reset Default
+            </button>
+          </div>
+
+          <form id="customQuestionsForm" class="space-y-3">
+            <div id="questionCustomizerList" class="space-y-3"></div>
+            <button
+              type="submit"
+              class="px-5 py-2.5 rounded-xl bg-[#29489e] hover:bg-[#1e3a8a] text-white text-sm font-bold shadow-sm transition cursor-pointer"
+            >
+              Save Rating Questions
+            </button>
+          </form>
         </div>
 
         <!-- Results & On-Page Excel Sheet -->
@@ -576,14 +605,15 @@
     const DEFAULT_GOOGLE_SHEET_URL = "https://docs.google.com/spreadsheets/";
     const SHEET_URL_STORAGE_KEY = "student_feedback_google_sheet_url_v1";
     const LOCAL_CACHE_KEY = "student_feedback_portal_cache_v3";
+    const CUSTOM_QUESTIONS_KEY = "student_feedback_custom_questions_v1";
     const ADMIN_PASSCODE = "admin123";
 
-    const RATING_QUESTIONS = [
-      { key: "q1", label: "1. Overall Experience", desc: "Overall presentation quality and delivery." },
-      { key: "q2", label: "2. Learning & Takeaways", desc: "How informative and valuable the session was." },
-      { key: "q3", label: "3. Clarity & Structure", desc: "Logical flow, slide organization, and explanation clarity." },
-      { key: "q4", label: "4. Confidence & Communication", desc: "Voice modulation, body language, and confidence." },
-      { key: "q5", label: "5. Audience Engagement", desc: "Interaction, Q&A handling, and keeping listeners engaged." }
+    const DEFAULT_RATING_QUESTIONS = [
+      { key: "q1", label: "1. Confidence", desc: "Self-assurance, composure, and conviction while speaking or presenting." },
+      { key: "q2", label: "2. Communication Skills", desc: "Clarity of speech, tone, pacing, and ability to express ideas effectively." },
+      { key: "q3", label: "3. Presentation Skills", desc: "Structure, slide/visual organization, posture, and delivery quality." },
+      { key: "q4", label: "4. Clarity of Explanation", desc: "How clearly concepts, examples, and answers were explained." },
+      { key: "q5", label: "5. Audience Engagement", desc: "Ability to hold attention, encourage participation, and connect with listeners." }
     ];
 
     const SCALE_LABELS = {
@@ -594,16 +624,18 @@
       5: "Excellent"
     };
 
+    let RATING_QUESTIONS = DEFAULT_RATING_QUESTIONS.map((q) => ({ ...q }));
+
     const state = {
       isAdminLoggedIn: false,
-      sessions: [],
       feedbacks: [],
+      sessions: [],
       ratings: { q1: 0, q2: 0, q3: 0, q4: 0, q5: 0 },
       clearArmed: false
     };
 
-    function escapeHtml(val) {
-      return String(val ?? "")
+    function escapeHtml(value) {
+      return String(value ?? "")
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
@@ -611,36 +643,26 @@
         .replace(/'/g, "&#39;");
     }
 
-    function showAlert(type, msg) {
-      const box = document.getElementById("alertBanner");
-      const text = document.getElementById("alertMessage");
-      if (!box || !text) return;
-      text.textContent = msg;
-      box.className = "mb-4 px-4 py-3 rounded-xl border text-sm font-medium flex items-center justify-between gap-3";
-      if (type === "ok") {
-        box.classList.add("bg-emerald-50", "border-emerald-300", "text-emerald-900");
-      } else if (type === "err") {
-        box.classList.add("bg-red-50", "border-red-300", "text-red-900");
-      } else {
-        box.classList.add("bg-amber-50", "border-amber-300", "text-amber-900");
-      }
+    function showAlert(type, message) {
+      const banner = document.getElementById("alertBanner");
+      const msgEl = document.getElementById("alertMessage");
+      if (!banner || !msgEl) return;
+
+      const styles = {
+        ok: "bg-emerald-50 border-emerald-300 text-emerald-900",
+        warn: "bg-amber-50 border-amber-300 text-amber-900",
+        err: "bg-red-50 border-red-300 text-red-900"
+      };
+
+      banner.className = `mb-4 px-4 py-3 rounded-xl border text-sm font-medium flex items-center justify-between gap-3 ${
+        styles[type] || styles.ok
+      }`;
+      msgEl.textContent = message;
+      banner.classList.remove("hidden");
     }
 
     function hideAlert() {
-      const box = document.getElementById("alertBanner");
-      if (box) box.classList.add("hidden");
-    }
-
-    function saveCacheToStorage() {
-      try {
-        localStorage.setItem(
-          LOCAL_CACHE_KEY,
-          JSON.stringify({
-            sessions: state.sessions,
-            feedbacks: state.feedbacks
-          })
-        );
-      } catch (e) {}
+      document.getElementById("alertBanner")?.classList.add("hidden");
     }
 
     function loadCacheFromStorage() {
@@ -648,30 +670,131 @@
         const raw = localStorage.getItem(LOCAL_CACHE_KEY);
         if (!raw) return;
         const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed.sessions)) state.sessions = parsed.sessions;
         if (Array.isArray(parsed.feedbacks)) state.feedbacks = parsed.feedbacks;
-      } catch (e) {}
+        if (Array.isArray(parsed.sessions)) state.sessions = parsed.sessions;
+      } catch (err) {}
     }
 
-    function formatTime12Hour(hhmm) {
-      const parts = String(hhmm || "").split(":");
-      if (parts.length < 2) return hhmm || "";
-      let h = parseInt(parts[0], 10);
-      const m = parts[1].padStart(2, "0");
-      const ampm = h >= 12 ? "PM" : "AM";
-      h = h % 12 || 12;
-      return `${String(h).padStart(2, "0")}:${m} ${ampm}`;
+    function saveCacheToStorage() {
+      try {
+        localStorage.setItem(
+          LOCAL_CACHE_KEY,
+          JSON.stringify({
+            feedbacks: state.feedbacks,
+            sessions: state.sessions
+          })
+        );
+      } catch (err) {}
     }
+
+    function loadCustomQuestions() {
+      try {
+        const raw = localStorage.getItem(CUSTOM_QUESTIONS_KEY);
+        if (!raw) {
+          RATING_QUESTIONS = DEFAULT_RATING_QUESTIONS.map((q) => ({ ...q }));
+          return;
+        }
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed) && parsed.length === 5) {
+          RATING_QUESTIONS = DEFAULT_RATING_QUESTIONS.map((def, idx) => {
+            const item = parsed[idx] || {};
+            return {
+              key: def.key,
+              label: String(item.label || "").trim() || def.label,
+              desc: String(item.desc || "").trim() || def.desc
+            };
+          });
+        } else {
+          RATING_QUESTIONS = DEFAULT_RATING_QUESTIONS.map((q) => ({ ...q }));
+        }
+      } catch (err) {
+        RATING_QUESTIONS = DEFAULT_RATING_QUESTIONS.map((q) => ({ ...q }));
+      }
+    }
+
+    function renderQuestionCustomizer() {
+      const host = document.getElementById("questionCustomizerList");
+      if (!host) return;
+
+      host.innerHTML = RATING_QUESTIONS.map(
+        (q, idx) => `
+          <div class="p-3.5 rounded-xl border border-[#dbe2ee] bg-slate-50/70 grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div>
+              <label for="cqTitle_${idx}" class="block text-xs font-bold text-[#162033] mb-1">
+                Question ${idx + 1} Title
+              </label>
+              <input
+                type="text"
+                id="cqTitle_${idx}"
+                value="${escapeHtml(q.label)}"
+                class="w-full px-3 py-2 rounded-xl border border-[#dbe2ee] bg-white text-sm text-[#162033]"
+              />
+            </div>
+            <div>
+              <label for="cqDesc_${idx}" class="block text-xs font-bold text-[#162033] mb-1">
+                Question ${idx + 1} Hint / Description
+              </label>
+              <input
+                type="text"
+                id="cqDesc_${idx}"
+                value="${escapeHtml(q.desc)}"
+                class="w-full px-3 py-2 rounded-xl border border-[#dbe2ee] bg-white text-sm text-[#162033]"
+              />
+            </div>
+          </div>
+        `
+      ).join("");
+    }
+
+    function saveCustomQuestions(event) {
+      if (event) event.preventDefault();
+      const updated = DEFAULT_RATING_QUESTIONS.map((def, idx) => {
+        const titleVal = (document.getElementById(`cqTitle_${idx}`)?.value || "").trim();
+        const descVal = (document.getElementById(`cqDesc_${idx}`)?.value || "").trim();
+        return {
+          key: def.key,
+          label: titleVal || def.label,
+          desc: descVal || def.desc
+        };
+      });
+      RATING_QUESTIONS = updated;
+      try {
+        localStorage.setItem(CUSTOM_QUESTIONS_KEY, JSON.stringify(updated));
+      } catch (err) {}
+      renderRatingQuestions();
+      renderQuestionCustomizer();
+      showAlert("ok", "Rating questions updated for the feedback form.");
+    }
+
+    function resetDefaultQuestions() {
+      RATING_QUESTIONS = DEFAULT_RATING_QUESTIONS.map((q) => ({ ...q }));
+      try {
+        localStorage.removeItem(CUSTOM_QUESTIONS_KEY);
+      } catch (err) {}
+      renderRatingQuestions();
+      renderQuestionCustomizer();
+      showAlert("ok", "Reset to default 5 rating questions.");
+    }
+    window.resetDefaultQuestions = resetDefaultQuestions;
 
     function formatDateReadable(isoDate) {
       if (!isoDate) return "";
-      const dt = new Date(`${isoDate}T00:00:00`);
-      if (Number.isNaN(dt.getTime())) return isoDate;
-      return dt.toLocaleDateString("en-GB", {
-        day: "2-digit",
-        month: "short",
-        year: "numeric"
-      });
+      const parts = String(isoDate).split("-");
+      if (parts.length !== 3) return String(isoDate);
+      const dt = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+      if (Number.isNaN(dt.getTime())) return String(isoDate);
+      return dt.toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
+    }
+
+    function formatTime12Hour(time24) {
+      if (!time24) return "";
+      const [hStr, mStr] = String(time24).split(":");
+      const h = Number(hStr);
+      const m = Number(mStr);
+      if (Number.isNaN(h) || Number.isNaN(m)) return String(time24);
+      const suffix = h >= 12 ? "PM" : "AM";
+      const h12 = h % 12 === 0 ? 12 : h % 12;
+      return `${String(h12).padStart(2, "0")}:${String(m).padStart(2, "0")} ${suffix}`;
     }
 
     function deriveMonthString(dateInput) {
@@ -695,9 +818,13 @@
 
       if (!active) {
         if (banner) {
-          banner.className = "mb-5 p-4 rounded-xl bg-amber-50 border border-amber-300 text-sm font-semibold text-amber-900";
-          banner.textContent =
-            "No active presenter set yet. Once Admin sets a session, Presenter Name, Subject, and Timing will update here automatically.";
+          banner.className = "mb-6 p-5 sm:p-6 rounded-2xl bg-amber-50 border-2 border-amber-400 shadow-sm text-sm sm:text-base font-bold text-amber-950";
+          banner.innerHTML = `
+            <div class="flex items-center gap-3">
+              <span class="w-3 h-3 rounded-full bg-amber-500 animate-pulse shrink-0"></span>
+              <span>No active presenter set yet. Once Admin sets a session, Presenter Name, Subject, and Timing will update here automatically.</span>
+            </div>
+          `;
         }
         if (pInput) pInput.value = "";
         if (sInput) sInput.value = "";
@@ -706,15 +833,46 @@
       }
 
       if (banner) {
-        banner.className = "mb-5 p-4 rounded-xl bg-indigo-50 border border-indigo-200 text-sm text-indigo-950";
+        const initials = String(active.presenterName || "P")
+          .trim()
+          .split(/\s+/)
+          .map((w) => w[0])
+          .join("")
+          .slice(0, 2)
+          .toUpperCase() || "P";
+
+        banner.className = "mb-6 p-5 sm:p-6 rounded-2xl bg-gradient-to-br from-[#eef2ff] via-[#e0e7ff] to-white border-2 border-[#29489e] shadow-md text-[#162033]";
         banner.innerHTML = `
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-extrabold uppercase bg-[#29489e] text-white mb-1">Active Session</span>
-              <div class="font-bold text-base">Presenter: ${escapeHtml(active.presenterName)} (${escapeHtml(active.presenterClass || "")})</div>
-              <div class="text-xs sm:text-sm text-indigo-900 mt-0.5">
-                Subject: <strong>${escapeHtml(active.subject)}</strong> &bull; Timing: <strong>${escapeHtml(active.timing)}</strong>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+              <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-[#29489e] text-white flex items-center justify-center text-lg sm:text-xl font-extrabold shadow-sm shrink-0">
+                ${escapeHtml(initials)}
               </div>
+              <div>
+                <div class="flex flex-wrap items-center gap-2 mb-1">
+                  <span class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-xs font-extrabold uppercase tracking-wide bg-emerald-600 text-white shadow-sm">
+                    <span class="w-2 h-2 rounded-full bg-white animate-ping"></span>
+                    Live Active Session
+                  </span>
+                  <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-white/90 text-[#29489e] border border-[#c7d2fe]">
+                    ${escapeHtml(active.presenterClass || "Class")}
+                  </span>
+                </div>
+                <div class="font-extrabold text-xl sm:text-2xl text-[#0f172a] leading-tight">
+                  ${escapeHtml(active.presenterName)}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4 pt-4 border-t border-[#c7d2fe]">
+            <div class="p-3 rounded-xl bg-white/90 border border-[#dbe2ee]">
+              <div class="text-[11px] font-extrabold uppercase tracking-wider text-[#5c6a82]">Subject / Topic</div>
+              <div class="text-sm sm:text-base font-bold text-[#29489e] mt-0.5">${escapeHtml(active.subject)}</div>
+            </div>
+            <div class="p-3 rounded-xl bg-white/90 border border-[#dbe2ee]">
+              <div class="text-[11px] font-extrabold uppercase tracking-wider text-[#5c6a82]">Presentation Timing</div>
+              <div class="text-sm sm:text-base font-bold text-[#162033] mt-0.5">${escapeHtml(active.timing)}</div>
             </div>
           </div>
         `;
@@ -755,13 +913,17 @@
           .join("");
 
         return `
-          <div class="p-3.5 sm:p-4 rounded-xl border ${selected ? "border-[#29489e]/50 bg-indigo-50/20" : "border-[#dbe2ee] bg-slate-50/60"}">
+          <div class="p-3.5 sm:p-4 rounded-xl border ${
+            selected ? "border-[#29489e]/50 bg-indigo-50/20" : "border-[#dbe2ee] bg-slate-50/60"
+          }">
             <div class="flex items-center justify-between gap-2 mb-2.5">
               <div>
                 <h3 class="text-sm font-bold text-[#162033]">${escapeHtml(q.label)}</h3>
                 <p class="text-xs text-[#5c6a82]">${escapeHtml(q.desc)}</p>
               </div>
-              <span class="px-2.5 py-1 rounded-full text-xs font-bold ${selected ? "bg-[#29489e] text-white" : "bg-slate-200 text-slate-700"}">
+              <span class="px-2.5 py-1 rounded-full text-xs font-bold ${
+                selected ? "bg-[#29489e] text-white" : "bg-slate-200 text-slate-700"
+              }">
                 ${selected ? `${selected}/5` : "Select 1-5"}
               </span>
             </div>
@@ -913,7 +1075,6 @@
 
       postToGoogleSheet(syncPayload);
     }
-    window.handleFeedbackFormSubmit = handleFeedbackFormSubmit;
 
     function renderSessionsList() {
       const host = document.getElementById("sessionList");
@@ -929,9 +1090,11 @@
       }
 
       host.innerHTML = state.sessions
-        .map((s) => {
-          return `
-            <div class="p-3.5 rounded-xl border ${s.active ? "border-[#29489e] bg-indigo-50/40" : "border-[#dbe2ee] bg-slate-50"} flex flex-wrap items-center justify-between gap-3">
+        .map(
+          (s) => `
+            <div class="p-3.5 rounded-xl border ${
+              s.active ? "border-[#29489e] bg-indigo-50/40" : "border-[#dbe2ee] bg-slate-50"
+            } flex flex-wrap items-center justify-between gap-3">
               <div>
                 <div class="text-sm font-bold text-[#162033]">
                   ${escapeHtml(s.presenterName)} &bull; <span class="text-[#29489e]">${escapeHtml(s.presenterClass)}</span> &mdash; ${escapeHtml(s.subject)}
@@ -955,8 +1118,8 @@
                 </button>
               </div>
             </div>
-          `;
-        })
+          `
+        )
         .join("");
     }
 
@@ -1138,8 +1301,8 @@
       }
 
       tbody.innerHTML = filtered
-        .map((r) => {
-          return `
+        .map(
+          (r) => `
             <tr class="hover:bg-slate-50">
               <td class="px-3 py-2.5 font-mono text-xs text-[#5c6a82]">${escapeHtml(r.ID)}</td>
               <td class="px-3 py-2.5 whitespace-nowrap">${escapeHtml(r.SubmittedAt)}</td>
@@ -1166,8 +1329,8 @@
                 </button>
               </td>
             </tr>
-          `;
-        })
+          `
+        )
         .join("");
     }
 
@@ -1208,6 +1371,7 @@
         if (dashArea) dashArea.classList.remove("hidden");
         if (badge) badge.textContent = String(state.feedbacks.length);
         renderSessionsList();
+        renderQuestionCustomizer();
         renderResults();
       } else {
         if (syncBar) {
@@ -1308,7 +1472,9 @@
         try {
           const img = new Image();
           const sep = WEB_APP_URL.includes("?") ? "&" : "?";
-          img.src = `${WEB_APP_URL}${sep}action=${encodeURIComponent(payload.action || "")}&data=${encodeURIComponent(JSON.stringify(payload))}&_t=${Date.now()}`;
+          img.src = `${WEB_APP_URL}${sep}action=${encodeURIComponent(payload.action || "")}&data=${encodeURIComponent(
+            JSON.stringify(payload)
+          )}&_t=${Date.now()}`;
           updateSyncBadge(true, "Sent via Fallback");
         } catch (e2) {
           updateSyncBadge(false, "Local Mode (Offline)");
@@ -1378,8 +1544,22 @@
       }
     }
 
+    function activateTabById(targetId) {
+      document.querySelectorAll(".tab-btn").forEach((b) => {
+        const active = b.getAttribute("data-tab") === targetId;
+        b.setAttribute("aria-selected", active ? "true" : "false");
+        b.className = active
+          ? "tab-btn px-4 py-2.5 rounded-xl text-sm font-bold border bg-[#29489e] text-white border-[#29489e] shadow-sm transition cursor-pointer"
+          : "tab-btn px-4 py-2.5 rounded-xl text-sm font-bold border bg-white text-[#5c6a82] border-[#dbe2ee] hover:bg-slate-50 transition cursor-pointer";
+      });
+      document.querySelectorAll(".tab-panel").forEach((panel) => {
+        panel.classList.toggle("hidden", panel.id !== targetId);
+      });
+    }
+
     document.addEventListener("DOMContentLoaded", () => {
       loadCacheFromStorage();
+      loadCustomQuestions();
 
       const datePickerEl = document.getElementById("sessionDatePicker");
       if (datePickerEl && !datePickerEl.value) {
@@ -1395,26 +1575,20 @@
       }
 
       renderRatingQuestions();
+      renderQuestionCustomizer();
       syncActiveSessionToFeedbackForm();
       applyAdminVisibilityUI();
 
       document.querySelectorAll(".tab-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
           const targetId = btn.getAttribute("data-tab");
-          document.querySelectorAll(".tab-btn").forEach((b) => {
-            const active = b === btn;
-            b.setAttribute("aria-selected", active ? "true" : "false");
-            b.className = active
-              ? "tab-btn px-4 py-2.5 rounded-xl text-sm font-bold border bg-[#29489e] text-white border-[#29489e] shadow-sm transition cursor-pointer"
-              : "tab-btn px-4 py-2.5 rounded-xl text-sm font-bold border bg-white text-[#5c6a82] border-[#dbe2ee] hover:bg-slate-50 transition cursor-pointer";
-          });
-          document.querySelectorAll(".tab-panel").forEach((panel) => {
-            panel.classList.toggle("hidden", panel.id !== targetId);
-          });
+          if (targetId) activateTabById(targetId);
         });
       });
 
-      document.getElementById("btnCloseAlert")?.addEventListener("click", hideAlert);
+      document.getElementById("feedbackForm")?.addEventListener("submit", handleFeedbackFormSubmit);
+      document.getElementById("customQuestionsForm")?.addEventListener("submit", saveCustomQuestions);
+
       document.getElementById("btnManualSync")?.addEventListener("click", () => syncFromGoogleSheet(true));
       document.getElementById("btnAdminSyncNow")?.addEventListener("click", () => syncFromGoogleSheet(true));
 
@@ -1464,10 +1638,7 @@
           active: true
         };
 
-        state.sessions = [
-          newSession,
-          ...state.sessions.map((s) => ({ ...s, active: false }))
-        ];
+        state.sessions = [newSession, ...state.sessions.map((s) => ({ ...s, active: false }))];
         saveCacheToStorage();
         renderSessionsList();
         syncActiveSessionToFeedbackForm();
@@ -1492,14 +1663,40 @@
           return;
         }
         const headers = [
-          "ID", "Date", "Month", "Submitted By", "Class", "Presenter", "Subject", "Timing",
-          "Q1", "Q2", "Q3", "Q4", "Q5", "Overall", "Comments"
+          "ID",
+          "Date",
+          "Month",
+          "Submitted By",
+          "Class",
+          "Presenter",
+          "Subject",
+          "Timing",
+          "Q1",
+          "Q2",
+          "Q3",
+          "Q4",
+          "Q5",
+          "Overall",
+          "Comments"
         ];
         const rows = state.feedbacks.map((r, i) => {
           const n = normalizeFeedbackRow(r, i);
           return [
-            n.ID, n.SubmittedAt, n.Month, n.SubmittedBy, n.ReviewerClass, n.PresenterName,
-            n.Subject, n.Timing, n.Q1, n.Q2, n.Q3, n.Q4, n.Q5, n.OverallScore, n.Comments
+            n.ID,
+            n.SubmittedAt,
+            n.Month,
+            n.SubmittedBy,
+            n.ReviewerClass,
+            n.PresenterName,
+            n.Subject,
+            n.Timing,
+            n.Q1,
+            n.Q2,
+            n.Q3,
+            n.Q4,
+            n.Q5,
+            n.OverallScore,
+            n.Comments
           ];
         });
         const csv = [headers, ...rows]
@@ -1523,16 +1720,42 @@
           return;
         }
         const headers = [
-          "ID", "Date", "Month", "Submitted By", "Class", "Presenter", "Subject", "Timing",
-          "Q1", "Q2", "Q3", "Q4", "Q5", "Overall", "Comments"
+          "ID",
+          "Date",
+          "Month",
+          "Submitted By",
+          "Class",
+          "Presenter",
+          "Subject",
+          "Timing",
+          "Q1",
+          "Q2",
+          "Q3",
+          "Q4",
+          "Q5",
+          "Overall",
+          "Comments"
         ];
         const lines = [
           headers.join("\t"),
           ...state.feedbacks.map((r, i) => {
             const n = normalizeFeedbackRow(r, i);
             return [
-              n.ID, n.SubmittedAt, n.Month, n.SubmittedBy, n.ReviewerClass, n.PresenterName,
-              n.Subject, n.Timing, n.Q1, n.Q2, n.Q3, n.Q4, n.Q5, n.OverallScore, n.Comments
+              n.ID,
+              n.SubmittedAt,
+              n.Month,
+              n.SubmittedBy,
+              n.ReviewerClass,
+              n.PresenterName,
+              n.Subject,
+              n.Timing,
+              n.Q1,
+              n.Q2,
+              n.Q3,
+              n.Q4,
+              n.Q5,
+              n.OverallScore,
+              n.Comments
             ].join("\t");
           })
         ].join("\n");
