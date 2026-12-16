@@ -1357,7 +1357,7 @@ const REVIEWER_PWD_KEY = "student_feedback_reviewer_passwords_v1";
       }
 
       if (!state.otpState.reviewer.verified || state.otpState.reviewer.email !== reviewerGmail.toLowerCase()) {
-        const msg = "Please verify your Gmail using the 6-digit OTP before submitting feedback.";
+        const msg = "Please verify your Gmail and Password before submitting feedback.";
         if (guardMsg) {
           guardMsg.textContent = msg;
           guardMsg.classList.remove("hidden");
