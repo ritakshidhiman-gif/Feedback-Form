@@ -879,6 +879,113 @@
       showAlert("ok", `${email} verified successfully.`);
     }
     window.verifyGmailOtp = verifyGmailOtp;
+const REVIEWER_PWD_KEY = "student_feedback_reviewer_passwords_v1";
+
+    function getSavedReviewerPasswords() {
+      try {
+        return JSON.parse(localStorage.getItem(REVIEWER_PWD_KEY) || "{}");
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function resetReviewerPwdUI() {
+      state.otpState.reviewer = { email: "", code: "", verified: false };
+      document.getElementById("reviewerSetPwdBox")?.classList.add("hidden");
+      document.getElementById("reviewerLoginPwdBox")?.classList.add("hidden");
+      document.getElementById("reviewerOtpStatus")?.classList.add("hidden");
+    }
+    window.resetReviewerPwdUI = resetReviewerPwdUI;
+
+    function openReviewerPasswordStep() {
+      const email = (document.getElementById("reviewerGmail")?.value || "").trim().toLowerCase();
+      const statusEl = document.getElementById("reviewerOtpStatus");
+      const setBox = document.getElementById("reviewerSetPwdBox");
+      const loginBox = document.getElementById("reviewerLoginPwdBox");
+
+      if (!/^[^\s@]+@gmail\.com$/i.test(email)) {
+        if (statusEl) {
+          statusEl.textContent = "Please enter a valid @gmail.com address first.";
+          statusEl.className = "text-[11px] font-bold mt-1 text-red-600";
+        }
+        return;
+      }
+
+      const saved = getSavedReviewerPasswords();
+      if (saved[email]) {
+        setBox?.classList.add("hidden");
+        loginBox?.classList.remove("hidden");
+        if (statusEl) {
+          statusEl.textContent = "Enter your saved password below.";
+          statusEl.className = "text-[11px] font-bold mt-1 text-[#29489e]";
+        }
+      } else {
+        loginBox?.classList.add("hidden");
+        setBox?.classList.remove("hidden");
+        if (statusEl) {
+          statusEl.textContent = "First time: Set and confirm your password below.";
+          statusEl.className = "text-[11px] font-bold mt-1 text-[#29489e]";
+        }
+      }
+    }
+    window.openReviewerPasswordStep = openReviewerPasswordStep;
+
+    function saveReviewerPassword() {
+      const email = (document.getElementById("reviewerGmail")?.value || "").trim().toLowerCase();
+      const p1 = (document.getElementById("reviewerNewPwd")?.value || "").trim();
+      const p2 = (document.getElementById("reviewerConfirmPwd")?.value || "").trim();
+      const statusEl = document.getElementById("reviewerOtpStatus");
+
+      if (p1.length < 4) {
+        if (statusEl) {
+          statusEl.textContent = "Password kam se kam 4 characters ka rakhein.";
+          statusEl.className = "text-[11px] font-bold mt-1 text-red-600";
+        }
+        return;
+      }
+      if (p1 !== p2) {
+        if (statusEl) {
+          statusEl.textContent = "Set Password aur Confirm Password match nahi kar rahe.";
+          statusEl.className = "text-[11px] font-bold mt-1 text-red-600";
+        }
+        return;
+      }
+
+      const saved = getSavedReviewerPasswords();
+      saved[email] = p1;
+      localStorage.setItem(REVIEWER_PWD_KEY, JSON.stringify(saved));
+
+      state.otpState.reviewer = { email, code: "", verified: true };
+      document.getElementById("reviewerSetPwdBox")?.classList.add("hidden");
+      if (statusEl) {
+        statusEl.textContent = `✓ Password set & verified: ${email}`;
+        statusEl.className = "text-[11px] font-bold mt-1 text-emerald-700";
+      }
+    }
+    window.saveReviewerPassword = saveReviewerPassword;
+
+    function checkReviewerPassword() {
+      const email = (document.getElementById("reviewerGmail")?.value || "").trim().toLowerCase();
+      const entered = (document.getElementById("reviewerExistingPwd")?.value || "").trim();
+      const statusEl = document.getElementById("reviewerOtpStatus");
+      const saved = getSavedReviewerPasswords();
+
+      if (!saved[email] || entered !== saved[email]) {
+        if (statusEl) {
+          statusEl.textContent = "Wrong password! Sahi password daalein.";
+          statusEl.className = "text-[11px] font-bold mt-1 text-red-600";
+        }
+        return;
+      }
+
+      state.otpState.reviewer = { email, code: "", verified: true };
+      document.getElementById("reviewerLoginPwdBox")?.classList.add("hidden");
+      if (statusEl) {
+        statusEl.textContent = `✓ Verified: ${email}`;
+        statusEl.className = "text-[11px] font-bold mt-1 text-emerald-700";
+      }
+    }
+    window.checkReviewerPassword = checkReviewerPassword;
 
     function escapeHtml(value) {
       return String(value ?? "")
