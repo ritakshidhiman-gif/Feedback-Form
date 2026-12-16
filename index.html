@@ -205,6 +205,13 @@
                 >
                   Confirm
                 </button>
+                <button
+                    type="button"
+                    onclick="forgetReviewerPassword()"
+                    class="px-2.5 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 text-xs font-bold whitespace-nowrap cursor-pointer"
+                  >
+                    Forget Password
+                  </button>
               </div>
 
               <p id="reviewerOtpStatus" class="hidden text-[11px] font-bold mt-1"></p>
@@ -986,7 +993,43 @@ const REVIEWER_PWD_KEY = "student_feedback_reviewer_passwords_v1";
       }
     }
     window.checkReviewerPassword = checkReviewerPassword;
+function forgetReviewerPassword() {
+      const email = (document.getElementById("reviewerGmail")?.value || "").trim().toLowerCase();
+      const statusEl = document.getElementById("reviewerOtpStatus");
+      const loginBox = document.getElementById("reviewerLoginPwdBox");
+      const setBox = document.getElementById("reviewerSetPwdBox");
+      const p1Input = document.getElementById("reviewerNewPwd");
+      const p2Input = document.getElementById("reviewerConfirmPwd");
+      const existingInput = document.getElementById("reviewerExistingPwd");
 
+      if (!/^[^\s@]+@gmail\.com$/i.test(email)) {
+        if (statusEl) {
+          statusEl.textContent = "Please enter a valid @gmail.com address first.";
+          statusEl.className = "text-[11px] font-bold mt-1 text-red-600";
+          statusEl.classList.remove("hidden");
+        }
+        return;
+      }
+
+      const saved = getSavedReviewerPasswords();
+      delete saved[email];
+      localStorage.setItem(REVIEWER_PWD_KEY, JSON.stringify(saved));
+
+      state.otpState.reviewer = { email: "", code: "", verified: false };
+      if (existingInput) existingInput.value = "";
+      if (p1Input) p1Input.value = "";
+      if (p2Input) p2Input.value = "";
+
+      loginBox?.classList.add("hidden");
+      setBox?.classList.remove("hidden");
+
+      if (statusEl) {
+        statusEl.textContent = `Old password cleared for ${email}. Set and confirm a new password below.`;
+        statusEl.className = "text-[11px] font-bold mt-1 text-[#29489e]";
+        statusEl.classList.remove("hidden");
+      }
+    }
+    window.forgetReviewerPassword = forgetReviewerPassword;
     function escapeHtml(value) {
       return String(value ?? "")
         .replace(/&/g, "&amp;")
