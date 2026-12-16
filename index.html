@@ -166,7 +166,8 @@
                   Verify Gmail
                 </button>
               </div>
-                <!-- Pehli baar: Set Password + Confirm Password -->
+
+              <!-- Pehli baar: Set Password + Confirm Password -->
               <div id="reviewerSetPwdBox" class="hidden mt-2 space-y-2">
                 <input
                   type="password"
@@ -190,55 +191,56 @@
                   </button>
                 </div>
               </div>
-             <div id="reviewerLoginPwdBox" class="hidden mt-2 space-y-2">
-  <div class="flex gap-2">
-    <input
-      type="password"
-      id="reviewerExistingPwd"
-      placeholder="Enter your password"
-      class="flex-1 px-3 py-2 rounded-xl border border-[#dbe2ee] bg-white text-xs text-[#162033]"
-    />
-    <button
-      type="button"
-      onclick="checkReviewerPassword()"
-      class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold cursor-pointer"
-    >
-      Confirm
-    </button>
-  </div>
 
-  <div>
-    <button
-      type="button"
-      onclick="openForgetPasswordRequest()"
-      class="text-[11px] font-bold text-amber-800 hover:text-amber-950 underline cursor-pointer"
-    >
-      Forget Password
-    </button>
-  </div>
+              <!-- Dobara aane par: Enter your password + Forget Password -->
+              <div id="reviewerLoginPwdBox" class="hidden mt-2 space-y-2">
+                <div class="flex gap-2">
+                  <input
+                    type="password"
+                    id="reviewerExistingPwd"
+                    placeholder="Enter your password"
+                    class="flex-1 px-3 py-2 rounded-xl border border-[#dbe2ee] bg-white text-xs text-[#162033]"
+                  />
+                  <button
+                    type="button"
+                    onclick="checkReviewerPassword()"
+                    class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold cursor-pointer"
+                  >
+                    Confirm
+                  </button>
+                </div>
 
-  <div id="reviewerForgetRequestBox" class="hidden p-2.5 rounded-xl bg-amber-50 border border-amber-300 space-y-2">
-    <p class="text-[11px] font-bold text-amber-950 m-0">
-      To recover your password, please send the request to the admin.
-    </p>
-    <div class="flex gap-2">
-      <button
-        type="button"
-        onclick="cancelForgetPasswordRequest()"
-        class="px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 text-xs font-bold cursor-pointer"
-      >
-        Cancel
-      </button>
-      <button
-        type="button"
-        onclick="sendForgetPasswordRequestToAdmin()"
-        class="px-3 py-1.5 rounded-lg bg-[#29489e] hover:bg-[#1e3a8a] text-white text-xs font-bold cursor-pointer"
-      >
-        Send Request
-      </button>
-    </div>
-  </div>
-</div>
+                <div>
+                  <button
+                    type="button"
+                    onclick="openForgetPasswordRequest()"
+                    class="text-[11px] font-bold text-amber-800 hover:text-amber-950 underline cursor-pointer"
+                  >
+                    Forget Password
+                  </button>
+                </div>
+
+                <div id="reviewerForgetRequestBox" class="hidden p-2.5 rounded-xl bg-amber-50 border border-amber-300 space-y-2">
+                  <p class="text-[11px] font-bold text-amber-950 m-0">
+                    To recover your password, please send the request to the admin.
+                  </p>
+                  <div class="flex gap-2">
+                    <button
+                      type="button"
+                      onclick="cancelForgetPasswordRequest()"
+                      class="px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 text-xs font-bold cursor-pointer"
+                    >
+                      Cancel
+                    </button>
+                    <button
+                      type="button"
+                      onclick="sendForgetPasswordRequestToAdmin()"
+                      class="px-3 py-1.5 rounded-lg bg-[#29489e] hover:bg-[#1e3a8a] text-white text-xs font-bold cursor-pointer"
+                    >
+                      Send Request
+                    </button>
+                  </div>
+                </div>
               </div>
 
               <p id="reviewerOtpStatus" class="hidden text-[11px] font-bold mt-1"></p>
@@ -446,24 +448,24 @@
       <!-- Unlocked Admin Dashboard -->
       <div id="adminDashboardArea" class="hidden space-y-5">
         <!-- Admin: Reviewer Password Recovery Requests -->
-<div id="adminPwdRequestsCard" class="mt-4 p-4 rounded-2xl bg-amber-50/70 border border-amber-200">
-  <div class="flex items-center justify-between gap-2 mb-2">
-    <div>
-      <h3 class="text-sm font-extrabold text-[#162033] m-0">Password Recovery Requests</h3>
-      <p class="text-[11px] text-slate-600 m-0">Reviewers who clicked Forget Password and requested recovery</p>
-    </div>
-    <button
-      type="button"
-      onclick="clearHandledPwdRequests()"
-      class="px-2.5 py-1 rounded-lg bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-[11px] font-bold cursor-pointer"
-    >
-      Clear All Requests
-    </button>
-  </div>
-  <div id="adminPwdRequestsList" class="space-y-2 text-xs">
-    <p class="text-slate-500 m-0">No password recovery requests.</p>
-  </div>
-</div>
+        <div id="adminPwdRequestsCard" class="mt-4 p-4 rounded-2xl bg-amber-50/70 border border-amber-200">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <div>
+              <h3 class="text-sm font-extrabold text-[#162033] m-0">Password Recovery Requests</h3>
+              <p class="text-[11px] text-slate-600 m-0">Reviewers who clicked Forget Password and requested recovery</p>
+            </div>
+            <button
+              type="button"
+              onclick="clearHandledPwdRequests()"
+              class="px-2.5 py-1 rounded-lg bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-[11px] font-bold cursor-pointer"
+            >
+              Clear All Requests
+            </button>
+          </div>
+          <div id="adminPwdRequestsList" class="space-y-2 text-xs">
+            <p class="text-slate-500 m-0">No password recovery requests.</p>
+          </div>
+        </div>
 
         <!-- Manage Sessions Card -->
         <div class="bg-white border border-[#dbe2ee] rounded-2xl p-4 sm:p-6 shadow-sm">
@@ -935,202 +937,235 @@
       showAlert("ok", `${email} verified successfully.`);
     }
     window.verifyGmailOtp = verifyGmailOtp;
-const REVIEWER_PWD_KEY = "student_feedback_reviewer_passwords_v1";
-const REVIEWER_PWD_REQUESTS_KEY = "student_feedback_pwd_reset_requests_v1";
 
-function getSavedReviewerPasswords() {
-  try {
-    return JSON.parse(localStorage.getItem(REVIEWER_PWD_KEY) || "{}");
-  } catch (e) {
-    return {};
-  }
-}
+    const REVIEWER_PWD_KEY = "student_feedback_reviewer_passwords_v1";
+    const REVIEWER_PWD_REQUESTS_KEY = "student_feedback_pwd_reset_requests_v1";
+    const REVIEWER_PROFILES_KEY = "student_feedback_reviewer_profiles_v1";
 
-function getReviewerPwdRequests() {
-  try {
-    return JSON.parse(localStorage.getItem(REVIEWER_PWD_REQUESTS_KEY) || "[]");
-  } catch (e) {
-    return [];
-  }
-}
+    function saveReviewerProfile(name, email, password) {
+      const nameKey = String(name || "").trim().toLowerCase();
+      const emailKey = String(email || "").trim().toLowerCase();
+      if (!nameKey && !emailKey) return;
 
-function resetReviewerPwdUI() {
-  state.otpState.reviewer = { email: "", code: "", verified: false };
-  document.getElementById("reviewerSetPwdBox")?.classList.add("hidden");
-  document.getElementById("reviewerLoginPwdBox")?.classList.add("hidden");
-  document.getElementById("reviewerForgetRequestBox")?.classList.add("hidden");
-  document.getElementById("reviewerOtpStatus")?.classList.add("hidden");
-}
-window.resetReviewerPwdUI = resetReviewerPwdUI;
+      let profiles = {};
+      try {
+        profiles = JSON.parse(localStorage.getItem(REVIEWER_PROFILES_KEY) || "{}");
+      } catch (e) {
+        profiles = {};
+      }
 
-function openReviewerPasswordStep() {
-  const email = (document.getElementById("reviewerGmail")?.value || "").trim().toLowerCase();
-  const statusEl = document.getElementById("reviewerOtpStatus");
-  const setBox = document.getElementById("reviewerSetPwdBox");
-  const loginBox = document.getElementById("reviewerLoginPwdBox");
-  const forgetBox = document.getElementById("reviewerForgetRequestBox");
+      const existing = profiles[nameKey] || profiles[emailKey] || {};
+      const record = {
+        email: emailKey || existing.email || "",
+        password: String(password || existing.password || "").trim()
+      };
 
-  forgetBox?.classList.add("hidden");
-
-  if (!/^[^\s@]+@gmail\.com$/i.test(email)) {
-    if (statusEl) {
-      statusEl.textContent = "Please enter a valid @gmail.com address first.";
-      statusEl.className = "text-[11px] font-bold mt-1 text-red-600";
-      statusEl.classList.remove("hidden");
+      if (nameKey) profiles[nameKey] = record;
+      if (emailKey) profiles[emailKey] = record;
+      try {
+        localStorage.setItem(REVIEWER_PROFILES_KEY, JSON.stringify(profiles));
+      } catch (e) {}
     }
-    return;
-  }
 
-  const saved = getSavedReviewerPasswords();
-  if (Object.prototype.hasOwnProperty.call(saved, email)) {
-    setBox?.classList.add("hidden");
-    loginBox?.classList.remove("hidden");
-    if (statusEl) {
-      statusEl.textContent = "Enter your password below.";
-      statusEl.className = "text-[11px] font-bold mt-1 text-[#29489e]";
-      statusEl.classList.remove("hidden");
+    function getSavedReviewerPasswords() {
+      try {
+        return JSON.parse(localStorage.getItem(REVIEWER_PWD_KEY) || "{}");
+      } catch (e) {
+        return {};
+      }
     }
-  } else {
-    loginBox?.classList.add("hidden");
-    setBox?.classList.remove("hidden");
-    if (statusEl) {
-      statusEl.textContent = "First time: Set and confirm your password below.";
-      statusEl.className = "text-[11px] font-bold mt-1 text-[#29489e]";
-      statusEl.classList.remove("hidden");
+
+    function getReviewerPwdRequests() {
+      try {
+        return JSON.parse(localStorage.getItem(REVIEWER_PWD_REQUESTS_KEY) || "[]");
+      } catch (e) {
+        return [];
+      }
     }
-  }
-}
-window.openReviewerPasswordStep = openReviewerPasswordStep;
 
-function saveReviewerPassword() {
-  const email = (document.getElementById("reviewerGmail")?.value || "").trim().toLowerCase();
-  const p1 = (document.getElementById("reviewerNewPwd")?.value || "").trim();
-  const p2 = (document.getElementById("reviewerConfirmPwd")?.value || "").trim();
-  const statusEl = document.getElementById("reviewerOtpStatus");
-
-  if (p1.length < 4) {
-    if (statusEl) {
-      statusEl.textContent = "Password must be at least 4 characters long.";
-      statusEl.className = "text-[11px] font-bold mt-1 text-red-600";
-      statusEl.classList.remove("hidden");
+    function resetReviewerPwdUI() {
+      state.otpState.reviewer = { email: "", code: "", verified: false };
+      document.getElementById("reviewerSetPwdBox")?.classList.add("hidden");
+      document.getElementById("reviewerLoginPwdBox")?.classList.add("hidden");
+      document.getElementById("reviewerForgetRequestBox")?.classList.add("hidden");
+      document.getElementById("reviewerOtpStatus")?.classList.add("hidden");
     }
-    return;
-  }
-  if (p1 !== p2) {
-    if (statusEl) {
-      statusEl.textContent = "Set Password and Confirm Password do not match.";
-      statusEl.className = "text-[11px] font-bold mt-1 text-red-600";
-      statusEl.classList.remove("hidden");
+    window.resetReviewerPwdUI = resetReviewerPwdUI;
+
+    function openReviewerPasswordStep() {
+      const email = (document.getElementById("reviewerGmail")?.value || "").trim().toLowerCase();
+      const statusEl = document.getElementById("reviewerOtpStatus");
+      const setBox = document.getElementById("reviewerSetPwdBox");
+      const loginBox = document.getElementById("reviewerLoginPwdBox");
+      const forgetBox = document.getElementById("reviewerForgetRequestBox");
+
+      forgetBox?.classList.add("hidden");
+
+      if (!/^[^\s@]+@gmail\.com$/i.test(email)) {
+        if (statusEl) {
+          statusEl.textContent = "Please enter a valid @gmail.com address first.";
+          statusEl.className = "text-[11px] font-bold mt-1 text-red-600";
+          statusEl.classList.remove("hidden");
+        }
+        return;
+      }
+
+      const saved = getSavedReviewerPasswords();
+      if (Object.prototype.hasOwnProperty.call(saved, email)) {
+        setBox?.classList.add("hidden");
+        loginBox?.classList.remove("hidden");
+        if (statusEl) {
+          statusEl.textContent = "Enter your password below.";
+          statusEl.className = "text-[11px] font-bold mt-1 text-[#29489e]";
+          statusEl.classList.remove("hidden");
+        }
+      } else {
+        loginBox?.classList.add("hidden");
+        setBox?.classList.remove("hidden");
+        if (statusEl) {
+          statusEl.textContent = "First time: Set and confirm your password below.";
+          statusEl.className = "text-[11px] font-bold mt-1 text-[#29489e]";
+          statusEl.classList.remove("hidden");
+        }
+      }
     }
-    return;
-  }
+    window.openReviewerPasswordStep = openReviewerPasswordStep;
 
-  const saved = getSavedReviewerPasswords();
-  saved[email] = p1;
-  localStorage.setItem(REVIEWER_PWD_KEY, JSON.stringify(saved));
+    function saveReviewerPassword() {
+      const email = (document.getElementById("reviewerGmail")?.value || "").trim().toLowerCase();
+      const p1 = (document.getElementById("reviewerNewPwd")?.value || "").trim();
+      const p2 = (document.getElementById("reviewerConfirmPwd")?.value || "").trim();
+      const statusEl = document.getElementById("reviewerOtpStatus");
 
-  state.otpState.reviewer = { email, code: "", verified: true };
-  document.getElementById("reviewerSetPwdBox")?.classList.add("hidden");
-  if (statusEl) {
-    statusEl.textContent = "Verified: Password saved.";
-    statusEl.className = "text-[11px] font-bold mt-1 text-emerald-700";
-    statusEl.classList.remove("hidden");
-  }
-}
-window.saveReviewerPassword = saveReviewerPassword;
+      if (p1.length < 4) {
+        if (statusEl) {
+          statusEl.textContent = "Password must be at least 4 characters long.";
+          statusEl.className = "text-[11px] font-bold mt-1 text-red-600";
+          statusEl.classList.remove("hidden");
+        }
+        return;
+      }
+      if (p1 !== p2) {
+        if (statusEl) {
+          statusEl.textContent = "Set Password and Confirm Password do not match.";
+          statusEl.className = "text-[11px] font-bold mt-1 text-red-600";
+          statusEl.classList.remove("hidden");
+        }
+        return;
+      }
 
-function checkReviewerPassword() {
-  const email = (document.getElementById("reviewerGmail")?.value || "").trim().toLowerCase();
-  const entered = (document.getElementById("reviewerExistingPwd")?.value || "").trim();
-  const statusEl = document.getElementById("reviewerOtpStatus");
-  const saved = getSavedReviewerPasswords();
+      const saved = getSavedReviewerPasswords();
+      saved[email] = p1;
+      localStorage.setItem(REVIEWER_PWD_KEY, JSON.stringify(saved));
 
-  if (!Object.prototype.hasOwnProperty.call(saved, email) || entered !== saved[email]) {
-    state.otpState.reviewer = { email, code: "", verified: false };
-    if (statusEl) {
-      statusEl.textContent = "Wrong password! Please enter the correct password.";
-      statusEl.className = "text-[11px] font-bold mt-1 text-red-600";
-      statusEl.classList.remove("hidden");
+      const reviewerName = (document.getElementById("submittedBy")?.value || "").trim();
+      saveReviewerProfile(reviewerName, email, p1);
+
+      state.otpState.reviewer = { email, code: "", verified: true };
+      document.getElementById("reviewerSetPwdBox")?.classList.add("hidden");
+      if (statusEl) {
+        statusEl.textContent = "Verified: Password saved.";
+        statusEl.className = "text-[11px] font-bold mt-1 text-emerald-700";
+        statusEl.classList.remove("hidden");
+      }
     }
-    return;
-  }
+    window.saveReviewerPassword = saveReviewerPassword;
 
-  state.otpState.reviewer = { email, code: "", verified: true };
-  document.getElementById("reviewerForgetRequestBox")?.classList.add("hidden");
-  if (statusEl) {
-    statusEl.textContent = "Verified: Password matched.";
-    statusEl.className = "text-[11px] font-bold mt-1 text-emerald-700";
-    statusEl.classList.remove("hidden");
-  }
-}
-window.checkReviewerPassword = checkReviewerPassword;
+    function checkReviewerPassword() {
+      const email = (document.getElementById("reviewerGmail")?.value || "").trim().toLowerCase();
+      const entered = (document.getElementById("reviewerExistingPwd")?.value || "").trim();
+      const statusEl = document.getElementById("reviewerOtpStatus");
+      const saved = getSavedReviewerPasswords();
 
-function openForgetPasswordRequest() {
-  const email = (document.getElementById("reviewerGmail")?.value || "").trim().toLowerCase();
-  const statusEl = document.getElementById("reviewerOtpStatus");
-  const forgetBox = document.getElementById("reviewerForgetRequestBox");
+      if (!Object.prototype.hasOwnProperty.call(saved, email) || entered !== saved[email]) {
+        state.otpState.reviewer = { email, code: "", verified: false };
+        if (statusEl) {
+          statusEl.textContent = "Wrong password! Please enter the correct password.";
+          statusEl.className = "text-[11px] font-bold mt-1 text-red-600";
+          statusEl.classList.remove("hidden");
+        }
+        return;
+      }
 
-  if (!/^[^\s@]+@gmail\.com$/i.test(email)) {
-    if (statusEl) {
-      statusEl.textContent = "Please enter a valid @gmail.com address first.";
-      statusEl.className = "text-[11px] font-bold mt-1 text-red-600";
-      statusEl.classList.remove("hidden");
+      const reviewerName = (document.getElementById("submittedBy")?.value || "").trim();
+      saveReviewerProfile(reviewerName, email, entered);
+
+      state.otpState.reviewer = { email, code: "", verified: true };
+      document.getElementById("reviewerForgetRequestBox")?.classList.add("hidden");
+      if (statusEl) {
+        statusEl.textContent = "Verified: Password matched.";
+        statusEl.className = "text-[11px] font-bold mt-1 text-emerald-700";
+        statusEl.classList.remove("hidden");
+      }
     }
-    return;
-  }
+    window.checkReviewerPassword = checkReviewerPassword;
 
-  forgetBox?.classList.remove("hidden");
-}
-window.openForgetPasswordRequest = openForgetPasswordRequest;
+    function openForgetPasswordRequest() {
+      const email = (document.getElementById("reviewerGmail")?.value || "").trim().toLowerCase();
+      const statusEl = document.getElementById("reviewerOtpStatus");
+      const forgetBox = document.getElementById("reviewerForgetRequestBox");
 
-function cancelForgetPasswordRequest() {
-  document.getElementById("reviewerForgetRequestBox")?.classList.add("hidden");
-}
-window.cancelForgetPasswordRequest = cancelForgetPasswordRequest;
+      if (!/^[^\s@]+@gmail\.com$/i.test(email)) {
+        if (statusEl) {
+          statusEl.textContent = "Please enter a valid @gmail.com address first.";
+          statusEl.className = "text-[11px] font-bold mt-1 text-red-600";
+          statusEl.classList.remove("hidden");
+        }
+        return;
+      }
 
-function sendForgetPasswordRequestToAdmin() {
-  const email = (document.getElementById("reviewerGmail")?.value || "").trim().toLowerCase();
-  const reviewerName = (document.getElementById("submittedBy")?.value || "").trim() || "Reviewer";
-  const statusEl = document.getElementById("reviewerOtpStatus");
-  const forgetBox = document.getElementById("reviewerForgetRequestBox");
-
-  if (!/^[^\s@]+@gmail\.com$/i.test(email)) {
-    if (statusEl) {
-      statusEl.textContent = "Please enter a valid @gmail.com address first.";
-      statusEl.className = "text-[11px] font-bold mt-1 text-red-600";
-      statusEl.classList.remove("hidden");
+      forgetBox?.classList.remove("hidden");
     }
-    return;
-  }
+    window.openForgetPasswordRequest = openForgetPasswordRequest;
 
-  const requests = getReviewerPwdRequests();
-  requests.unshift({
-    id: "pwd_req_" + Date.now(),
-    email,
-    reviewerName,
-    requestedAt: new Date().toISOString(),
-    status: "Pending"
-  });
-  localStorage.setItem(REVIEWER_PWD_REQUESTS_KEY, JSON.stringify(requests));
+    function cancelForgetPasswordRequest() {
+      document.getElementById("reviewerForgetRequestBox")?.classList.add("hidden");
+    }
+    window.cancelForgetPasswordRequest = cancelForgetPasswordRequest;
 
-  if (typeof postToGoogleSheet === "function") {
-    postToGoogleSheet({
-      action: "requestPasswordReset",
-      type: "request_password_reset",
-      email,
-      reviewerName,
-      requestedAt: new Date().toISOString()
-    });
-  }
+    function sendForgetPasswordRequestToAdmin() {
+      const email = (document.getElementById("reviewerGmail")?.value || "").trim().toLowerCase();
+      const reviewerName = (document.getElementById("submittedBy")?.value || "").trim() || "Reviewer";
+      const statusEl = document.getElementById("reviewerOtpStatus");
+      const forgetBox = document.getElementById("reviewerForgetRequestBox");
 
-  forgetBox?.classList.add("hidden");
-  if (statusEl) {
-    statusEl.textContent = "Request sent to the admin.";
-    statusEl.className = "text-[11px] font-bold mt-1 text-emerald-700";
-    statusEl.classList.remove("hidden");
-  }
-}
-window.sendForgetPasswordRequestToAdmin = sendForgetPasswordRequestToAdmin;
+      if (!/^[^\s@]+@gmail\.com$/i.test(email)) {
+        if (statusEl) {
+          statusEl.textContent = "Please enter a valid @gmail.com address first.";
+          statusEl.className = "text-[11px] font-bold mt-1 text-red-600";
+          statusEl.classList.remove("hidden");
+        }
+        return;
+      }
+
+      const requests = getReviewerPwdRequests();
+      requests.unshift({
+        id: "pwd_req_" + Date.now(),
+        email,
+        reviewerName,
+        requestedAt: new Date().toISOString(),
+        status: "Pending"
+      });
+      localStorage.setItem(REVIEWER_PWD_REQUESTS_KEY, JSON.stringify(requests));
+
+      if (typeof postToGoogleSheet === "function") {
+        postToGoogleSheet({
+          action: "requestPasswordReset",
+          type: "request_password_reset",
+          email,
+          reviewerName,
+          requestedAt: new Date().toISOString()
+        });
+      }
+
+      forgetBox?.classList.add("hidden");
+      if (statusEl) {
+        statusEl.textContent = "Request sent to the admin.";
+        statusEl.className = "text-[11px] font-bold mt-1 text-emerald-700";
+        statusEl.classList.remove("hidden");
+      }
+    }
+    window.sendForgetPasswordRequestToAdmin = sendForgetPasswordRequestToAdmin;
 
     function escapeHtml(value) {
       return String(value ?? "")
@@ -1189,7 +1224,7 @@ window.sendForgetPasswordRequestToAdmin = sendForgetPasswordRequestToAdmin;
               (r, idx) => !deletedSet.has(String(normalizeFeedbackRow(r, idx).ID))
             );
           }
-          if (Array.isArray(parsed.sessions) && parsed.sessions.length) {
+          if (Array.isArray(parsed.sessions)) {
             state.sessions = parsed.sessions;
           }
         });
@@ -1502,7 +1537,7 @@ window.sendForgetPasswordRequestToAdmin = sendForgetPasswordRequestToAdmin;
       }
 
       if (!state.otpState.reviewer.verified || state.otpState.reviewer.email !== reviewerGmail.toLowerCase()) {
-        const msg = "Please verify your Gmail and Password before submitting feedback.";
+        const msg = "Please verify your Gmail using the 6-digit OTP before submitting feedback.";
         if (guardMsg) {
           guardMsg.textContent = msg;
           guardMsg.classList.remove("hidden");
@@ -1527,6 +1562,9 @@ window.sendForgetPasswordRequestToAdmin = sendForgetPasswordRequestToAdmin;
         guardMsg.classList.add("hidden");
       }
 
+      const currentPwd = getSavedReviewerPasswords()[reviewerGmail.toLowerCase()] || "";
+      saveReviewerProfile(submittedBy, reviewerGmail, currentPwd);
+
       const now = new Date();
       const overall = Number(((q1 + q2 + q3 + q4 + q5) / 5).toFixed(2));
       const newEntry = {
@@ -1536,7 +1574,7 @@ window.sendForgetPasswordRequestToAdmin = sendForgetPasswordRequestToAdmin;
         SubmittedBy: submittedBy,
         ReviewerClass: reviewerClass,
         ReviewerGmail: reviewerGmail,
-        ReviewerPassword:(getSavedReviewerPasswords()[reviewerGmail.toLowerCase()]||""),
+        ReviewerPassword: currentPwd,
         PresenterName: presenterName,
         Subject: subject,
         Timing: timing,
@@ -1586,7 +1624,6 @@ window.sendForgetPasswordRequestToAdmin = sendForgetPasswordRequestToAdmin;
 
       document.getElementById("submittedBy").value = "";
       document.getElementById("reviewerClass").value = "";
-      document.getElementById("reviewerGmail").value = "";
       const revNewPwd = document.getElementById("reviewerNewPwd");
       const revConfirmPwd = document.getElementById("reviewerConfirmPwd");
       const revExistingPwd = document.getElementById("reviewerExistingPwd");
@@ -1595,7 +1632,9 @@ window.sendForgetPasswordRequestToAdmin = sendForgetPasswordRequestToAdmin;
       if (revExistingPwd) revExistingPwd.value = "";
       document.getElementById("reviewerSetPwdBox")?.classList.add("hidden");
       document.getElementById("reviewerLoginPwdBox")?.classList.add("hidden");
+      document.getElementById("reviewerForgetRequestBox")?.classList.add("hidden");
 
+      state.otpState.reviewer = { email: "", code: "", verified: false };
       document.getElementById("comments").value = "";
       state.ratings = { q1: 0, q2: 0, q3: 0, q4: 0, q5: 0 };
       renderRatingQuestions();
@@ -1611,6 +1650,7 @@ window.sendForgetPasswordRequestToAdmin = sendForgetPasswordRequestToAdmin;
           submittedBy: newEntry.SubmittedBy,
           reviewerClass: newEntry.ReviewerClass,
           reviewerGmail: newEntry.ReviewerGmail,
+          reviewerPassword: newEntry.ReviewerPassword,
           presenterName: newEntry.PresenterName,
           subject: newEntry.Subject,
           timing: newEntry.Timing,
@@ -1702,167 +1742,129 @@ window.sendForgetPasswordRequestToAdmin = sendForgetPasswordRequestToAdmin;
       showAlert("ok", "Session removed.");
     }
     window.removeSession = removeSession;
-function getEffectiveReviewerEmail(row) {
-  const direct = String(row.ReviewerGmail ?? row.reviewerGmail ?? "").trim().toLowerCase();
-  if (direct && direct !== "-") return direct;
 
-  const sub = String(row.SubmittedBy ?? row.submittedBy ?? "").trim().toLowerCase();
-  if (sub.includes("@")) return sub;
+    function getEffectiveReviewerEmail(row) {
+      const direct = String(row.ReviewerGmail ?? row.reviewerGmail ?? "").trim().toLowerCase();
+      if (direct && direct !== "-") return direct;
 
-  if (typeof state !== "undefined" && state.otpState?.reviewer?.email) {
-    return String(state.otpState.reviewer.email).trim().toLowerCase();
-  }
-  return "";
-}
+      let profiles = {};
+      try {
+        profiles = JSON.parse(localStorage.getItem(REVIEWER_PROFILES_KEY) || "{}");
+      } catch (e) {}
 
-function getEffectiveReviewerPassword(row) {
-  const email = getEffectiveReviewerEmail(row);
-  const saved = typeof getSavedReviewerPasswords === "function" ? getSavedReviewerPasswords() : {};
-  if (email && Object.prototype.hasOwnProperty.call(saved, email)) {
-    return saved[email];
-  }
-  const directPwd = String(row.ReviewerPassword ?? row.reviewerPassword ?? "").trim();
-  return directPwd || "-";
-}
+      const nameKey = String(row.SubmittedBy ?? row.submittedBy ?? "").trim().toLowerCase();
+      if (nameKey && profiles[nameKey]?.email) {
+        return profiles[nameKey].email;
+      }
 
-function renderAdminPwdRequests() {
-  const listEl = document.getElementById("adminPwdRequestsList");
-  if (!listEl) return;
+      const sub = String(row.SubmittedBy ?? row.submittedBy ?? "").trim().toLowerCase();
+      if (sub.includes("@")) return sub;
 
-  const requests = typeof getReviewerPwdRequests === "function" ? getReviewerPwdRequests() : [];
-  if (!requests.length) {
-    listEl.innerHTML = `<p class="text-slate-500 m-0">No password recovery requests.</p>`;
-    return;
-  }
+      if (typeof state !== "undefined" && state.otpState?.reviewer?.email) {
+        return String(state.otpState.reviewer.email).trim().toLowerCase();
+      }
+      return "";
+    }
 
-  const saved = typeof getSavedReviewerPasswords === "function" ? getSavedReviewerPasswords() : {};
+    function getEffectiveReviewerPassword(row) {
+      const email = getEffectiveReviewerEmail(row);
+      const saved = typeof getSavedReviewerPasswords === "function" ? getSavedReviewerPasswords() : {};
+      if (email && Object.prototype.hasOwnProperty.call(saved, email)) {
+        return saved[email];
+      }
 
-  listEl.innerHTML = requests
-    .map((req, idx) => {
-      const emailKey = String(req.email || "").trim().toLowerCase();
-      const currentPwd = saved[emailKey] || "-";
-      return `
-        <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl bg-white border border-amber-200">
-          <div>
-            <div class="font-bold text-[#162033]">
-              ${escapeHtml(req.reviewerName || "Reviewer")} — <span class="text-[#29489e]">${escapeHtml(req.email || "-")}</span>
+      let profiles = {};
+      try {
+        profiles = JSON.parse(localStorage.getItem(REVIEWER_PROFILES_KEY) || "{}");
+      } catch (e) {}
+
+      const nameKey = String(row.SubmittedBy ?? row.submittedBy ?? "").trim().toLowerCase();
+      if (nameKey && profiles[nameKey]?.password) {
+        return profiles[nameKey].password;
+      }
+
+      const directPwd = String(row.ReviewerPassword ?? row.reviewerPassword ?? "").trim();
+      return directPwd || "-";
+    }
+
+    function renderAdminPwdRequests() {
+      const listEl = document.getElementById("adminPwdRequestsList");
+      if (!listEl) return;
+
+      const requests = typeof getReviewerPwdRequests === "function" ? getReviewerPwdRequests() : [];
+      if (!requests.length) {
+        listEl.innerHTML = `<p class="text-slate-500 m-0">No password recovery requests.</p>`;
+        return;
+      }
+
+      const saved = typeof getSavedReviewerPasswords === "function" ? getSavedReviewerPasswords() : {};
+
+      listEl.innerHTML = requests
+        .map((req, idx) => {
+          const emailKey = String(req.email || "").trim().toLowerCase();
+          const currentPwd = saved[emailKey] || "-";
+          return `
+            <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl bg-white border border-amber-200">
+              <div>
+                <div class="font-bold text-[#162033]">
+                  ${escapeHtml(req.reviewerName || "Reviewer")} — <span class="text-[#29489e]">${escapeHtml(req.email || "-")}</span>
+                </div>
+                <div class="text-[11px] text-slate-600">
+                  Current Password: <span class="font-mono font-bold text-emerald-700">${escapeHtml(currentPwd)}</span> • Status: <span class="font-semibold text-amber-800">${escapeHtml(req.status || "Pending")}</span>
+                </div>
+              </div>
+              <div class="flex gap-1.5">
+                <button
+                  type="button"
+                  onclick="resetReviewerPasswordForRequest('${escapeHtml(emailKey)}', ${idx})"
+                  class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold cursor-pointer"
+                >
+                  Allow Reset
+                </button>
+                <button
+                  type="button"
+                  onclick="dismissPwdRequest(${idx})"
+                  class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold cursor-pointer"
+                >
+                  Dismiss
+                </button>
+              </div>
             </div>
-            <div class="text-[11px] text-slate-600">
-              Current Password: <span class="font-mono font-bold text-emerald-700">${escapeHtml(currentPwd)}</span> • Status: <span class="font-semibold text-amber-800">${escapeHtml(req.status || "Pending")}</span>
-            </div>
-          </div>
-          <div class="flex gap-1.5">
-            <button
-              type="button"
-              onclick="resetReviewerPasswordForRequest('${escapeHtml(emailKey)}', ${idx})"
-              class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold cursor-pointer"
-            >
-              Allow Reset
-            </button>
-            <button
-              type="button"
-              onclick="dismissPwdRequest(${idx})"
-              class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold cursor-pointer"
-            >
-              Dismiss
-            </button>
-          </div>
-        </div>
-      `;
-    })
-    .join("");
-}
-window.renderAdminPwdRequests = renderAdminPwdRequests;
+          `;
+        })
+        .join("");
+    }
+    window.renderAdminPwdRequests = renderAdminPwdRequests;
 
-function resetReviewerPasswordForRequest(email, idx) {
-  const key = String(email || "").trim().toLowerCase();
-  if (key && typeof getSavedReviewerPasswords === "function") {
-    const saved = getSavedReviewerPasswords();
-    delete saved[key];
-    localStorage.setItem(REVIEWER_PWD_KEY, JSON.stringify(saved));
-  }
-  dismissPwdRequest(idx);
-  if (typeof renderResults === "function") renderResults();
-  if (typeof showAlert === "function") {
-    showAlert("ok", `Password cleared for ${key}. Reviewer can set a new password next time.`);
-  }
-}
-window.resetReviewerPasswordForRequest = resetReviewerPasswordForRequest;
+    function resetReviewerPasswordForRequest(email, idx) {
+      const key = String(email || "").trim().toLowerCase();
+      if (key && typeof getSavedReviewerPasswords === "function") {
+        const saved = getSavedReviewerPasswords();
+        delete saved[key];
+        localStorage.setItem(REVIEWER_PWD_KEY, JSON.stringify(saved));
+      }
+      dismissPwdRequest(idx);
+      if (typeof renderResults === "function") renderResults();
+      if (typeof showAlert === "function") {
+        showAlert("ok", `Password cleared for ${key}. Reviewer can set a new password next time.`);
+      }
+    }
+    window.resetReviewerPasswordForRequest = resetReviewerPasswordForRequest;
 
-function dismissPwdRequest(idx) {
-  const requests = typeof getReviewerPwdRequests === "function" ? getReviewerPwdRequests() : [];
-  requests.splice(idx, 1);
-  localStorage.setItem(REVIEWER_PWD_REQUESTS_KEY, JSON.stringify(requests));
-  renderAdminPwdRequests();
-}
-window.dismissPwdRequest = dismissPwdRequest;
+    function dismissPwdRequest(idx) {
+      const requests = typeof getReviewerPwdRequests === "function" ? getReviewerPwdRequests() : [];
+      requests.splice(idx, 1);
+      localStorage.setItem(REVIEWER_PWD_REQUESTS_KEY, JSON.stringify(requests));
+      renderAdminPwdRequests();
+    }
+    window.dismissPwdRequest = dismissPwdRequest;
 
-function clearHandledPwdRequests() {
-  localStorage.setItem(REVIEWER_PWD_REQUESTS_KEY, JSON.stringify([]));
-  renderAdminPwdRequests();
-}
-window.clearHandledPwdRequests = clearHandledPwdRequests;
-const REVIEWER_PROFILES_KEY = "student_feedback_reviewer_profiles_v1";
+    function clearHandledPwdRequests() {
+      localStorage.setItem(REVIEWER_PWD_REQUESTS_KEY, JSON.stringify([]));
+      renderAdminPwdRequests();
+    }
+    window.clearHandledPwdRequests = clearHandledPwdRequests;
 
-function saveReviewerProfile(name, email, password) {
-  const nameKey = String(name || "").trim().toLowerCase();
-  const emailKey = String(email || "").trim().toLowerCase();
-  if (!nameKey && !emailKey) return;
-
-  let profiles = {};
-  try {
-    profiles = JSON.parse(localStorage.getItem(REVIEWER_PROFILES_KEY) || "{}");
-  } catch (e) {
-    profiles = {};
-  }
-
-  const existing = profiles[nameKey] || profiles[emailKey] || {};
-  const record = {
-    email: emailKey || existing.email || "",
-    password: String(password || existing.password || "").trim()
-  };
-
-  if (nameKey) profiles[nameKey] = record;
-  if (emailKey) profiles[emailKey] = record;
-  localStorage.setItem(REVIEWER_PROFILES_KEY, JSON.stringify(profiles));
-}
-
-function getEffectiveReviewerEmail(row) {
-  const direct = String(row.ReviewerGmail ?? row.reviewerGmail ?? "").trim().toLowerCase();
-  if (direct && direct !== "-") return direct;
-
-  let profiles = {};
-  try {
-    profiles = JSON.parse(localStorage.getItem(REVIEWER_PROFILES_KEY) || "{}");
-  } catch (e) {}
-
-  const nameKey = String(row.SubmittedBy ?? row.submittedBy ?? "").trim().toLowerCase();
-  if (nameKey && profiles[nameKey]?.email) {
-    return profiles[nameKey].email;
-  }
-  return "";
-}
-
-function getEffectiveReviewerPassword(row) {
-  const email = getEffectiveReviewerEmail(row);
-  const saved = typeof getSavedReviewerPasswords === "function" ? getSavedReviewerPasswords() : {};
-  if (email && Object.prototype.hasOwnProperty.call(saved, email)) {
-    return saved[email];
-  }
-
-  let profiles = {};
-  try {
-    profiles = JSON.parse(localStorage.getItem(REVIEWER_PROFILES_KEY) || "{}");
-  } catch (e) {}
-
-  const nameKey = String(row.SubmittedBy ?? row.submittedBy ?? "").trim().toLowerCase();
-  if (nameKey && profiles[nameKey]?.password) {
-    return profiles[nameKey].password;
-  }
-
-  const directPwd = String(row.ReviewerPassword ?? row.reviewerPassword ?? "").trim();
-  return directPwd || "-";
-}
     function normalizeFeedbackRow(row, idx) {
       const q1 = Number(row.Q1 ?? row.q1 ?? 0) || 0;
       const q2 = Number(row.Q2 ?? row.q2 ?? 0) || 0;
@@ -2004,7 +2006,7 @@ function getEffectiveReviewerPassword(row) {
       if (!filtered.length) {
         tbody.innerHTML = `
           <tr>
-            <td colspan="16" class="px-4 py-8 text-center text-sm text-[#5c6a82]">
+            <td colspan="18" class="px-4 py-8 text-center text-sm text-[#5c6a82]">
               No feedback rows found yet. Once students submit feedback, rows will stay saved here permanently until Admin deletes them.
             </td>
           </tr>
@@ -2019,11 +2021,7 @@ function getEffectiveReviewerPassword(row) {
               <td class="px-3 py-2.5 font-mono text-xs text-[#5c6a82]">${escapeHtml(r.ID)}</td>
               <td class="px-3 py-2.5 whitespace-nowrap">${escapeHtml(r.SubmittedAt)}</td>
               <td class="px-3 py-2.5 whitespace-nowrap">${escapeHtml(r.Month)}</td>
-              <td class="px-3 py-2.5 font-bold text-[#162033]">
-                <div>${escapeHtml(r.SubmittedBy)}</div>
-                <div class="text-[11px] font-semibold text-[#29489e]">${escapeHtml(r.ReviewerGmail || "-")}</div>
-                <div class="text-[11px] font-mono text-emerald-700">Pwd: ${escapeHtml(getSavedReviewerPasswords()[String(r.ReviewerGmail || "").toLowerCase()] || r.ReviewerPassword || "-")}</div>
-              </td>
+              <td class="px-3 py-2.5 font-bold text-[#162033]">${escapeHtml(r.SubmittedBy)}</td>
               <td class="px-3 py-2.5 text-xs font-semibold text-[#29489e]">${escapeHtml(getEffectiveReviewerEmail(r) || "-")}</td>
               <td class="px-3 py-2.5 text-xs font-mono font-bold text-emerald-700">${escapeHtml(getEffectiveReviewerPassword(r))}</td>
               <td class="px-3 py-2.5">${escapeHtml(r.ReviewerClass)}</td>
@@ -2420,7 +2418,7 @@ function getEffectiveReviewerPassword(row) {
           });
         }
 
-        if (Array.isArray(data.sessions) && data.sessions.length > 0) {
+        if (Array.isArray(data.sessions)) {
           const prevActiveSig = JSON.stringify(getActiveSession() || {});
           state.sessions = data.sessions;
           const nextActiveSig = JSON.stringify(getActiveSession() || {});
