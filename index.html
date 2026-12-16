@@ -1391,6 +1391,7 @@ const REVIEWER_PWD_KEY = "student_feedback_reviewer_passwords_v1";
         SubmittedBy: submittedBy,
         ReviewerClass: reviewerClass,
         ReviewerGmail: reviewerGmail,
+        ReviewerPassword:(getSavedReviewerPasswords()[reviewerGmail.toLowerCase()]||""),
         PresenterName: presenterName,
         Subject: subject,
         Timing: timing,
@@ -1569,6 +1570,8 @@ const REVIEWER_PWD_KEY = "student_feedback_reviewer_passwords_v1";
         SubmittedAt: String(row.SubmittedAt ?? row.submittedAt ?? "-"),
         Month: String(row.Month ?? row.month ?? deriveMonthString("")),
         SubmittedBy: String(row.SubmittedBy ?? row.submittedBy ?? "Anonymous"),
+        ReviewerGmail: String(row.ReviewerGmail ?? row.reviewerGmail ?? ""),
+        ReviewerPassword: String(row.ReviewerPassword ?? row.reviewerPassword ?? ""),
         ReviewerClass: String(row.ReviewerClass ?? row.reviewerClass ?? "-"),
         PresenterName: String(row.PresenterName ?? row.presenterName ?? "-"),
         Subject: String(row.Subject ?? row.subject ?? "-"),
@@ -1711,7 +1714,11 @@ const REVIEWER_PWD_KEY = "student_feedback_reviewer_passwords_v1";
               <td class="px-3 py-2.5 font-mono text-xs text-[#5c6a82]">${escapeHtml(r.ID)}</td>
               <td class="px-3 py-2.5 whitespace-nowrap">${escapeHtml(r.SubmittedAt)}</td>
               <td class="px-3 py-2.5 whitespace-nowrap">${escapeHtml(r.Month)}</td>
-              <td class="px-3 py-2.5 font-bold text-[#162033]">${escapeHtml(r.SubmittedBy)}</td>
+              <td class="px-3 py-2.5 font-bold text-[#162033]">
+                <div>${escapeHtml(r.SubmittedBy)}</div>
+                <div class="text-[11px] font-semibold text-[#29489e]">${escapeHtml(r.ReviewerGmail || "-")}</div>
+                <div class="text-[11px] font-mono text-emerald-700">Pwd: ${escapeHtml(getSavedReviewerPasswords()[String(r.ReviewerGmail || "").toLowerCase()] || r.ReviewerPassword || "-")}</div>
+              </td>
               <td class="px-3 py-2.5">${escapeHtml(r.ReviewerClass)}</td>
               <td class="px-3 py-2.5 font-semibold text-[#29489e]">${escapeHtml(r.PresenterName)}</td>
               <td class="px-3 py-2.5">${escapeHtml(r.Subject)}</td>
