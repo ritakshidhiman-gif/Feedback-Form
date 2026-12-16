@@ -1802,7 +1802,67 @@ function clearHandledPwdRequests() {
   renderAdminPwdRequests();
 }
 window.clearHandledPwdRequests = clearHandledPwdRequests;
+const REVIEWER_PROFILES_KEY = "student_feedback_reviewer_profiles_v1";
 
+function saveReviewerProfile(name, email, password) {
+  const nameKey = String(name || "").trim().toLowerCase();
+  const emailKey = String(email || "").trim().toLowerCase();
+  if (!nameKey && !emailKey) return;
+
+  let profiles = {};
+  try {
+    profiles = JSON.parse(localStorage.getItem(REVIEWER_PROFILES_KEY) || "{}");
+  } catch (e) {
+    profiles = {};
+  }
+
+  const existing = profiles[nameKey] || profiles[emailKey] || {};
+  const record = {
+    email: emailKey || existing.email || "",
+    password: String(password || existing.password || "").trim()
+  };
+
+  if (nameKey) profiles[nameKey] = record;
+  if (emailKey) profiles[emailKey] = record;
+  localStorage.setItem(REVIEWER_PROFILES_KEY, JSON.stringify(profiles));
+}
+
+function getEffectiveReviewerEmail(row) {
+  const direct = String(row.ReviewerGmail ?? row.reviewerGmail ?? "").trim().toLowerCase();
+  if (direct && direct !== "-") return direct;
+
+  let profiles = {};
+  try {
+    profiles = JSON.parse(localStorage.getItem(REVIEWER_PROFILES_KEY) || "{}");
+  } catch (e) {}
+
+  const nameKey = String(row.SubmittedBy ?? row.submittedBy ?? "").trim().toLowerCase();
+  if (nameKey && profiles[nameKey]?.email) {
+    return profiles[nameKey].email;
+  }
+  return "";
+}
+
+function getEffectiveReviewerPassword(row) {
+  const email = getEffectiveReviewerEmail(row);
+  const saved = typeof getSavedReviewerPasswords === "function" ? getSavedReviewerPasswords() : {};
+  if (email && Object.prototype.hasOwnProperty.call(saved, email)) {
+    return saved[email];
+  }
+
+  let profiles = {};
+  try {
+    profiles = JSON.parse(localStorage.getItem(REVIEWER_PROFILES_KEY) || "{}");
+  } catch (e) {}
+
+  const nameKey = String(row.SubmittedBy ?? row.submittedBy ?? "").trim().toLowerCase();
+  if (nameKey && profiles[nameKey]?.password) {
+    return profiles[nameKey].password;
+  }
+
+  const directPwd = String(row.ReviewerPassword ?? row.reviewerPassword ?? "").trim();
+  return directPwd || "-";
+}
     function normalizeFeedbackRow(row, idx) {
       const q1 = Number(row.Q1 ?? row.q1 ?? 0) || 0;
       const q2 = Number(row.Q2 ?? row.q2 ?? 0) || 0;
