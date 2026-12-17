@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -779,6 +780,51 @@
         </div>
       </div>
     </section>
+  </div>
+
+  <!-- Presenter Stats Graph Modal -->
+  <div
+    id="presenterStatsModal"
+    class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4"
+    onclick="if (event.target === this) closePresenterStatsModal();"
+  >
+    <div class="bg-white border border-[#dbe2ee] rounded-2xl shadow-xl max-w-lg w-full p-5 sm:p-6">
+      <div class="flex items-start justify-between gap-3 mb-4">
+        <div>
+          <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wide bg-[#eef2ff] text-[#29489e]">
+            Performance Graph
+          </span>
+          <h3 id="statsModalPresenterName" class="text-lg font-extrabold text-[#162033] mt-1">Presenter</h3>
+          <p id="statsModalSubtitle" class="text-xs text-[#5c6a82]"></p>
+        </div>
+        <button
+          type="button"
+          onclick="closePresenterStatsModal()"
+          class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold cursor-pointer"
+        >
+          &#x2715;
+        </button>
+      </div>
+
+      <div id="statsModalGraphBody" class="space-y-3"></div>
+
+      <div class="mt-5 pt-4 border-t border-[#dbe2ee] flex flex-wrap justify-end gap-2">
+        <button
+          type="button"
+          id="statsModalDownloadBtn"
+          class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold cursor-pointer"
+        >
+          Download Your Stat
+        </button>
+        <button
+          type="button"
+          onclick="closePresenterStatsModal()"
+          class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-[#162033] text-xs font-bold cursor-pointer"
+        >
+          Close
+        </button>
+      </div>
+    </div>
   </div>
 
   <script>
@@ -1760,13 +1806,13 @@
       const sub = String(row.SubmittedBy ?? row.submittedBy ?? "").trim().toLowerCase();
       if (sub.includes("@")) return sub;
 
-      if (typeof state !== "undefined" && state.otpState?.reviewer?.email) {
-        return String(state.otpState.reviewer.email).trim().toLowerCase();
-      }
       return "";
     }
 
     function getEffectiveReviewerPassword(row) {
+      const directPwd = String(row.ReviewerPassword ?? row.reviewerPassword ?? "").trim();
+      if (directPwd && directPwd !== "-") return directPwd;
+
       const email = getEffectiveReviewerEmail(row);
       const saved = typeof getSavedReviewerPasswords === "function" ? getSavedReviewerPasswords() : {};
       if (email && Object.prototype.hasOwnProperty.call(saved, email)) {
@@ -1783,8 +1829,7 @@
         return profiles[nameKey].password;
       }
 
-      const directPwd = String(row.ReviewerPassword ?? row.reviewerPassword ?? "").trim();
-      return directPwd || "-";
+      return "-";
     }
 
     function renderAdminPwdRequests() {
@@ -1892,6 +1937,155 @@
         Comments: String(row.Comments ?? row.comments ?? "-")
       };
     }
+
+    function getPresenterStatsObject(presenterName) {
+      const key = String(presenterName || "").trim().toLowerCase();
+      const rows = state.feedbacks
+        .map((r, i) => normalizeFeedbackRow(r, i))
+        .filter((r) => String(r.PresenterName || "").trim().toLowerCase() === key);
+
+      if (!rows.length) return null;
+      const n = rows.length;
+      const avg = (k) => rows.reduce((a, r) => a + Number(r[k] || 0), 0) / n;
+      const avgQ1 = avg("Q1");
+      const avgQ2 = avg("Q2");
+      const avgQ3 = avg("Q3");
+      const avgQ4 = avg("Q4");
+      const avgQ5 = avg("Q5");
+      const overall = (avgQ1 + avgQ2 + avgQ3 + avgQ4 + avgQ5) / 5;
+      const subjects = [...new Set(rows.map((r) => r.Subject).filter((s) => s && s !== "-"))].join(", ") || "General Session";
+
+      return {
+        presenterName: rows[0].PresenterName,
+        subjects,
+        reviewCount: n,
+        overall,
+        metrics: [
+          { label: "Q1 Confidence", val: avgQ1, color: "#29489e" },
+          { label: "Q2 Communication", val: avgQ2, color: "#0284c7" },
+          { label: "Q3 Presentation", val: avgQ3, color: "#7c3aed" },
+          { label: "Q4 Clarity", val: avgQ4, color: "#059669" },
+          { label: "Q5 Engagement", val: avgQ5, color: "#d97706" }
+        ]
+      };
+    }
+
+    function openPresenterStatsModal(presenterName) {
+      const stats = getPresenterStatsObject(presenterName);
+      if (!stats) {
+        showAlert("warn", "No stats available for this presenter yet.");
+        return;
+      }
+      const modal = document.getElementById("presenterStatsModal");
+      const nameEl = document.getElementById("statsModalPresenterName");
+      const subEl = document.getElementById("statsModalSubtitle");
+      const bodyEl = document.getElementById("statsModalGraphBody");
+      const dlBtn = document.getElementById("statsModalDownloadBtn");
+
+      if (nameEl) nameEl.textContent = stats.presenterName;
+      if (subEl) subEl.textContent = `${stats.subjects} • ${stats.reviewCount} Review(s) • Overall: ${stats.overall.toFixed(2)} / 5.00`;
+
+      if (bodyEl) {
+        bodyEl.innerHTML = stats.metrics
+          .map((m) => {
+            const pct = Math.max(0, Math.min(100, (m.val / 5) * 100));
+            return `
+              <div class="space-y-1">
+                <div class="flex items-center justify-between text-xs font-bold">
+                  <span class="text-[#162033]">${escapeHtml(m.label)}</span>
+                  <span style="color: ${m.color};">${m.val.toFixed(2)} / 5.00</span>
+                </div>
+                <div class="w-full h-3.5 rounded-full bg-slate-100 overflow-hidden">
+                  <div class="h-full rounded-full transition-all duration-300" style="width: ${pct}%; background: ${m.color};"></div>
+                </div>
+              </div>
+            `;
+          })
+          .join("");
+      }
+
+      if (dlBtn) {
+        dlBtn.onclick = () => downloadPresenterStat(stats.presenterName);
+      }
+
+      modal?.classList.remove("hidden");
+    }
+    window.openPresenterStatsModal = openPresenterStatsModal;
+
+    function closePresenterStatsModal() {
+      document.getElementById("presenterStatsModal")?.classList.add("hidden");
+    }
+    window.closePresenterStatsModal = closePresenterStatsModal;
+
+    function downloadPresenterStat(presenterName) {
+      const stats = getPresenterStatsObject(presenterName);
+      if (!stats) {
+        showAlert("warn", "No stats available to download.");
+        return;
+      }
+
+      const canvas = document.createElement("canvas");
+      canvas.width = 900;
+      canvas.height = 540;
+      const ctx = canvas.getContext("2d");
+
+      ctx.fillStyle = "#f4f6fb";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(36, 36, 828, 468);
+      ctx.strokeStyle = "#dbe2ee";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(36, 36, 828, 468);
+
+      ctx.fillStyle = "#1e3a8a";
+      ctx.fillRect(36, 36, 828, 108);
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 30px Inter, Arial, sans-serif";
+      ctx.fillText(stats.presenterName, 68, 86);
+
+      ctx.fillStyle = "#dbeafe";
+      ctx.font = "16px Inter, Arial, sans-serif";
+      ctx.fillText(`${stats.subjects}  •  ${stats.reviewCount} Review(s)  •  Overall: ${stats.overall.toFixed(2)} / 5.00`, 68, 118);
+
+      ctx.fillStyle = "#162033";
+      ctx.font = "bold 18px Inter, Arial, sans-serif";
+      ctx.fillText("Performance Breakdown (Out of 5.00)", 68, 188);
+
+      let y = 232;
+      stats.metrics.forEach((m) => {
+        ctx.fillStyle = "#162033";
+        ctx.font = "bold 16px Inter, Arial, sans-serif";
+        ctx.fillText(m.label, 68, y);
+
+        ctx.fillStyle = m.color;
+        ctx.textAlign = "right";
+        ctx.fillText(`${m.val.toFixed(2)} / 5.00`, 832, y);
+        ctx.textAlign = "left";
+
+        ctx.fillStyle = "#e2e8f0";
+        ctx.fillRect(68, y + 10, 764, 18);
+
+        ctx.fillStyle = m.color;
+        const barW = Math.max(0, Math.min(764, (m.val / 5) * 764));
+        ctx.fillRect(68, y + 10, barW, 18);
+
+        y += 56;
+      });
+
+      const safeName = String(stats.presenterName || "presenter")
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-");
+      const link = document.createElement("a");
+      link.download = `${safeName}-performance-stat.png`;
+      link.href = canvas.toDataURL("image/png");
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      showAlert("ok", `Downloaded performance stat for ${stats.presenterName}.`);
+    }
+    window.downloadPresenterStat = downloadPresenterStat;
 
     function renderResults() {
       const tbody = document.getElementById("resultsTableBody");
@@ -2253,6 +2447,20 @@
                       <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${rankBadgeStyle}">
                         ${medalText}
                       </span>
+                      <button
+                        type="button"
+                        onclick="openPresenterStatsModal('${escapeHtml(item.presenterName)}')"
+                        class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#eef2ff] hover:bg-[#e0e7ff] text-[#29489e] border border-[#c7d2fe] cursor-pointer"
+                      >
+                        View Stats
+                      </button>
+                      <button
+                        type="button"
+                        onclick="downloadPresenterStat('${escapeHtml(item.presenterName)}')"
+                        class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-600 hover:bg-emerald-700 text-white cursor-pointer"
+                      >
+                        Download Your Stat
+                      </button>
                     </div>
                     <p class="text-xs text-[#5c6a82] mt-0.5">
                       Topic: <strong class="text-[#162033]">${escapeHtml(item.subjects)}</strong> &bull; ${escapeHtml(tieReason)}
@@ -2548,24 +2756,65 @@
           return;
         }
 
-        resultsBox.innerHTML = matches
-          .map(
-            (m) => `
-              <div class="p-3 rounded-xl bg-slate-50 border border-[#dbe2ee] text-xs space-y-1">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="font-mono font-bold text-[#29489e]">ID: ${escapeHtml(m.ID)}</span>
-                  <span class="font-extrabold text-emerald-700">Overall: ${Number(m.OverallScore).toFixed(2)} / 5.00</span>
+        const stats = getPresenterStatsObject(matches[0].PresenterName);
+        const statsCardHtml = stats
+          ? `
+            <div class="p-3.5 rounded-xl bg-indigo-50/60 border border-[#c7d2fe] space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <div class="text-xs font-extrabold text-[#162033]">${escapeHtml(stats.presenterName)} — Performance Graph</div>
+                  <div class="text-[11px] text-[#5c6a82]">${stats.reviewCount} Review(s) • Overall: <strong class="text-emerald-700">${stats.overall.toFixed(2)} / 5.00</strong></div>
                 </div>
-                <div class="text-[#5c6a82]">
-                  Subject: <strong class="text-[#162033]">${escapeHtml(m.Subject)}</strong> &bull; Ratings: <strong>${m.Q1}, ${m.Q2}, ${m.Q3}, ${m.Q4}, ${m.Q5}</strong>
-                </div>
-                <div class="text-[#162033]">
-                  <span class="font-bold">Feedback:</span> ${escapeHtml(m.Comments || "-")}
-                </div>
+                <button
+                  type="button"
+                  onclick="downloadPresenterStat('${escapeHtml(stats.presenterName)}')"
+                  class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold cursor-pointer"
+                >
+                  Download Your Stat
+                </button>
               </div>
-            `
-          )
-          .join("");
+              <div class="space-y-2">
+                ${stats.metrics
+                  .map((m) => {
+                    const pct = Math.max(0, Math.min(100, (m.val / 5) * 100));
+                    return `
+                      <div class="space-y-0.5">
+                        <div class="flex justify-between text-[11px] font-bold">
+                          <span class="text-[#162033]">${escapeHtml(m.label)}</span>
+                          <span style="color: ${m.color};">${m.val.toFixed(2)} / 5.00</span>
+                        </div>
+                        <div class="w-full h-2.5 rounded-full bg-white overflow-hidden border border-[#dbe2ee]">
+                          <div class="h-full rounded-full" style="width: ${pct}%; background: ${m.color};"></div>
+                        </div>
+                      </div>
+                    `;
+                  })
+                  .join("")}
+              </div>
+            </div>
+          `
+          : "";
+
+        resultsBox.innerHTML =
+          statsCardHtml +
+          matches
+            .map(
+              (m) => `
+                <div class="p-3 rounded-xl bg-slate-50 border border-[#dbe2ee] text-xs space-y-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-mono font-bold text-[#29489e]">ID: ${escapeHtml(m.ID)}</span>
+                    <span class="font-extrabold text-emerald-700">Overall: ${Number(m.OverallScore).toFixed(2)} / 5.00</span>
+                  </div>
+                  <div class="text-[#5c6a82]">
+                    Subject: <strong class="text-[#162033]">${escapeHtml(m.Subject)}</strong> &bull; Ratings: <strong>${m.Q1}, ${m.Q2}, ${m.Q3}, ${m.Q4}, ${m.Q5}</strong>
+                  </div>
+                  <div class="text-[#162033]">
+                    <span class="font-bold">Feedback:</span> ${escapeHtml(m.Comments || "-")}
+                  </div>
+                </div>
+              `
+            )
+            .join("");
       });
 
       document.getElementById("btnManualSync")?.addEventListener("click", () => syncFromGoogleSheet(true));
@@ -2649,6 +2898,8 @@
           "Date",
           "Month",
           "Submitted By",
+          "Gmail",
+          "Password",
           "Class",
           "Presenter",
           "Subject",
@@ -2668,6 +2919,8 @@
             n.SubmittedAt,
             n.Month,
             n.SubmittedBy,
+            getEffectiveReviewerEmail(n) || "-",
+            getEffectiveReviewerPassword(n),
             n.ReviewerClass,
             n.PresenterName,
             n.Subject,
@@ -2706,6 +2959,8 @@
           "Date",
           "Month",
           "Submitted By",
+          "Gmail",
+          "Password",
           "Class",
           "Presenter",
           "Subject",
@@ -2727,6 +2982,8 @@
               n.SubmittedAt,
               n.Month,
               n.SubmittedBy,
+              getEffectiveReviewerEmail(n) || "-",
+              getEffectiveReviewerPassword(n),
               n.ReviewerClass,
               n.PresenterName,
               n.Subject,
