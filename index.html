@@ -2740,10 +2740,17 @@
 
       const groups = new Map();
       rows.forEach((r) => {
-        const key = String(r.PresenterName || "Unknown").trim();
+        const rawName = String(r.PresenterName || "").trim();
+        const lowerName = rawName.toLowerCase();
+        // Skip empty, "-", "unknown", or "n/a" presenter rows so no ghost 13th presenter appears
+        if (!rawName || rawName === "-" || lowerName === "unknown" || lowerName === "n/a" || lowerName === "none") {
+          return;
+        }
+        // Group case-insensitively so "Naveen Sharma" and "naveen sharma" merge into 1 presenter
+        const key = lowerName;
         if (!groups.has(key)) {
           groups.set(key, {
-            presenterName: key,
+            presenterName: rawName,
             subjects: new Set(),
             rows: []
           });
@@ -2854,112 +2861,148 @@
         return;
       }
 
-      container.innerHTML = rankedList
-        .map((item, idx) => {
-          const rank = item.rank || idx + 1;
-          const isSharedRank = (item.tieCount || 1) > 1;
-          const isFirst = rank === 1;
-          const isSecond = rank === 2;
-          const isThird = rank === 3;
+      const first = rankedList[0] || null;
+      const second = rankedList[1] || null;
+      const third = rankedList[2] || null;
+      const rest = rankedList.slice(3);
 
-          const cardStyle = isFirst
-            ? "bg-gradient-to-r from-amber-50 via-yellow-50/70 to-white border-2 border-amber-400 shadow-sm"
-            : isSecond
-            ? "bg-white border border-slate-300"
-            : isThird
-            ? "bg-white border border-orange-200"
-            : "bg-white border border-[#dbe2ee]";
+      const renderPodiumCard = (item, place) => {
+        if (!item) {
+          return `<div class="hidden sm:block"></div>`;
+        }
+        const isFirst = place === 1;
+        const isSecond = place === 2;
 
-          const rankBadgeStyle = isFirst
-            ? "bg-amber-500 text-white"
-            : isSecond
-            ? "bg-slate-600 text-white"
-            : isThird
-            ? "bg-orange-500 text-white"
-            : "bg-[#eef2ff] text-[#29489e]";
+        const wrapClass = isFirst
+          ? "order-1 sm:order-2 sm:-mt-4 bg-gradient-to-b from-amber-50 via-yellow-50/80 to-white border-2 border-amber-400 shadow-lg rounded-2xl p-4 sm:p-5"
+          : isSecond
+          ? "order-2 sm:order-1 bg-gradient-to-b from-slate-50 to-white border-2 border-slate-300 shadow-md rounded-2xl p-4"
+          : "order-3 sm:order-3 bg-gradient-to-b from-orange-50/70 to-white border-2 border-orange-300 shadow-md rounded-2xl p-4";
 
-          const medalText = isFirst
-            ? isSharedRank
-              ? `#1 Joint Top Performer`
-              : `#1 Top Performer`
-            : isSecond
-            ? isSharedRank
-              ? `#2 Joint Runner-Up`
-              : `#2 Runner-Up`
-            : isThird
-            ? isSharedRank
-              ? `#3 Joint Third Place`
-              : `#3 Third Place`
-            : `Rank #${rank}`;
+        const badgeClass = isFirst
+          ? "bg-amber-500 text-white"
+          : isSecond
+          ? "bg-slate-600 text-white"
+          : "bg-orange-500 text-white";
 
-          const barPct = Math.max(0, Math.min(100, (item.rawAvg / 5) * 100));
+        const label = isFirst ? "#1 TOP PERFORMER" : isSecond ? "#2 RUNNER-UP" : "#3 THIRD PLACE";
+        const initials = String(item.presenterName || "P")
+          .trim()
+          .split(/\s+/)
+          .map((w) => w[0])
+          .join("")
+          .slice(0, 2)
+          .toUpperCase() || "P";
 
-          const tieReason = isSharedRank
-            ? `Joint Rank #${rank} (Equal Score) • ${item.reviewCount} review(s) • ${item.consistencyPct}% consistency`
-            : `${item.reviewCount} review(s) • Consistency ${item.consistencyPct}%`;
-
-          return `
-            <div class="p-3.5 sm:p-4 rounded-xl ${cardStyle} transition">
-              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div class="flex items-start sm:items-center gap-3">
-                  <div class="w-10 h-10 rounded-xl ${rankBadgeStyle} flex items-center justify-center font-extrabold text-sm shrink-0">
-                    #${rank}
-                  </div>
-                  <div>
-                    <div class="flex flex-wrap items-center gap-2">
-                      <span class="text-sm sm:text-base font-extrabold text-[#162033]">
-                        ${escapeHtml(item.presenterName)}
-                      </span>
-                      <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${rankBadgeStyle}">
-                        ${medalText}
-                      </span>
-                      <button
-                        type="button"
-                        onclick="openPresenterStatsModal('${escapeHtml(item.presenterName)}')"
-                        class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#eef2ff] hover:bg-[#e0e7ff] text-[#29489e] border border-[#c7d2fe] cursor-pointer"
-                      >
-                        View Stats
-                      </button>
-                      <button
-                        type="button"
-                        onclick="downloadPresenterStat('${escapeHtml(item.presenterName)}')"
-                        class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-600 hover:bg-emerald-700 text-white cursor-pointer"
-                      >
-                        Download Your Stat
-                      </button>
-                    </div>
-                    <p class="text-xs text-[#5c6a82] mt-0.5">
-                      Topic: <strong class="text-[#162033]">${escapeHtml(item.subjects)}</strong> &bull; ${escapeHtml(tieReason)}
-                    </p>
-                  </div>
-                </div>
-
-                <div class="flex sm:flex-col items-baseline sm:items-end justify-between border-t sm:border-t-0 pt-2 sm:pt-0 border-slate-100 shrink-0">
-                  <div class="text-lg sm:text-xl font-extrabold text-[#29489e]">
-                    ${item.rawAvg.toFixed(2)} <span class="text-xs font-semibold text-[#5c6a82]">/ 5.00</span>
-                  </div>
-                  <div class="text-[11px] font-bold text-emerald-700">
-                    Precision Index: ${item.weightedIndex.toFixed(3)}
-                  </div>
-                </div>
-              </div>
-
-              <div class="mt-2.5">
-                <div class="w-full h-2 rounded-full bg-slate-100 overflow-hidden">
-                  <div class="h-full rounded-full ${isFirst ? "bg-amber-500" : "bg-[#29489e]"}" style="width: ${barPct}%;"></div>
-                </div>
-                <div class="flex flex-wrap gap-x-4 gap-y-1 mt-2 text-[11px] text-[#5c6a82]">
-                  <span>Q1 Confidence: <strong class="text-[#162033]">${item.avgQ1.toFixed(2)}</strong></span>
-                  <span>Q2 Comm: <strong class="text-[#162033]">${item.avgQ2.toFixed(2)}</strong></span>
-                  <span>Q3 Pres: <strong class="text-[#162033]">${item.avgQ3.toFixed(2)}</strong></span>
-                  <span>Q4 Clarity: <strong class="text-[#162033]">${item.avgQ4.toFixed(2)}</strong></span>
-                  <span>Q5 Engage: <strong class="text-[#162033]">${item.avgQ5.toFixed(2)}</strong></span>
-                </div>
-              </div>
+        return `
+          <div class="${wrapClass} flex flex-col items-center text-center transition">
+            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wide ${badgeClass} mb-2.5">
+              ${label}
+            </span>
+            <div class="${isFirst ? "w-14 h-14 text-lg" : "w-12 h-12 text-base"} rounded-full ${badgeClass} font-extrabold flex items-center justify-center shadow-sm mb-2">
+              ${escapeHtml(initials)}
             </div>
-          `;
-        })
-        .join("");
+            <div class="${isFirst ? "text-base sm:text-lg" : "text-sm sm:text-base"} font-extrabold text-[#162033] leading-tight">
+              ${escapeHtml(item.presenterName)}
+            </div>
+            <div class="text-[11px] text-[#5c6a82] mt-0.5 line-clamp-1 max-w-full" title="${escapeHtml(item.subjects)}">
+              ${escapeHtml(item.subjects)}
+            </div>
+            <div class="mt-2 ${isFirst ? "text-2xl" : "text-xl"} font-extrabold text-[#01124E]">
+              ${item.rawAvg.toFixed(2)} <span class="text-xs font-semibold text-[#5c6a82]">/ 5.00</span>
+            </div>
+            <div class="text-[11px] font-semibold text-emerald-700">
+              ${item.reviewCount} review(s) • ${item.consistencyPct}% consistency
+            </div>
+            <div class="flex flex-wrap justify-center gap-1.5 mt-3">
+              <button
+                type="button"
+                onclick="openPresenterStatsModal('${escapeHtml(item.presenterName)}')"
+                class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-[#eef2ff] hover:bg-[#e0e7ff] text-[#29489e] border border-[#c7d2fe] cursor-pointer"
+              >
+                View Stats
+              </button>
+              <button
+                type="button"
+                onclick="downloadPresenterStat('${escapeHtml(item.presenterName)}')"
+                class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-600 hover:bg-emerald-700 text-white cursor-pointer"
+              >
+                Download Stat
+              </button>
+            </div>
+          </div>
+        `;
+      };
+
+      const podiumHtml = `
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 items-end pt-3 pb-2">
+          ${renderPodiumCard(second, 2)}
+          ${renderPodiumCard(first, 1)}
+          ${renderPodiumCard(third, 3)}
+        </div>
+      `;
+
+      const restListHtml = rest.length
+        ? `
+          <div class="space-y-2 mt-3 pt-3 border-t border-[#c7d2fe]/60">
+            ${rest
+              .map((item, idx) => {
+                const rank = item.rank || idx + 4;
+                const barPct = Math.max(0, Math.min(100, (item.rawAvg / 5) * 100));
+                return `
+                  <div class="px-3.5 py-2.5 rounded-xl bg-white border border-[#dbe2ee] hover:border-[#29489e]/40 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 transition">
+                    <div class="flex items-center gap-3 min-w-0">
+                      <div class="w-9 h-9 rounded-lg bg-[#eef2ff] text-[#01124E] flex items-center justify-center font-extrabold text-xs shrink-0">
+                        #${rank}
+                      </div>
+                      <div class="min-w-0">
+                        <div class="flex flex-wrap items-center gap-2">
+                          <span class="text-sm font-extrabold text-[#162033] truncate">
+                            ${escapeHtml(item.presenterName)}
+                          </span>
+                          <span class="text-[11px] text-[#5c6a82]">
+                            ${item.reviewCount} review(s)
+                          </span>
+                        </div>
+                        <div class="text-[11px] text-[#5c6a82] truncate">
+                          Topic: <strong class="text-[#162033]">${escapeHtml(item.subjects)}</strong> • Consistency ${item.consistencyPct}%
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="flex items-center justify-between sm:justify-end gap-3 shrink-0">
+                      <div class="hidden md:block w-24 h-2 rounded-full bg-slate-100 overflow-hidden">
+                        <div class="h-full rounded-full bg-[#01124E]" style="width: ${barPct}%;"></div>
+                      </div>
+                      <div class="text-sm sm:text-base font-extrabold text-[#01124E]">
+                        ${item.rawAvg.toFixed(2)} <span class="text-[10px] font-semibold text-[#5c6a82]">/ 5</span>
+                      </div>
+                      <div class="flex gap-1.5">
+                        <button
+                          type="button"
+                          onclick="openPresenterStatsModal('${escapeHtml(item.presenterName)}')"
+                          class="px-2 py-1 rounded-lg text-[10px] font-bold bg-[#eef2ff] hover:bg-[#e0e7ff] text-[#29489e] border border-[#c7d2fe] cursor-pointer"
+                        >
+                          Stats
+                        </button>
+                        <button
+                          type="button"
+                          onclick="downloadPresenterStat('${escapeHtml(item.presenterName)}')"
+                          class="px-2 py-1 rounded-lg text-[10px] font-bold bg-emerald-600 hover:bg-emerald-700 text-white cursor-pointer"
+                        >
+                          PNG
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                `;
+              })
+              .join("")}
+          </div>
+        `
+        : "";
+
+      container.innerHTML = podiumHtml + restListHtml;
     }
 
     function applyAdminVisibilityUI() {
