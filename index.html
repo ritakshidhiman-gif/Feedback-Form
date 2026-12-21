@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -10,15 +9,214 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
+    :root {
+      --primary: #01124E;
+      --primary-dark: #000b33;
+      --accent: #0d2475;
+      --surface: #ffffff;
+      --surface-soft: #f2f5fc;
+      --border: #c7d1e8;
+      --text-main: #0b1124;
+      --text-muted: #4b5675;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(1, 18, 78, 0.11), transparent 36%),
+        radial-gradient(circle at 88% 4%, rgba(13, 36, 117, 0.09), transparent 32%),
+        linear-gradient(180deg, #f2f5fc 0%, #e9eef9 48%, #dfe7f6 100%);
+      color: var(--text-main);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Elevated Header & Cards */
+    header {
+      background: linear-gradient(135deg, #000b33 0%, #01124E 55%, #0d2475 100%) !important;
+      box-shadow: 0 12px 30px -10px rgba(1, 18, 78, 0.45), 0 4px 12px -4px rgba(11, 17, 36, 0.18) !important;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(41, 72, 158, 0.08), transparent 36%),
+        radial-gradient(circle at 88% 4%, rgba(79, 70, 229, 0.07), transparent 32%),
+        linear-gradient(180deg, #f1f5fd 0%, #f4f6fb 48%, #eef2f9 100%);
+      color: var(--text-main);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Elevated Header & Cards */
+    header {
+      box-shadow: 0 12px 30px -10px rgba(30, 58, 138, 0.42), 0 4px 12px -4px rgba(15, 23, 42, 0.14) !important;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .tab-panel > div,
+    #adminDashboardArea > div,
+    #adminLoginCard {
+      box-shadow: 0 10px 28px -12px rgba(15, 23, 42, 0.08), 0 2px 6px -1px rgba(15, 23, 42, 0.04) !important;
+      transition: box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    .tab-panel > div:hover,
+    #adminDashboardArea > div:hover {
+      box-shadow: 0 14px 34px -14px rgba(1, 18, 78, 0.2), 0 4px 10px -2px rgba(11, 17, 36, 0.08) !important;
+    }
+
+    /* Refined Tabs */
+    .tab-btn {
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+    .tab-btn:hover {
+      transform: translateY(-1px);
+    }
+    .tab-btn:active {
+      transform: translateY(0);
+    }
+
+    /* Polished Form Inputs, Selects & Textareas */
+    input:not([type="file"]):not([type="checkbox"]):not([type="radio"]),
+    select,
+    textarea {
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease !important;
+    }
+    input:not([type="file"]):not([readonly]):focus,
+    select:focus,
+    textarea:focus {
+      outline: none !important;
+      border-color: var(--primary) !important;
+      box-shadow: 0 0 0 3.5px rgba(1, 18, 78, 0.18) !important;
+      background-color: #ffffff !important;
+    }
+
+    /* Subtle Button Micro-Interactions */
+    button {
+      transition: transform 0.16s ease, box-shadow 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+    }
+    button:hover:not(:disabled) {
+      transform: translateY(-1px);
+    }
+    button:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    /* Enhanced Active Session Banner */
+    #activeSessionBanner {
+      box-shadow: 0 14px 32px -14px rgba(1, 18, 78, 0.3) !important;
+    }
+
+    /* Crisp Table & Custom Scrollbar */
+    #excelResultsTable thead th {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      letter-spacing: 0.02em;
+      font-size: 11px;
+      text-transform: uppercase;
+      background-color: #01124E !important;
+    }
+    #excelResultsTable tbody tr {
+      transition: background-color 0.14s ease;
+    }
+    #excelResultsTable tbody tr:nth-child(even) {
+      background-color: rgba(242, 245, 252, 0.78);
+    }
+    #excelResultsTable tbody tr:hover {
+      background-color: #dce4f7 !important;
+    }
+
+    /* Refined Tabs */
+    .tab-btn {
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+    .tab-btn:hover {
+      transform: translateY(-1px);
+    }
+    .tab-btn:active {
+      transform: translateY(0);
+    }
+
+    /* Polished Form Inputs, Selects & Textareas */
+    input:not([type="file"]):not([type="checkbox"]):not([type="radio"]),
+    select,
+    textarea {
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease !important;
+    }
+    input:not([type="file"]):not([readonly]):focus,
+    select:focus,
+    textarea:focus {
+      outline: none !important;
+      border-color: var(--primary) !important;
+      box-shadow: 0 0 0 3.5px rgba(41, 72, 158, 0.14) !important;
+      background-color: #ffffff !important;
+    }
+
+    /* Subtle Button Micro-Interactions */
+    button {
+      transition: transform 0.16s ease, box-shadow 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+    }
+    button:hover:not(:disabled) {
+      transform: translateY(-1px);
+    }
+    button:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    /* Enhanced Active Session Banner */
+    #activeSessionBanner {
+      box-shadow: 0 14px 32px -14px rgba(30, 58, 138, 0.28) !important;
+    }
+
+    /* Crisp Table & Custom Scrollbar */
+    #excelResultsTable thead th {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      letter-spacing: 0.02em;
+      font-size: 11px;
+      text-transform: uppercase;
+    }
+    #excelResultsTable tbody tr {
+      transition: background-color 0.14s ease;
+    }
+    #excelResultsTable tbody tr:nth-child(even) {
+      background-color: rgba(248, 250, 255, 0.7);
+    }
+    #excelResultsTable tbody tr:hover {
+      background-color: #eef2ff !important;
+    }
+
+    .overflow-x-auto::-webkit-scrollbar {
+      height: 8px;
+      width: 8px;
+    }
+    .overflow-x-auto::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 999px;
+    }
+    .overflow-x-auto::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 999px;
+    }
+    .overflow-x-auto::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
     }
   </style>
 </head>
 <body class="bg-[#f4f6fb] text-[#162033] min-h-screen antialiased">
   <div class="max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-6">
     <!-- Top Header -->
-    <header class="bg-gradient-to-r from-[#1e3a8a] to-[#29489e] text-white rounded-2xl p-5 sm:p-6 shadow-md mb-4 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+    <header class="bg-gradient-to-r from-[#000b33] to-[#01124E] text-white rounded-2xl p-5 sm:p-6 shadow-md mb-4 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
       <div>
         <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">
           Student Presentation Feedback &amp; Session Portal
@@ -59,19 +257,18 @@
       <span id="alertMessage"></span>
       <button
         type="button"
-        id="btnCloseAlert"
         onclick="hideAlert()"
-        class="text-xs font-bold px-2 py-1 rounded-lg hover:bg-black/5 cursor-pointer"
+        class="text-xs font-bold px-2 py-1 rounded-lg hover:bg-black/10 cursor-pointer"
       >
         &#x2715;
       </button>
     </div>
 
-    <!-- Navigation Tabs -->
-    <nav class="flex flex-wrap items-center gap-2.5 mb-5" role="tablist">
+    <!-- Primary Tab Navigation -->
+    <nav class="flex flex-wrap items-center gap-2 mb-4" role="tablist" aria-label="Portal Tabs">
       <button
         type="button"
-        class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold border bg-[#29489e] text-white border-[#29489e] shadow-sm transition cursor-pointer"
+        class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold border bg-[#01124E] text-white border-[#01124E] shadow-sm transition cursor-pointer"
         data-tab="feedbackTab"
         role="tab"
         aria-selected="true"
@@ -81,7 +278,7 @@
 
       <button
         type="button"
-        class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold border bg-white text-[#5c6a82] border-[#dbe2ee] hover:bg-slate-50 transition cursor-pointer"
+        class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold border bg-white text-[#4b5675] border-[#c7d1e8] hover:bg-[#f2f5fc] transition cursor-pointer"
         data-tab="adminTab"
         role="tab"
         aria-selected="false"
@@ -96,7 +293,7 @@
     <section id="feedbackTab" class="tab-panel">
       <div class="bg-white border border-[#dbe2ee] rounded-2xl p-4 sm:p-6 shadow-sm">
         <div class="mb-4">
-          <h2 class="text-lg font-bold text-[#162033]">Student Presentation Feedback Form</h2>
+          <h2 class="text-lg font-bold textn">Student Presentation Feedback Form</h2>
           <p class="text-sm text-[#5c6a82] mt-0.5">
             Enter your name and class, rate the 5 questions from 1 to 5, and add your comments below.
           </p>
@@ -105,7 +302,7 @@
         <!-- Active Session Banner -->
         <div
           id="activeSessionBanner"
-          class="mb-6 p-5 sm:p-6 rounded-2xl bg-gradient-to-br from-indigo-50 via-blue-50 to-white border-2 border-[#29489e] shadow-md text-[#162033]"
+          class="mb-6 p-5 sm:p-6 rounded-2xl bg-gradient-to-br from-[#f2f5fc] via-[#e5ebf8] to-white border-2 border-[#01124E] shadow-md text-[#0b1124]"
         >
           <div class="flex items-center gap-3">
             <span class="w-3 h-3 rounded-full bg-amber-500 animate-pulse"></span>
@@ -114,9 +311,17 @@
             </span>
           </div>
         </div>
+        <input
+          type="file"
+          id="bannerDirectBgInput"
+          accept="image/*"
+          onchange="handleDirectBannerBgUpload(event)"
+          class="hidden"
+        />
 
-        <form id="feedbackForm" novalidate class="space-y-4">
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- Feedback Form -->
+        <form id="feedbackForm" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
             <!-- Submitted By -->
             <div>
               <label for="submittedBy" class="block text-xs font-bold text-[#162033] mb-1.5">
@@ -127,20 +332,6 @@
                 id="submittedBy"
                 required
                 placeholder="Enter Name"
-                class="w-full px-3.5 py-2.5 rounded-xl border border-[#dbe2ee] bg-white text-sm text-[#162033] focus:outline-none focus:border-[#29489e] focus:ring-2 focus:ring-[#29489e]/15"
-              />
-            </div>
-
-            <!-- Reviewer Class -->
-            <div>
-              <label for="reviewerClass" class="block text-xs font-bold text-[#162033] mb-1.5">
-                Class <span class="text-red-600">*</span>
-              </label>
-              <input
-                type="text"
-                id="reviewerClass"
-                required
-                placeholder="Enter Class"
                 class="w-full px-3.5 py-2.5 rounded-xl border border-[#dbe2ee] bg-white text-sm text-[#162033] focus:outline-none focus:border-[#29489e] focus:ring-2 focus:ring-[#29489e]/15"
               />
             </div>
@@ -162,7 +353,7 @@
                 <button
                   type="button"
                   onclick="openReviewerPasswordStep()"
-                  class="px-3 py-2 rounded-xl bg-[#29489e] hover:bg-[#1e3a8a] text-white text-xs font-bold whitespace-nowrap cursor-pointer"
+                  class="px-3 py-2 rounded-xl bg-[#01124E] hover:bg-[#000b33] text-white text-xs font-bold whitespace-nowrap cursor-pointer"
                 >
                   Verify Gmail
                 </button>
@@ -314,7 +505,7 @@
             <button
               type="submit"
               id="btnSubmitFeedback"
-              class="w-full sm:w-auto px-6 py-3 rounded-xl bg-[#29489e] hover:bg-[#1e3a8a] text-white text-sm font-bold shadow-sm transition cursor-pointer"
+              class="w-full sm:w-auto px-6 py-3 rounded-xl bg-[#01124E] hover:bg-[#000b33] text-white text-sm font-bold shadow-sm transition cursor-pointer"
             >
               Submit Feedback
             </button>
@@ -356,7 +547,7 @@
           </div>
           <button
             type="submit"
-            class="w-full py-2.5 px-4 rounded-xl bg-[#29489e] hover:bg-[#1e3a8a] text-white text-sm font-bold transition cursor-pointer"
+            class="w-full py-2.5 px-4 rounded-xl bg-[#01124E] hover:bg-[#000b33] text-white text-sm font-bold transition cursor-pointer"
           >
             Unlock Admin &amp; Excel Sheet
           </button>
@@ -398,7 +589,7 @@
                   type="button"
                   id="btnSendPresenterOtp"
                   onclick="sendGmailOtp('presenter')"
-                  class="px-3 py-2 rounded-xl bg-[#29489e] hover:bg-[#1e3a8a] text-white text-xs font-bold whitespace-nowrap cursor-pointer"
+                  class="px-3 py-2 rounded-xl bg-[#01124E] hover:bg-[#000b33] text-white text-xs font-bold whitespace-nowrap cursor-pointer"
                 >
                   Send OTP
                 </button>
@@ -455,16 +646,28 @@
               <h3 class="text-sm font-extrabold text-[#162033] m-0">Password Recovery Requests</h3>
               <p class="text-[11px] text-slate-600 m-0">Reviewers who clicked Forget Password and requested recovery</p>
             </div>
-            <button
-              type="button"
-              onclick="clearHandledPwdRequests()"
-              class="px-2.5 py-1 rounded-lg bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-[11px] font-bold cursor-pointer"
-            >
-              Clear All Requests
-            </button>
+            <div class="flex items-center gap-2">
+              <button
+                type="button"
+                onclick="clearHandledPwdRequests()"
+                class="px-2.5 py-1 rounded-lg bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-[11px] font-bold cursor-pointer"
+              >
+                Clear All Requests
+              </button>
+              <button
+                type="button"
+                onclick="toggleAdminSection('pwdRequestsBody', this)"
+                title="Hide / Show Section"
+                class="w-8 h-8 rounded-lg bg-white hover:bg-slate-100 border border-amber-300 text-[#162033] font-extrabold text-sm flex items-center justify-center transition-transform cursor-pointer"
+              >
+                ^
+              </button>
+            </div>
           </div>
-          <div id="adminPwdRequestsList" class="space-y-2 text-xs">
-            <p class="text-slate-500 m-0">No password recovery requests.</p>
+          <div id="pwdRequestsBody">
+            <div id="adminPwdRequestsList" class="space-y-2 text-xs">
+              <p class="text-slate-500 m-0">No password recovery requests.</p>
+            </div>
           </div>
         </div>
 
@@ -493,9 +696,18 @@
               >
                 Logout Admin
               </button>
+              <button
+                type="button"
+                onclick="toggleAdminSection('sessionsSectionBody', this)"
+                title="Hide / Show Section"
+                class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 border border-[#dbe2ee] text-[#162033] font-extrabold text-sm flex items-center justify-center transition-transform cursor-pointer"
+              >
+                ^
+              </button>
             </div>
           </div>
 
+          <div id="sessionsSectionBody">
           <!-- Add Session Form -->
           <form id="sessionForm" class="space-y-4">
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
@@ -534,6 +746,19 @@
                   id="sessionClass"
                   required
                   placeholder="Enter Class"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-[#dbe2ee] text-sm"
+                />
+              </div>
+
+              <div>
+                <label for="sessionDepartment" class="block text-xs font-bold text-[#162033] mb-1">
+                  Department Name <span class="text-red-600">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="sessionDepartment"
+                  required
+                  placeholder="e.g., BCA, BBA, Computer Science"
                   class="w-full px-3.5 py-2.5 rounded-xl border border-[#dbe2ee] text-sm"
                 />
               </div>
@@ -588,6 +813,33 @@
                   class="w-full px-3.5 py-2.5 rounded-xl border border-[#dbe2ee] text-sm"
                 />
               </div>
+
+              <div class="sm:col-span-2 lg:col-span-3">
+                <label for="sessionBgImage" class="block text-xs font-bold text-[#162033] mb-1">
+                  Background Image <span class="text-[#5c6a82] font-normal">(Optional — Gallery, Drive, or Camera)</span>
+                </label>
+                <div class="flex flex-wrap items-center gap-3">
+                  <input
+                    type="file"
+                    id="sessionBgImage"
+                    accept="image/*"
+                    onchange="handleSessionBgUpload(event)"
+                    class="flex-1 min-w-[200px] px-3 py-2 rounded-xl border border-[#dbe2ee] bg-slate-50 text-xs text-[#162033] file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-[#29489e] file:text-white hover:file:bg-[#1e3a8a] cursor-pointer"
+                  />
+                  <button
+                    type="button"
+                    id="btnClearSessionBg"
+                    onclick="clearSessionBgUpload()"
+                    class="hidden px-3 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-xs font-bold cursor-pointer"
+                  >
+                    Remove Image
+                  </button>
+                </div>
+                <div id="sessionBgPreviewWrap" class="hidden mt-2 flex items-center gap-3">
+                  <img id="sessionBgPreviewImg" src="" alt="Selected background preview" class="w-24 h-14 object-cover rounded-lg border border-[#dbe2ee] shadow-xs" />
+                  <span class="text-[11px] font-semibold text-emerald-700">Image ready — will appear as Active Session background!</span>
+                </div>
+              </div>
             </div>
 
             <button
@@ -603,27 +855,47 @@
             <h3 class="text-sm font-bold text-[#162033] mb-2.5">Configured Sessions</h3>
             <div id="sessionList" class="space-y-2.5"></div>
           </div>
+          </div>
         </div>
 
-        <!-- Topic-wise Customizable 5 Rating Questions Card -->
+        <!-- Topic-wise Customizable Rating Questions Card -->
         <div class="bg-white border border-[#dbe2ee] rounded-2xl p-4 sm:p-6 shadow-sm">
           <div class="flex flex-wrap items-start justify-between gap-3 mb-4">
             <div>
-              <h2 class="text-lg font-bold text-[#162033]">Customize 5 Rating Questions (Optional)</h2>
+              <h2 class="text-lg font-bold text-[#162033]">Customize Rating Questions (Optional)</h2>
               <p class="text-sm text-[#5c6a82] mt-0.5">
-                Default questions stay active by default. Edit below anytime if you want topic-specific questions.
+                Default 5 questions stay active by default. Edit below or click <strong>+ Add Question</strong> to add more.
               </p>
             </div>
-            <button
-              type="button"
-              id="btnResetDefaultQuestions"
-              onclick="resetDefaultQuestions()"
-              class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 hover:bg-slate-200 text-[#162033] border border-[#dbe2ee] transition cursor-pointer"
-            >
-              Reset Default
-            </button>
+            <div class="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                id="btnAddCustomQuestion"
+                onclick="addCustomQuestion()"
+                class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition cursor-pointer"
+              >
+                + Add Question
+              </button>
+              <button
+                type="button"
+                id="btnResetDefaultQuestions"
+                onclick="resetDefaultQuestions()"
+                class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 hover:bg-slate-200 text-[#162033] border border-[#dbe2ee] transition cursor-pointer"
+              >
+                Reset Default
+              </button>
+              <button
+                type="button"
+                onclick="toggleAdminSection('questionsSectionBody', this)"
+                title="Hide / Show Section"
+                class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 border border-[#dbe2ee] text-[#162033] font-extrabold text-sm flex items-center justify-center transition-transform cursor-pointer"
+              >
+                ^
+              </button>
+            </div>
           </div>
 
+          <div id="questionsSectionBody">
           <form id="customQuestionsForm" class="space-y-3">
             <div id="questionCustomizerList" class="space-y-3"></div>
             <button
@@ -633,6 +905,7 @@
               Save Rating Questions
             </button>
           </form>
+          </div>
         </div>
 
         <!-- Results & On-Page Excel Sheet -->
@@ -644,8 +917,17 @@
                 All feedback stays permanently saved here until Admin deletes a row or clears all rows.
               </p>
             </div>
+            <button
+              type="button"
+              onclick="toggleAdminSection('resultsSectionBody', this)"
+              title="Hide / Show Section"
+              class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 border border-[#dbe2ee] text-[#162033] font-extrabold text-sm flex items-center justify-center transition-transform cursor-pointer"
+            >
+              ^
+            </button>
           </div>
 
+          <div id="resultsSectionBody">
           <!-- KPI Stats -->
           <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-5">
             <div class="p-3.5 rounded-xl bg-slate-50 border border-[#dbe2ee]">
@@ -777,6 +1059,7 @@
               <tbody id="resultsTableBody" class="divide-y divide-[#dbe2ee]"></tbody>
             </table>
           </div>
+          </div>
         </div>
       </div>
     </section>
@@ -828,6 +1111,7 @@
   </div>
 
   <script>
+    // Google Apps Script Web App endpoint (/exec) used for syncing sessions, feedbacks, and OTPs.
     const WEB_APP_URL =
       "https://script.google.com/macros/s/AKfycbxPttjlAkufp19tPnrbOe50yEcqBP6TzNNn5QbVdifNDBV00AYov4j-gzM3RRQQZRrNBA/exec";
     const LOCAL_CACHE_KEY = "student_feedback_portal_cache_v3";
@@ -838,8 +1122,9 @@
     const DELETED_IDS_KEY = "student_feedback_deleted_ids_v1";
     const CLEAR_ALL_TIMESTAMP_KEY = "student_feedback_clear_all_ts_v1";
     const CUSTOM_QUESTIONS_KEY = "student_feedback_custom_questions_v1";
+    const SESSION_BG_MAP_KEY = "student_feedback_session_bg_map_v1";
     const ADMIN_PASSCODE = "admin123";
-
+    window.__sessionBgMemory = window.__sessionBgMemory || { byId: {}, byName: {}, latest: "" };
     const DEFAULT_RATING_QUESTIONS = [
       { key: "q1", label: "1. Confidence", desc: "Self-assurance, composure, and conviction while speaking or presenting." },
       { key: "q2", label: "2. Communication Skills", desc: "Clarity of speech, tone, pacing, and ability to express ideas effectively." },
@@ -864,6 +1149,7 @@
       deletedIds: [],
       lastClearedAt: 0,
       sessions: [],
+      pendingBgImage: "",
       ratings: { q1: 0, q2: 0, q3: 0, q4: 0, q5: 0 },
       clearArmed: false,
       otpState: {
@@ -872,121 +1158,25 @@
       }
     };
 
-    function sendGmailOtp(role) {
-      const emailInputId = role === "reviewer" ? "reviewerGmail" : "presenterLookupEmail";
-      const otpRowId = role === "reviewer" ? "reviewerOtpRow" : "presenterOtpRow";
-      const statusId = role === "reviewer" ? "reviewerOtpStatus" : "presenterOtpStatus";
-      const btnId = role === "reviewer" ? "btnSendReviewerOtp" : "btnSendPresenterOtp";
-
-      const email = (document.getElementById(emailInputId)?.value || "").trim().toLowerCase();
-      const statusEl = document.getElementById(statusId);
-      const otpRow = document.getElementById(otpRowId);
-      const btnEl = document.getElementById(btnId);
-      const wrongEmailMsg = document.getElementById("presenterWrongEmailMsg");
-
-      if (role === "presenter" && wrongEmailMsg) {
-        wrongEmailMsg.classList.add("hidden");
-      }
-
-      if (!/^[^\s@]+@gmail\.com$/i.test(email)) {
-        if (statusEl) {
-          statusEl.textContent = "Please enter a valid @gmail.com address first.";
-          statusEl.className = "text-[11px] font-bold mt-1 text-red-600";
-        }
-        return;
-      }
-
-      if (role === "presenter") {
-        const enteredName = (document.getElementById("presenterLookupInput")?.value || "").trim().toLowerCase();
-        if (!enteredName) {
-          if (statusEl) {
-            statusEl.textContent = "Please enter your Presenter Name first.";
-            statusEl.className = "text-[11px] font-bold mt-1 text-red-600";
-          }
-          return;
-        }
-
-        const matchedSession = state.sessions.find(
-          (s) => String(s.presenterName || "").trim().toLowerCase() === enteredName
-        );
-
-        const assignedGmail = String(matchedSession?.presenterGmail || "").trim().toLowerCase();
-        if (!matchedSession || !assignedGmail || assignedGmail !== email) {
-          if (otpRow) otpRow.classList.add("hidden");
-          if (statusEl) statusEl.classList.add("hidden");
-          if (wrongEmailMsg) {
-            wrongEmailMsg.textContent = "wrong e-mail please enter the correct email";
-            wrongEmailMsg.classList.remove("hidden");
-          }
-          showAlert("err", "wrong e-mail please enter the correct email");
-          return;
-        }
-      }
-
-      const otpCode = String(Math.floor(100000 + Math.random() * 900000));
-      state.otpState[role] = { email, code: otpCode, verified: false };
-
-      if (otpRow) otpRow.classList.remove("hidden");
-      if (btnEl) btnEl.textContent = "Resend OTP";
-      if (statusEl) {
-        statusEl.textContent = `Sending 6-digit OTP to ${email}...`;
-        statusEl.className = "text-[11px] font-bold mt-1 text-[#29489e]";
-      }
-
-      const sep = WEB_APP_URL.includes("?") ? "&" : "?";
-      const otpUrl = `${WEB_APP_URL}${sep}action=sendOtp&email=${encodeURIComponent(email)}&otp=${encodeURIComponent(otpCode)}&_t=${Date.now()}`;
-      fetch(otpUrl, { method: "GET", mode: "no-cors", redirect: "follow", credentials: "omit" }).catch(() => {});
-      const img = new Image();
-      img.src = otpUrl;
-
-      if (statusEl) {
-        statusEl.textContent = `OTP sent to ${email}. Check Inbox/Spam and click Verify.`;
-        statusEl.className = "text-[11px] font-bold mt-1 text-amber-700";
-      }
-      showAlert("ok", `6-digit verification OTP sent to ${email}.`);
-    }
-    window.sendGmailOtp = sendGmailOtp;
-
-    function verifyGmailOtp(role) {
-      const emailInputId = role === "reviewer" ? "reviewerGmail" : "presenterLookupEmail";
-      const otpInputId = role === "reviewer" ? "reviewerOtpInput" : "presenterOtpInput";
-      const otpRowId = role === "reviewer" ? "reviewerOtpRow" : "presenterOtpRow";
-      const statusId = role === "reviewer" ? "reviewerOtpStatus" : "presenterOtpStatus";
-
-      const email = (document.getElementById(emailInputId)?.value || "").trim().toLowerCase();
-      const enteredOtp = (document.getElementById(otpInputId)?.value || "").trim();
-      const statusEl = document.getElementById(statusId);
-      const record = state.otpState[role];
-
-      if (!record || !record.code || record.email !== email) {
-        if (statusEl) {
-          statusEl.textContent = "Please click Send OTP for this Gmail first.";
-          statusEl.className = "text-[11px] font-bold mt-1 text-red-600";
-        }
-        return;
-      }
-
-      if (enteredOtp !== record.code) {
-        if (statusEl) {
-          statusEl.textContent = "Incorrect OTP. Please check your Gmail and try again.";
-          statusEl.className = "text-[11px] font-bold mt-1 text-red-600";
-        }
-        return;
-      }
-
-      record.verified = true;
-      document.getElementById(otpRowId)?.classList.add("hidden");
-      if (statusEl) {
-        statusEl.textContent = `✓ Verified: ${email}`;
-        statusEl.className = "text-[11px] font-bold mt-1 text-emerald-700";
-      }
-      showAlert("ok", `${email} verified successfully.`);
-    }
-    window.verifyGmailOtp = verifyGmailOtp;
-
     const REVIEWER_PWD_KEY = "student_feedback_reviewer_passwords_v1";
     const REVIEWER_PWD_REQUESTS_KEY = "student_feedback_pwd_reset_requests_v1";
     const REVIEWER_PROFILES_KEY = "student_feedback_reviewer_profiles_v1";
+
+    function getSavedReviewerPasswords() {
+      try {
+        return JSON.parse(localStorage.getItem(REVIEWER_PWD_KEY) || "{}");
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function getReviewerPwdRequests() {
+      try {
+        return JSON.parse(localStorage.getItem(REVIEWER_PWD_REQUESTS_KEY) || "[]");
+      } catch (e) {
+        return [];
+      }
+    }
 
     function saveReviewerProfile(name, email, password) {
       const nameKey = String(name || "").trim().toLowerCase();
@@ -1013,22 +1203,6 @@
       } catch (e) {}
     }
 
-    function getSavedReviewerPasswords() {
-      try {
-        return JSON.parse(localStorage.getItem(REVIEWER_PWD_KEY) || "{}");
-      } catch (e) {
-        return {};
-      }
-    }
-
-    function getReviewerPwdRequests() {
-      try {
-        return JSON.parse(localStorage.getItem(REVIEWER_PWD_REQUESTS_KEY) || "[]");
-      } catch (e) {
-        return [];
-      }
-    }
-
     function resetReviewerPwdUI() {
       state.otpState.reviewer = { email: "", code: "", verified: false };
       document.getElementById("reviewerSetPwdBox")?.classList.add("hidden");
@@ -1037,6 +1211,137 @@
       document.getElementById("reviewerOtpStatus")?.classList.add("hidden");
     }
     window.resetReviewerPwdUI = resetReviewerPwdUI;
+
+    function getSavedSessionBgMap() {
+      try {
+        return JSON.parse(localStorage.getItem(SESSION_BG_MAP_KEY) || "{}");
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveSessionBgToMap(sessionId, presenterName, dataUrl) {
+      const bg = String(dataUrl || "").trim();
+      if (!bg) return;
+
+      const cleanId = String(sessionId || "").trim();
+      const cleanName = String(presenterName || "").trim().toLowerCase();
+
+      // Always keep an in-memory copy for the current session/preview
+      window.__sessionBgMemory = window.__sessionBgMemory || { byId: {}, byName: {}, latest: "" };
+      if (cleanId) window.__sessionBgMemory.byId[cleanId] = bg;
+      if (cleanName) window.__sessionBgMemory.byName[cleanName] = bg;
+      window.__sessionBgMemory.latest = bg;
+
+      const map = getSavedSessionBgMap();
+      if (cleanId) {
+        map[cleanId === "latest" ? "latest" : `id:${cleanId}`] = bg;
+      }
+      if (cleanName) {
+        map[`name:${cleanName}`] = bg;
+      }
+      map.latest = bg;
+
+      try {
+        localStorage.setItem(SESSION_BG_MAP_KEY, JSON.stringify(map));
+      } catch (e) {
+        // Fallback: keep only latest & current session if quota is tight
+        try {
+          const slim = { latest: bg };
+          if (cleanId) slim[cleanId === "latest" ? "latest" : `id:${cleanId}`] = bg;
+          if (cleanName) slim[`name:${cleanName}`] = bg;
+          localStorage.setItem(SESSION_BG_MAP_KEY, JSON.stringify(slim));
+        } catch (e2) {}
+      }
+    }
+    window.saveSessionBgToMap = saveSessionBgToMap;
+
+    function compressImageDataUrl(rawDataUrl, callback, maxW = 720, quality = 0.65) {
+      const img = new Image();
+      img.onload = () => {
+        try {
+          const canvas = document.createElement("canvas");
+          const scale = img.width > maxW ? maxW / img.width : 1;
+          canvas.width = Math.max(1, Math.round(img.width * scale));
+          canvas.height = Math.max(1, Math.round(img.height * scale));
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          callback(canvas.toDataURL("image/jpeg", quality));
+        } catch (e) {
+          callback(rawDataUrl);
+        }
+      };
+      img.onerror = () => callback(rawDataUrl);
+      img.src = rawDataUrl;
+    }
+
+    function handleSessionBgUpload(event) {
+      const file = event?.target?.files?.[0];
+      const previewWrap = document.getElementById("sessionBgPreviewWrap");
+      const previewImg = document.getElementById("sessionBgPreviewImg");
+      const clearBtn = document.getElementById("btnClearSessionBg");
+
+      if (!file) {
+        clearSessionBgUpload();
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        compressImageDataUrl(e.target.result, (dataUrl) => {
+          state.pendingBgImage = dataUrl;
+          saveSessionBgToMap("latest", "", dataUrl);
+          if (previewImg) previewImg.src = dataUrl;
+          previewWrap?.classList.remove("hidden");
+          clearBtn?.classList.remove("hidden");
+        });
+      };
+      reader.readAsDataURL(file);
+    }
+    window.handleSessionBgUpload = handleSessionBgUpload;
+
+    function clearSessionBgUpload() {
+      state.pendingBgImage = "";
+      const inputEl = document.getElementById("sessionBgImage");
+      if (inputEl) inputEl.value = "";
+      document.getElementById("sessionBgPreviewWrap")?.classList.add("hidden");
+      document.getElementById("btnClearSessionBg")?.classList.add("hidden");
+    }
+    window.clearSessionBgUpload = clearSessionBgUpload;
+
+    function triggerDirectBannerBgUpload() {
+      document.getElementById("bannerDirectBgInput")?.click();
+    }
+    window.triggerDirectBannerBgUpload = triggerDirectBannerBgUpload;
+
+    function handleDirectBannerBgUpload(event) {
+      const file = event?.target?.files?.[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        compressImageDataUrl(e.target.result, (dataUrl) => {
+          state.pendingBgImage = dataUrl;
+          const active = getActiveSession();
+          if (active) {
+            active.bgImage = dataUrl;
+            state.sessions = state.sessions.map((s) =>
+              String(s.id) === String(active.id) ? { ...s, bgImage: dataUrl } : s
+            );
+            saveSessionBgToMap(active.id, active.presenterName, dataUrl);
+          } else {
+            saveSessionBgToMap("latest", "", dataUrl);
+          }
+
+          saveCacheToStorage();
+          syncActiveSessionToFeedbackForm();
+          if (state.isAdminLoggedIn) renderSessionsList();
+          showAlert("ok", "Banner background image uploaded.");
+        });
+      };
+      reader.readAsDataURL(file);
+    }
+    window.handleDirectBannerBgUpload = handleDirectBannerBgUpload;
 
     function openReviewerPasswordStep() {
       const email = (document.getElementById("reviewerGmail")?.value || "").trim().toLowerCase();
@@ -1057,11 +1362,29 @@
       }
 
       const saved = getSavedReviewerPasswords();
-      if (Object.prototype.hasOwnProperty.call(saved, email)) {
+      const matchedRow = (state.feedbacks || [])
+        .map((r, i) => normalizeFeedbackRow(r, i))
+        .find((r) => String(r.ReviewerGmail || "").trim().toLowerCase() === email);
+      let profilePwd = "";
+      try {
+        const profiles = JSON.parse(localStorage.getItem(REVIEWER_PROFILES_KEY) || "{}");
+        profilePwd = String(profiles[email]?.password || "").trim();
+      } catch (e) {}
+      const registeredPwd = Object.prototype.hasOwnProperty.call(saved, email)
+        ? saved[email]
+        : String(matchedRow?.ReviewerPassword || profilePwd || "").trim();
+
+      if (registeredPwd) {
+        if (!Object.prototype.hasOwnProperty.call(saved, email)) {
+          saved[email] = registeredPwd;
+          try {
+            localStorage.setItem(REVIEWER_PWD_KEY, JSON.stringify(saved));
+          } catch (e) {}
+        }
         setBox?.classList.add("hidden");
         loginBox?.classList.remove("hidden");
         if (statusEl) {
-          statusEl.textContent = "Enter your password below.";
+          statusEl.textContent = "This Gmail is already registered. Enter your password below.";
           statusEl.className = "text-[11px] font-bold mt-1 text-[#29489e]";
           statusEl.classList.remove("hidden");
         }
@@ -1122,8 +1445,19 @@
       const entered = (document.getElementById("reviewerExistingPwd")?.value || "").trim();
       const statusEl = document.getElementById("reviewerOtpStatus");
       const saved = getSavedReviewerPasswords();
+      const matchedRow = (state.feedbacks || [])
+        .map((r, i) => normalizeFeedbackRow(r, i))
+        .find((r) => String(r.ReviewerGmail || "").trim().toLowerCase() === email);
+      let profilePwd = "";
+      try {
+        const profiles = JSON.parse(localStorage.getItem(REVIEWER_PROFILES_KEY) || "{}");
+        profilePwd = String(profiles[email]?.password || "").trim();
+      } catch (e) {}
+      const expectedPwd = Object.prototype.hasOwnProperty.call(saved, email)
+        ? saved[email]
+        : String(matchedRow?.ReviewerPassword || profilePwd || "").trim();
 
-      if (!Object.prototype.hasOwnProperty.call(saved, email) || entered !== saved[email]) {
+      if (!expectedPwd || entered !== expectedPwd) {
         state.otpState.reviewer = { email, code: "", verified: false };
         if (statusEl) {
           statusEl.textContent = "Wrong password! Please enter the correct password.";
@@ -1133,8 +1467,13 @@
         return;
       }
 
+      saved[email] = expectedPwd;
+      try {
+        localStorage.setItem(REVIEWER_PWD_KEY, JSON.stringify(saved));
+      } catch (e) {}
+
       const reviewerName = (document.getElementById("submittedBy")?.value || "").trim();
-      saveReviewerProfile(reviewerName, email, entered);
+      saveReviewerProfile(reviewerName, email, expectedPwd);
 
       state.otpState.reviewer = { email, code: "", verified: true };
       document.getElementById("reviewerForgetRequestBox")?.classList.add("hidden");
@@ -1301,11 +1640,15 @@
           return;
         }
         const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed) && parsed.length === 5) {
-          RATING_QUESTIONS = DEFAULT_RATING_QUESTIONS.map((def, idx) => {
-            const item = parsed[idx] || {};
+        if (Array.isArray(parsed) && parsed.length >= 1) {
+          RATING_QUESTIONS = parsed.map((item, idx) => {
+            const def = DEFAULT_RATING_QUESTIONS[idx] || {
+              key: `q${idx + 1}`,
+              label: `${idx + 1}. Custom Question`,
+              desc: "Rate this parameter from 1 to 5."
+            };
             return {
-              key: def.key,
+              key: String(item.key || def.key || `q${idx + 1}`),
               label: String(item.label || "").trim() || def.label,
               desc: String(item.desc || "").trim() || def.desc
             };
@@ -1318,13 +1661,58 @@
       }
     }
 
+    function toggleAdminSection(bodyId, btnEl) {
+      const body = document.getElementById(bodyId);
+      if (!body) return;
+      const isHidden = body.classList.toggle("hidden");
+      if (btnEl) {
+        btnEl.style.transform = isHidden ? "rotate(180deg)" : "rotate(0deg)";
+        btnEl.setAttribute("aria-expanded", String(!isHidden));
+      }
+    }
+    window.toggleAdminSection = toggleAdminSection;
+
+    function addCustomQuestion() {
+      const nextNum = RATING_QUESTIONS.length + 1;
+      const newKey = `q${nextNum}`;
+      RATING_QUESTIONS.push({
+        key: newKey,
+        label: `${nextNum}. New Question`,
+        desc: "Enter hint or description for this question."
+      });
+      if (typeof state.ratings[newKey] === "undefined") {
+        state.ratings[newKey] = 0;
+      }
+      renderQuestionCustomizer();
+      renderRatingQuestions();
+      showAlert("ok", `Question ${nextNum} added. Remember to click "Save Rating Questions".`);
+    }
+    window.addCustomQuestion = addCustomQuestion;
+
+    function removeCustomQuestion(idx) {
+      if (RATING_QUESTIONS.length <= 5) {
+        showAlert("warn", "At least 5 default questions are required.");
+        return;
+      }
+      RATING_QUESTIONS.splice(idx, 1);
+      renderQuestionCustomizer();
+      renderRatingQuestions();
+      showAlert("ok", "Question removed. Remember to click \"Save Rating Questions\".");
+    }
+    window.removeCustomQuestion = removeCustomQuestion;
+
     function renderQuestionCustomizer() {
       const host = document.getElementById("questionCustomizerList");
       if (!host) return;
 
       host.innerHTML = RATING_QUESTIONS.map(
         (q, idx) => `
-          <div class="p-3.5 rounded-xl border border-[#dbe2ee] bg-slate-50/70 grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div class="p-3.5 rounded-xl border border-[#dbe2ee] bg-slate-50/70 grid grid-cols-1 md:grid-cols-2 gap-3 relative">
+            ${
+              idx >= 5
+                ? `<button type="button" onclick="removeCustomQuestion(${idx})" class="md:col-span-2 justify-self-end px-2.5 py-1 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-[11px] font-bold cursor-pointer">Remove Question ${idx + 1}</button>`
+                : ""
+            }
             <div>
               <label for="cqTitle_${idx}" class="block text-xs font-bold text-[#162033] mb-1">
                 Question ${idx + 1} Title
@@ -1354,13 +1742,13 @@
 
     function saveCustomQuestions(event) {
       if (event) event.preventDefault();
-      const updated = DEFAULT_RATING_QUESTIONS.map((def, idx) => {
+      const updated = RATING_QUESTIONS.map((q, idx) => {
         const titleVal = (document.getElementById(`cqTitle_${idx}`)?.value || "").trim();
         const descVal = (document.getElementById(`cqDesc_${idx}`)?.value || "").trim();
         return {
-          key: def.key,
-          label: titleVal || def.label,
-          desc: descVal || def.desc
+          key: q.key || `q${idx + 1}`,
+          label: titleVal || q.label,
+          desc: descVal || q.desc
         };
       });
       RATING_QUESTIONS = updated;
@@ -1369,7 +1757,7 @@
       } catch (err) {}
       renderRatingQuestions();
       renderQuestionCustomizer();
-      showAlert("ok", "Rating questions updated for the feedback form.");
+      showAlert("ok", `Saved ${updated.length} rating questions for the feedback form.`);
     }
 
     function resetDefaultQuestions() {
@@ -1414,6 +1802,33 @@
       return state.sessions.find((s) => s.active) || state.sessions[0];
     }
 
+    function getDefaultBlueBannerBgSvg() {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#01124E"/>
+            <stop offset="55%" stop-color="#0d2475"/>
+            <stop offset="100%" stop-color="#1d4ed8"/>
+          </linearGradient>
+          <radialGradient id="glowA" cx="82%" cy="22%" r="42%">
+            <stop offset="0%" stop-color="#60a5fa" stop-opacity="0.34"/>
+            <stop offset="100%" stop-color="#01124E" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="glowB" cx="18%" cy="88%" r="45%">
+            <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.24"/>
+            <stop offset="100%" stop-color="#01124E" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <rect width="1200" height="500" fill="url(#bgGrad)"/>
+        <rect width="1200" height="500" fill="url(#glowA)"/>
+        <rect width="1200" height="500" fill="url(#glowB)"/>
+        <circle cx="1020" cy="90" r="190" fill="none" stroke="#93c5fd" stroke-opacity="0.14" stroke-width="2"/>
+        <circle cx="1020" cy="90" r="120" fill="none" stroke="#bfdbfe" stroke-opacity="0.12" stroke-width="1.5"/>
+        <path d="M0 410 Q320 330 640 405 T1200 365 L1200 500 L0 500 Z" fill="#000b33" fill-opacity="0.35"/>
+      </svg>`;
+      return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+    }
+
     function syncActiveSessionToFeedbackForm() {
       const active = getActiveSession();
       const banner = document.getElementById("activeSessionBanner");
@@ -1447,11 +1862,53 @@
           .slice(0, 2)
           .toUpperCase() || "P";
 
-        banner.className = "mb-6 p-5 sm:p-6 rounded-2xl bg-gradient-to-br from-[#eef2ff] via-[#e0e7ff] to-white border-2 border-[#29489e] shadow-md text-[#162033]";
+        const bgMap = getSavedSessionBgMap();
+        const mem = window.__sessionBgMemory || { byId: {}, byName: {}, latest: "" };
+        const activeId = String(active.id || "");
+        const activeIdKey = `id:${activeId}`;
+        const activeNameKey = `name:${String(active.presenterName || "").trim().toLowerCase()}`;
+        const resolvedBg = String(
+          active.bgImage ||
+          mem.byId?.[activeId] ||
+          mem.byName?.[activeNameKey.replace("name:", "")] ||
+          bgMap[activeIdKey] ||
+          bgMap[activeNameKey] ||
+          state.pendingBgImage ||
+          mem.latest ||
+          bgMap["latest"] ||
+          ""
+        ).trim();
+        const isSafeImgSrc =
+          resolvedBg.startsWith("data:image/") ||
+          resolvedBg.startsWith("https://") ||
+          resolvedBg.startsWith("http://") ||
+          resolvedBg.startsWith("blob:");
+        const usingFallbackBlueBg = !isSafeImgSrc;
+        const effectiveBgSrc = isSafeImgSrc ? resolvedBg : getDefaultBlueBannerBgSvg();
+        const hasBg = true;
+
+        banner.className = "relative overflow-hidden min-h-[260px] sm:min-h-[320px] flex flex-col justify-between mb-6 p-5 sm:p-6 rounded-2xl border-2 border-[#01124E] shadow-md text-white bg-[#01124E]";
+        banner.style.backgroundImage = "";
         banner.innerHTML = `
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          ${
+            hasBg
+              ? `
+                <img
+                  id="activeSessionBgImg"
+                  alt="Session background"
+                  aria-hidden="true"
+                  style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:1;z-index:0;pointer-events:none;"
+                />
+                <div
+                  aria-hidden="true"
+                  style="position:absolute;inset:0;background:rgba(1,18,78,0.28);z-index:1;pointer-events:none;"
+                ></div>
+              `
+              : ""
+          }
+          <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div class="flex items-center gap-4">
-              <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-[#29489e] text-white flex items-center justify-center text-lg sm:text-xl font-extrabold shadow-sm shrink-0">
+              <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-[#01124E] text-white flex items-center justify-center text-lg sm:text-xl font-extrabold shadow-sm shrink-0">
                 ${escapeHtml(initials)}
               </div>
               <div>
@@ -1460,37 +1917,54 @@
                     <span class="w-2 h-2 rounded-full bg-white animate-ping"></span>
                     Live Active Session
                   </span>
-                  <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-white/90 text-[#29489e] border border-[#c7d2fe]">
+                  ${
+                    !usingFallbackBlueBg
+                      ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-900/85 text-white">BG Image Active</span>`
+                      : ""
+                  }
+                </div>
+                <div class="font-extrabold text-xl sm:text-2xl text-white drop-shadow leading-tight">
+                  ${escapeHtml(active.presenterName)}
+                </div>
+                <div class="text-xs sm:text-sm font-bold text-blue-100 mt-0.5">
+                  Department: ${escapeHtml(active.department || active.presenterClass || "—")}
+                </div>
+                <div class="flex flex-wrap items-center gap-2 mt-2">
+                  <span class="px-3 py-1 rounded-full text-xs sm:text-sm font-extrabold bg-white/95 text-[#01124E] border border-[#c7d1e8] shadow-xs">
                     ${escapeHtml(active.presenterClass || "Class")}
                   </span>
-                </div>
-                <div class="font-extrabold text-xl sm:text-2xl text-[#0f172a] leading-tight">
-                  ${escapeHtml(active.presenterName)}
                 </div>
               </div>
             </div>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4 pt-4 border-t border-[#c7d2fe]">
-            <div class="p-3 rounded-xl bg-white/90 border border-[#dbe2ee]">
-              <div class="text-[11px] font-extrabold uppercase tracking-wider text-[#5c6a82]">Subject / Topic</div>
-              <div class="text-sm sm:text-base font-bold text-[#29489e] mt-0.5">${escapeHtml(active.subject)}</div>
+          <div class="relative z-10 grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4 pt-4 border-t border-white/25">
+            <div class="p-3 rounded-xl bg-white/95 border border-[#c7d1e8]">
+              <div class="text-[11px] font-extrabold uppercase tracking-wider text-[#4b5675]">Subject / Topic</div>
+              <div class="text-sm sm:text-base font-bold text-[#01124E] mt-0.5">${escapeHtml(active.subject)}</div>
             </div>
-            <div class="p-3 rounded-xl bg-white/90 border border-[#dbe2ee]">
+            <div class="p-3 rounded-xl bg-white/95 border border-[#c7d1e8]">
               <div class="text-[11px] font-extrabold uppercase tracking-wider text-[#5c6a82]">Presentation Timing</div>
               <div class="text-sm sm:text-base font-bold text-[#162033] mt-0.5">${escapeHtml(active.timing)}</div>
             </div>
           </div>
         `;
+
+        if (hasBg) {
+          const bgImgEl = document.getElementById("activeSessionBgImg");
+          if (bgImgEl) {
+            bgImgEl.onerror = () => {
+              bgImgEl.src = getDefaultBlueBannerBgSvg();
+            };
+            bgImgEl.src = effectiveBgSrc;
+          }
+        }
       }
 
       if (pInput) pInput.value = active.presenterName || "";
       if (sInput) sInput.value = active.subject || "";
       if (tInput) tInput.value = active.timing || "";
-      if (guardMsg) {
-        guardMsg.textContent = "";
-        guardMsg.classList.add("hidden");
-      }
+      if (guardMsg) guardMsg.classList.add("hidden");
     }
 
     function renderRatingQuestions() {
@@ -1498,432 +1972,72 @@
       if (!container) return;
 
       container.innerHTML = RATING_QUESTIONS.map((q) => {
-        const selected = Number(state.ratings[q.key] || 0);
-        const btns = [1, 2, 3, 4, 5]
-          .map((n) => {
-            const isSel = selected === n;
-            const cls = isSel
-              ? "bg-[#29489e] text-white border-[#29489e] shadow-sm"
-              : "bg-white text-[#162033] border-[#dbe2ee] hover:border-[#29489e] hover:bg-indigo-50/50";
-            return `
-              <button
-                type="button"
-                onclick="selectRating('${q.key}', ${n})"
-                class="flex flex-col items-center justify-center py-2.5 px-2 rounded-xl border text-center transition cursor-pointer ${cls}"
-              >
-                <span class="text-sm sm:text-base font-extrabold">${n}</span>
-                <span class="text-[10px] sm:text-[11px] font-medium opacity-90">${SCALE_LABELS[n]}</span>
-              </button>
-            `;
-          })
-          .join("");
-
+        const currentVal = Number(state.ratings[q.key] || 0);
         return `
-          <div class="p-3.5 sm:p-4 rounded-xl border ${
-            selected ? "border-[#29489e]/50 bg-indigo-50/20" : "border-[#dbe2ee] bg-slate-50/60"
-          }">
-            <div class="flex items-center justify-between gap-2 mb-2.5">
+          <div class="p-3.5 sm:p-4 rounded-2xl border border-[#dbe2ee] bg-slate-50/60">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
               <div>
                 <h3 class="text-sm font-bold text-[#162033]">${escapeHtml(q.label)}</h3>
                 <p class="text-xs text-[#5c6a82]">${escapeHtml(q.desc)}</p>
               </div>
               <span class="px-2.5 py-1 rounded-full text-xs font-bold ${
-                selected ? "bg-[#29489e] text-white" : "bg-slate-200 text-slate-700"
+                currentVal > 0 ? "bg-[#01124E] text-white" : "bg-white text-[#4b5675] border border-[#c7d1e8]"
               }">
-                ${selected ? `${selected}/5` : "Select 1-5"}
+                ${currentVal > 0 ? `${currentVal} / 5 (${SCALE_LABELS[currentVal] || ""})` : "Select 1–5"}
               </span>
             </div>
-            <div class="grid grid-cols-5 gap-2">${btns}</div>
+            <div class="grid grid-cols-5 gap-2">
+              ${[1, 2, 3, 4, 5]
+                .map((val) => {
+                  const selected = currentVal === val;
+                  return `
+                    <button
+                      type="button"
+                      onclick="setRating('${escapeHtml(q.key)}', ${val})"
+                      class="py-2 px-1 rounded-xl text-xs sm:text-sm font-bold border transition cursor-pointer ${
+                        selected
+                          ? "bg-[#01124E] text-white border-[#01124E] shadow-sm"
+                          : "bg-white text-[#0b1124] border-[#c7d1e8] hover:bg-[#f2f5fc]"
+                      }"
+                    >
+                      <div>${val}</div>
+                      <div class="text-[10px] font-medium opacity-80 hidden sm:block">${SCALE_LABELS[val]}</div>
+                    </button>
+                  `;
+                })
+                .join("")}
+            </div>
           </div>
         `;
       }).join("");
     }
+    window.renderRatingQuestions = renderRatingQuestions;
 
-    function selectRating(key, val) {
-      state.ratings[key] = Number(val);
+    function setRating(key, value) {
+      state.ratings[key] = Number(value) || 0;
       renderRatingQuestions();
     }
-    window.selectRating = selectRating;
+    window.setRating = setRating;
 
-    function handleFeedbackFormSubmit(event) {
-      if (event) event.preventDefault();
-
-      const guardMsg = document.getElementById("submitGuardMessage");
-      const active = getActiveSession();
-      const presenterName = (document.getElementById("presenterName")?.value || "").trim();
-      const subject = (document.getElementById("subjectName")?.value || "").trim();
-      const timing = (document.getElementById("presentationTiming")?.value || "").trim();
-
-      if (!active || !presenterName || !subject || !timing) {
-        const msg = "Please wait for Admin to fill Presenter Name, Topic, and Timing before submitting.";
-        if (guardMsg) {
-          guardMsg.textContent = msg;
-          guardMsg.classList.remove("hidden");
-        }
-        showAlert("warn", msg);
-        return;
-      }
-
-      const submittedBy = (document.getElementById("submittedBy")?.value || "").trim();
-      const reviewerClass = (document.getElementById("reviewerClass")?.value || "").trim();
-      const reviewerGmail = (document.getElementById("reviewerGmail")?.value || "").trim();
-      const comments = (document.getElementById("comments")?.value || "").trim();
-
-      const isValidGmail = /^[^\s@]+@gmail\.com$/i.test(reviewerGmail);
-      if (!submittedBy || !reviewerClass || !isValidGmail) {
-        const msg = !isValidGmail
-          ? "Please enter a valid @gmail.com address before submitting."
-          : "Please enter Submitted By (Reviewer Name), Class, and Gmail before submitting.";
-        if (guardMsg) {
-          guardMsg.textContent = msg;
-          guardMsg.classList.remove("hidden");
-        }
-        showAlert("warn", msg);
-        return;
-      }
-
-      if (!state.otpState.reviewer.verified || state.otpState.reviewer.email !== reviewerGmail.toLowerCase()) {
-        const msg = "Please verify your Gmail using the 6-digit OTP before submitting feedback.";
-        if (guardMsg) {
-          guardMsg.textContent = msg;
-          guardMsg.classList.remove("hidden");
-        }
-        showAlert("warn", msg);
-        return;
-      }
-
-      const { q1, q2, q3, q4, q5 } = state.ratings;
-      if (!q1 || !q2 || !q3 || !q4 || !q5) {
-        const msg = "Please rate all 5 questions (1 to 5) before submitting.";
-        if (guardMsg) {
-          guardMsg.textContent = msg;
-          guardMsg.classList.remove("hidden");
-        }
-        showAlert("warn", msg);
-        return;
-      }
-
-      if (guardMsg) {
-        guardMsg.textContent = "";
-        guardMsg.classList.add("hidden");
-      }
-
-      const currentPwd = getSavedReviewerPasswords()[reviewerGmail.toLowerCase()] || "";
-      saveReviewerProfile(submittedBy, reviewerGmail, currentPwd);
-
-      const now = new Date();
-      const overall = Number(((q1 + q2 + q3 + q4 + q5) / 5).toFixed(2));
-      const newEntry = {
-        ID: `FB-${Date.now()}`,
-        SubmittedAt: now.toLocaleString("en-GB"),
-        Month: deriveMonthString(active.sessionDate),
-        SubmittedBy: submittedBy,
-        ReviewerClass: reviewerClass,
-        ReviewerGmail: reviewerGmail,
-        ReviewerPassword: currentPwd,
-        PresenterName: presenterName,
-        Subject: subject,
-        Timing: timing,
-        Q1: q1,
-        Q2: q2,
-        Q3: q3,
-        Q4: q4,
-        Q5: q5,
-        OverallScore: overall,
-        Comments: comments || "-"
-      };
-
-      state.feedbacks.unshift(newEntry);
-      saveCacheToStorage();
-
-      const badge = document.getElementById("totalCountBadge");
-      if (badge && state.isAdminLoggedIn) {
-        badge.textContent = String(state.feedbacks.length);
-      }
-      if (state.isAdminLoggedIn) {
-        renderResults();
-      }
-
-      const receiptBox = document.getElementById("receiptBox");
-      if (receiptBox) {
-        receiptBox.classList.remove("hidden");
-        receiptBox.innerHTML = `
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-            <h3 class="text-base font-extrabold text-emerald-900">Feedback Submitted Successfully!</h3>
-            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-600 text-white">Receipt #${escapeHtml(newEntry.ID)}</span>
-          </div>
-          <p class="text-xs sm:text-sm text-emerald-900 mb-3">
-            Thank you, <strong>${escapeHtml(newEntry.SubmittedBy)}</strong> (${escapeHtml(newEntry.ReviewerClass)})! Your feedback is saved permanently.
-          </p>
-          <div class="bg-white rounded-xl p-3.5 border border-emerald-200 text-xs sm:text-sm space-y-1.5">
-            <div class="flex justify-between"><span>Presenter:</span><strong>${escapeHtml(newEntry.PresenterName)}</strong></div>
-            <div class="flex justify-between"><span>Subject / Topic:</span><strong>${escapeHtml(newEntry.Subject)}</strong></div>
-            <div class="flex justify-between"><span>Timing:</span><strong>${escapeHtml(newEntry.Timing)}</strong></div>
-            <div class="flex justify-between"><span>Ratings (Q1–Q5):</span><strong>${q1}, ${q2}, ${q3}, ${q4}, ${q5}</strong></div>
-            <div class="flex justify-between border-t border-emerald-100 pt-1.5 text-emerald-800 font-extrabold">
-              <span>Overall Score:</span><span>${overall.toFixed(2)} / 5.00</span>
-            </div>
-          </div>
-        `;
-        receiptBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
-      }
-
-      document.getElementById("submittedBy").value = "";
-      document.getElementById("reviewerClass").value = "";
-      const revNewPwd = document.getElementById("reviewerNewPwd");
-      const revConfirmPwd = document.getElementById("reviewerConfirmPwd");
-      const revExistingPwd = document.getElementById("reviewerExistingPwd");
-      if (revNewPwd) revNewPwd.value = "";
-      if (revConfirmPwd) revConfirmPwd.value = "";
-      if (revExistingPwd) revExistingPwd.value = "";
-      document.getElementById("reviewerSetPwdBox")?.classList.add("hidden");
-      document.getElementById("reviewerLoginPwdBox")?.classList.add("hidden");
-      document.getElementById("reviewerForgetRequestBox")?.classList.add("hidden");
-
-      state.otpState.reviewer = { email: "", code: "", verified: false };
-      document.getElementById("comments").value = "";
-      state.ratings = { q1: 0, q2: 0, q3: 0, q4: 0, q5: 0 };
-      renderRatingQuestions();
-
-      showAlert("ok", `Feedback submitted by ${newEntry.SubmittedBy} (${overall.toFixed(2)} / 5.00).`);
-
-      const syncPayload = {
-        action: "addFeedback",
-        payload: {
-          id: newEntry.ID,
-          submittedAt: newEntry.SubmittedAt,
-          month: newEntry.Month,
-          submittedBy: newEntry.SubmittedBy,
-          reviewerClass: newEntry.ReviewerClass,
-          reviewerGmail: newEntry.ReviewerGmail,
-          reviewerPassword: newEntry.ReviewerPassword,
-          presenterName: newEntry.PresenterName,
-          subject: newEntry.Subject,
-          timing: newEntry.Timing,
-          q1: newEntry.Q1,
-          q2: newEntry.Q2,
-          q3: newEntry.Q3,
-          q4: newEntry.Q4,
-          q5: newEntry.Q5,
-          overallScore: newEntry.OverallScore,
-          comments: newEntry.Comments
-        },
-        sessions: state.sessions
-      };
-
-      postToGoogleSheet(syncPayload);
-    }
-
-    function renderSessionsList() {
-      const host = document.getElementById("sessionList");
-      if (!host) return;
-
-      if (!state.sessions.length) {
-        host.innerHTML = `
-          <div class="p-4 rounded-xl bg-slate-50 border border-dashed border-[#dbe2ee] text-xs sm:text-sm text-[#5c6a82] text-center">
-            No sessions configured yet. Add a session above to activate it for students.
-          </div>
-        `;
-        return;
-      }
-
-      host.innerHTML = state.sessions
-        .map(
-          (s) => `
-            <div class="p-3.5 rounded-xl border ${
-              s.active ? "border-[#29489e] bg-indigo-50/40" : "border-[#dbe2ee] bg-slate-50"
-            } flex flex-wrap items-center justify-between gap-3">
-              <div>
-                <div class="text-sm font-bold text-[#162033]">
-                  ${escapeHtml(s.presenterName)} &bull; <span class="text-[#29489e]">${escapeHtml(s.presenterClass)}</span> &mdash; ${escapeHtml(s.subject)}
-                </div>
-                <div class="text-xs text-[#5c6a82] mt-0.5">
-                  Schedule: ${escapeHtml(s.timing)}
-                </div>
-              </div>
-              <div class="flex items-center gap-2">
-                ${
-                  s.active
-                    ? `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">Active</span>`
-                    : `<button type="button" onclick="activateSession('${escapeHtml(s.id)}')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#29489e] text-white cursor-pointer">Activate</button>`
-                }
-                <button
-                  type="button"
-                  onclick="removeSession('${escapeHtml(s.id)}')"
-                  class="px-3 py-1.5 rounded-lg text-xs font-bold bg-red-50 text-red-700 border border-red-200 hover:bg-red-100 cursor-pointer"
-                >
-                  Remove
-                </button>
-              </div>
-            </div>
-          `
-        )
-        .join("");
-    }
-
-    function activateSession(sessionId) {
-      state.sessions = state.sessions.map((s) => ({
-        ...s,
-        active: String(s.id) === String(sessionId)
-      }));
-      saveCacheToStorage();
-      renderSessionsList();
-      syncActiveSessionToFeedbackForm();
-      postToGoogleSheet({ action: "syncSessions", sessions: state.sessions });
-      setTimeout(() => syncFromGoogleSheet(false), 1200);
-      showAlert("ok", "Active presenter updated — syncing to other devices.");
-    }
-    window.activateSession = activateSession;
-
-    function removeSession(sessionId) {
-      state.sessions = state.sessions.filter((s) => String(s.id) !== String(sessionId));
-      if (state.sessions.length && !state.sessions.some((s) => s.active)) {
-        state.sessions[0].active = true;
-      }
-      saveCacheToStorage();
-      renderSessionsList();
-      syncActiveSessionToFeedbackForm();
-      postToGoogleSheet({ action: "syncSessions", sessions: state.sessions });
-      setTimeout(() => syncFromGoogleSheet(false), 1200);
-      showAlert("ok", "Session removed.");
-    }
-    window.removeSession = removeSession;
-
-    function getEffectiveReviewerEmail(row) {
-      const direct = String(row.ReviewerGmail ?? row.reviewerGmail ?? "").trim().toLowerCase();
-      if (direct && direct !== "-") return direct;
-
-      let profiles = {};
-      try {
-        profiles = JSON.parse(localStorage.getItem(REVIEWER_PROFILES_KEY) || "{}");
-      } catch (e) {}
-
-      const nameKey = String(row.SubmittedBy ?? row.submittedBy ?? "").trim().toLowerCase();
-      if (nameKey && profiles[nameKey]?.email) {
-        return profiles[nameKey].email;
-      }
-
-      const sub = String(row.SubmittedBy ?? row.submittedBy ?? "").trim().toLowerCase();
-      if (sub.includes("@")) return sub;
-
-      return "";
-    }
-
-    function getEffectiveReviewerPassword(row) {
-      const directPwd = String(row.ReviewerPassword ?? row.reviewerPassword ?? "").trim();
-      if (directPwd && directPwd !== "-") return directPwd;
-
-      const email = getEffectiveReviewerEmail(row);
-      const saved = typeof getSavedReviewerPasswords === "function" ? getSavedReviewerPasswords() : {};
-      if (email && Object.prototype.hasOwnProperty.call(saved, email)) {
-        return saved[email];
-      }
-
-      let profiles = {};
-      try {
-        profiles = JSON.parse(localStorage.getItem(REVIEWER_PROFILES_KEY) || "{}");
-      } catch (e) {}
-
-      const nameKey = String(row.SubmittedBy ?? row.submittedBy ?? "").trim().toLowerCase();
-      if (nameKey && profiles[nameKey]?.password) {
-        return profiles[nameKey].password;
-      }
-
-      return "-";
-    }
-
-    function renderAdminPwdRequests() {
-      const listEl = document.getElementById("adminPwdRequestsList");
-      if (!listEl) return;
-
-      const requests = typeof getReviewerPwdRequests === "function" ? getReviewerPwdRequests() : [];
-      if (!requests.length) {
-        listEl.innerHTML = `<p class="text-slate-500 m-0">No password recovery requests.</p>`;
-        return;
-      }
-
-      const saved = typeof getSavedReviewerPasswords === "function" ? getSavedReviewerPasswords() : {};
-
-      listEl.innerHTML = requests
-        .map((req, idx) => {
-          const emailKey = String(req.email || "").trim().toLowerCase();
-          const currentPwd = saved[emailKey] || "-";
-          return `
-            <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl bg-white border border-amber-200">
-              <div>
-                <div class="font-bold text-[#162033]">
-                  ${escapeHtml(req.reviewerName || "Reviewer")} — <span class="text-[#29489e]">${escapeHtml(req.email || "-")}</span>
-                </div>
-                <div class="text-[11px] text-slate-600">
-                  Current Password: <span class="font-mono font-bold text-emerald-700">${escapeHtml(currentPwd)}</span> • Status: <span class="font-semibold text-amber-800">${escapeHtml(req.status || "Pending")}</span>
-                </div>
-              </div>
-              <div class="flex gap-1.5">
-                <button
-                  type="button"
-                  onclick="resetReviewerPasswordForRequest('${escapeHtml(emailKey)}', ${idx})"
-                  class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold cursor-pointer"
-                >
-                  Allow Reset
-                </button>
-                <button
-                  type="button"
-                  onclick="dismissPwdRequest(${idx})"
-                  class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold cursor-pointer"
-                >
-                  Dismiss
-                </button>
-              </div>
-            </div>
-          `;
-        })
-        .join("");
-    }
-    window.renderAdminPwdRequests = renderAdminPwdRequests;
-
-    function resetReviewerPasswordForRequest(email, idx) {
-      const key = String(email || "").trim().toLowerCase();
-      if (key && typeof getSavedReviewerPasswords === "function") {
-        const saved = getSavedReviewerPasswords();
-        delete saved[key];
-        localStorage.setItem(REVIEWER_PWD_KEY, JSON.stringify(saved));
-      }
-      dismissPwdRequest(idx);
-      if (typeof renderResults === "function") renderResults();
-      if (typeof showAlert === "function") {
-        showAlert("ok", `Password cleared for ${key}. Reviewer can set a new password next time.`);
-      }
-    }
-    window.resetReviewerPasswordForRequest = resetReviewerPasswordForRequest;
-
-    function dismissPwdRequest(idx) {
-      const requests = typeof getReviewerPwdRequests === "function" ? getReviewerPwdRequests() : [];
-      requests.splice(idx, 1);
-      localStorage.setItem(REVIEWER_PWD_REQUESTS_KEY, JSON.stringify(requests));
-      renderAdminPwdRequests();
-    }
-    window.dismissPwdRequest = dismissPwdRequest;
-
-    function clearHandledPwdRequests() {
-      localStorage.setItem(REVIEWER_PWD_REQUESTS_KEY, JSON.stringify([]));
-      renderAdminPwdRequests();
-    }
-    window.clearHandledPwdRequests = clearHandledPwdRequests;
-
-    function normalizeFeedbackRow(row, idx) {
+    function normalizeFeedbackRow(row, idx = 0) {
       const q1 = Number(row.Q1 ?? row.q1 ?? 0) || 0;
       const q2 = Number(row.Q2 ?? row.q2 ?? 0) || 0;
       const q3 = Number(row.Q3 ?? row.q3 ?? 0) || 0;
       const q4 = Number(row.Q4 ?? row.q4 ?? 0) || 0;
       const q5 = Number(row.Q5 ?? row.q5 ?? 0) || 0;
-      const overall = Number(row.OverallScore ?? row.overallScore ?? ((q1 + q2 + q3 + q4 + q5) / 5).toFixed(2));
+      const computedAvg = (q1 + q2 + q3 + q4 + q5) / 5;
+      const overall = Number(row.OverallScore ?? row.overallScore ?? computedAvg) || computedAvg;
+
+      const submittedAt = String(row.SubmittedAt ?? row.submittedAt ?? new Date().toLocaleDateString("en-GB"));
+      const month = String(row.Month ?? row.month ?? deriveMonthString(""));
+
       return {
-        ID: String(row.ID ?? row.id ?? `ROW-${idx + 1}`),
-        SubmittedAt: String(row.SubmittedAt ?? row.submittedAt ?? "-"),
-        Month: String(row.Month ?? row.month ?? deriveMonthString("")),
+        ID: String(row.ID ?? row.id ?? `FB-${idx + 1}`),
+        SubmittedAt: submittedAt,
+        Month: month,
         SubmittedBy: String(row.SubmittedBy ?? row.submittedBy ?? "Anonymous"),
-        ReviewerGmail: String(row.ReviewerGmail ?? row.reviewerGmail ?? ""),
-        ReviewerPassword: String(row.ReviewerPassword ?? row.reviewerPassword ?? ""),
+        ReviewerGmail: String(row.ReviewerGmail ?? row.reviewerGmail ?? "").trim().toLowerCase(),
+        ReviewerPassword: String(row.ReviewerPassword ?? row.reviewerPassword ?? "").trim(),
         ReviewerClass: String(row.ReviewerClass ?? row.reviewerClass ?? "-"),
         PresenterName: String(row.PresenterName ?? row.presenterName ?? "-"),
         Subject: String(row.Subject ?? row.subject ?? "-"),
@@ -1938,33 +2052,337 @@
       };
     }
 
+    function getEffectiveReviewerEmail(row) {
+      const direct = String(row.ReviewerGmail ?? row.reviewerGmail ?? "").trim().toLowerCase();
+      if (direct && direct !== "-") return direct;
+
+      try {
+        const profiles = JSON.parse(localStorage.getItem(REVIEWER_PROFILES_KEY) || "{}");
+        const nameKey = String(row.SubmittedBy ?? row.submittedBy ?? "").trim().toLowerCase();
+        if (nameKey && profiles[nameKey]?.email) return profiles[nameKey].email;
+      } catch (e) {}
+      return "";
+    }
+
+    function getEffectiveReviewerPassword(row) {
+      const email = getEffectiveReviewerEmail(row);
+      const saved = getSavedReviewerPasswords();
+      if (email && Object.prototype.hasOwnProperty.call(saved, email)) {
+        return saved[email];
+      }
+      const directPwd = String(row.ReviewerPassword ?? row.reviewerPassword ?? "").trim();
+      return directPwd || "-";
+    }
+
+    function renderSessionsList() {
+      const listEl = document.getElementById("sessionList");
+      if (!listEl) return;
+
+      if (!state.sessions.length) {
+        listEl.innerHTML = `<p class="text-xs text-[#5c6a82]">No sessions configured yet.</p>`;
+        return;
+      }
+
+      listEl.innerHTML = state.sessions
+        .map(
+          (s) => `
+            <div class="p-3.5 rounded-xl border ${
+              s.active ? "border-[#29489e] bg-indigo-50/50" : "border-[#dbe2ee] bg-white"
+            } flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-sm font-extrabold text-[#162033]">${escapeHtml(s.presenterName)}</span>
+                  ${
+                    s.active
+                      ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-600 text-white">ACTIVE</span>`
+                      : ""
+                  }
+                  ${
+                    s.department
+                      ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-100 text-indigo-900">${escapeHtml(s.department)}</span>`
+                      : ""
+                  }
+                </div>
+                <div class="text-xs text-[#5c6a82] mt-0.5">
+                  Subject: <strong>${escapeHtml(s.subject)}</strong> &bull; Timing: ${escapeHtml(s.timing || "-")}
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                ${
+                  !s.active
+                    ? `<button type="button" onclick="activateSession('${escapeHtml(s.id)}')" class="px-3 py-1.5 rounded-lg bg-[#29489e] hover:bg-[#1e3a8a] text-white text-xs font-bold cursor-pointer">Activate</button>`
+                    : ""
+                }
+                <button type="button" onclick="deleteSession('${escapeHtml(s.id)}')" class="px-3 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-xs font-bold cursor-pointer">Delete</button>
+              </div>
+            </div>
+          `
+        )
+        .join("");
+    }
+
+    function activateSession(sessionId) {
+      state.sessions = state.sessions.map((s) => ({
+        ...s,
+        active: String(s.id) === String(sessionId)
+      }));
+      const active = getActiveSession();
+      if (active?.bgImage) {
+        saveSessionBgToMap(active.id, active.presenterName, active.bgImage);
+      }
+      saveCacheToStorage();
+      renderSessionsList();
+      syncActiveSessionToFeedbackForm();
+      postToGoogleSheet({ action: "syncSessions", sessions: state.sessions });
+      showAlert("ok", "Active session updated.");
+    }
+    window.activateSession = activateSession;
+
+    function deleteSession(sessionId) {
+      state.sessions = state.sessions.filter((s) => String(s.id) !== String(sessionId));
+      saveCacheToStorage();
+      renderSessionsList();
+      syncActiveSessionToFeedbackForm();
+      postToGoogleSheet({ action: "syncSessions", sessions: state.sessions });
+      showAlert("ok", "Session deleted.");
+    }
+    window.deleteSession = deleteSession;
+
+    function handleFeedbackFormSubmit(event) {
+      event.preventDefault();
+      const active = getActiveSession();
+      const guardMsg = document.getElementById("submitGuardMessage");
+
+      if (!active) {
+        if (guardMsg) {
+          guardMsg.textContent = "No active session is set by Admin yet.";
+          guardMsg.classList.remove("hidden");
+        }
+        return;
+      }
+
+      const submittedBy = (document.getElementById("submittedBy")?.value || "").trim();
+      const reviewerGmail = (document.getElementById("reviewerGmail")?.value || "").trim().toLowerCase();
+      const comments = (document.getElementById("comments")?.value || "").trim() || "-";
+
+      if (!submittedBy || !reviewerGmail) {
+        showAlert("warn", "Please enter your name and Gmail address.");
+        return;
+      }
+
+      const missingQ = RATING_QUESTIONS.find((q) => !(Number(state.ratings[q.key] || 0) >= 1));
+      if (missingQ) {
+        showAlert("warn", `Please rate "${missingQ.label}" from 1 to 5.`);
+        return;
+      }
+
+      const savedPwds = getSavedReviewerPasswords();
+      const matchedRow = (state.feedbacks || [])
+        .map((r, i) => normalizeFeedbackRow(r, i))
+        .find((r) => String(r.ReviewerGmail || "").trim().toLowerCase() === reviewerGmail);
+      const existingPwd = Object.prototype.hasOwnProperty.call(savedPwds, reviewerGmail)
+        ? savedPwds[reviewerGmail]
+        : String(matchedRow?.ReviewerPassword || "").trim();
+
+      if (existingPwd && (!state.otpState.reviewer.verified || state.otpState.reviewer.email !== reviewerGmail)) {
+        openReviewerPasswordStep();
+        showAlert("warn", "This Gmail is already registered. Please enter your password and click Confirm.");
+        return;
+      }
+
+      const currentPwd = existingPwd || "";
+      saveReviewerProfile(submittedBy, reviewerGmail, currentPwd);
+
+      const q1 = Number(state.ratings.q1 || 0);
+      const q2 = Number(state.ratings.q2 || 0);
+      const q3 = Number(state.ratings.q3 || 0);
+      const q4 = Number(state.ratings.q4 || 0);
+      const q5 = Number(state.ratings.q5 || 0);
+      const overallScore = Number(((q1 + q2 + q3 + q4 + q5) / 5).toFixed(2));
+
+      const now = new Date();
+      const entry = normalizeFeedbackRow({
+        ID: `FB-${Date.now()}`,
+        SubmittedAt: now.toLocaleDateString("en-GB"),
+        Month: deriveMonthString(""),
+        SubmittedBy: submittedBy,
+        ReviewerGmail: reviewerGmail,
+        ReviewerPassword: currentPwd,
+        ReviewerClass: active.presenterClass || "-",
+        PresenterName: active.presenterName || "-",
+        Subject: active.subject || "-",
+        Timing: active.timing || "-",
+        Q1: q1,
+        Q2: q2,
+        Q3: q3,
+        Q4: q4,
+        Q5: q5,
+        OverallScore: overallScore,
+        Comments: comments
+      });
+
+      state.feedbacks.unshift(entry);
+      saveCacheToStorage();
+
+      postToGoogleSheet({
+        action: "addFeedback",
+        payload: {
+          id: entry.ID,
+          submittedAt: entry.SubmittedAt,
+          month: entry.Month,
+          submittedBy: entry.SubmittedBy,
+          reviewerGmail: entry.ReviewerGmail,
+          reviewerPassword: entry.ReviewerPassword,
+          reviewerClass: entry.ReviewerClass,
+          presenterName: entry.PresenterName,
+          subject: entry.Subject,
+          timing: entry.Timing,
+          q1,
+          q2,
+          q3,
+          q4,
+          q5,
+          overallScore,
+          comments
+        }
+      });
+
+      const receiptBox = document.getElementById("receiptBox");
+      if (receiptBox) {
+        const qLines = RATING_QUESTIONS.map((q, idx) => {
+          const val = Number(state.ratings[q.key] || entry[`Q${idx + 1}`] || 0);
+          return `<div class="flex justify-between gap-2 py-0.5 border-b border-emerald-200/70"><span>${escapeHtml(q.label)}</span><strong>${val} / 5 (${escapeHtml(SCALE_LABELS[val] || "")})</strong></div>`;
+        }).join("");
+        receiptBox.innerHTML = `
+          <div class="flex items-start justify-between gap-2 pb-2 mb-2 border-b border-emerald-300">
+            <div>
+              <span class="inline-block px-2 py-0.5 rounded-full bg-emerald-700 text-white text-[10px] font-extrabold">SUBMISSION RECEIPT</span>
+              <div class="font-extrabold text-sm sm:text-base text-emerald-950 mt-1">Receipt #${escapeHtml(entry.ID)}</div>
+              <div class="text-xs text-emerald-900 mt-0.5">
+                Reviewer: <strong>${escapeHtml(entry.SubmittedBy)}</strong> (${escapeHtml(entry.ReviewerClass)}) &bull; Presenter: <strong>${escapeHtml(entry.PresenterName)}</strong>
+              </div>
+            </div>
+            <button type="button" onclick="document.getElementById('receiptBox')?.classList.add('hidden')" class="px-2.5 py-1 rounded-lg bg-white hover:bg-emerald-100 text-emerald-900 border border-emerald-300 text-xs font-bold cursor-pointer">Close</button>
+          </div>
+          <div class="bg-white/90 rounded-xl p-3 border border-emerald-200 text-xs space-y-1">
+            <div class="text-[11px] text-[#5c6a82] mb-1">Subject: <strong class="text-[#162033]">${escapeHtml(entry.Subject)}</strong> &bull; Timing: <strong class="text-[#162033]">${escapeHtml(entry.Timing)}</strong></div>
+            ${qLines}
+            <div class="flex justify-between gap-2 pt-1.5 text-sm font-extrabold text-emerald-800">
+              <span>Overall Score</span>
+              <span>${overallScore.toFixed(2)} / 5.00</span>
+            </div>
+            <div class="pt-1 text-[#162033]"><strong>Comments:</strong> ${escapeHtml(entry.Comments)}</div>
+          </div>
+        `;
+        receiptBox.classList.remove("hidden");
+      }
+
+      document.getElementById("submittedBy").value = "";
+      document.getElementById("reviewerGmail").value = "";
+      document.getElementById("comments").value = "";
+      document.getElementById("reviewerNewPwd").value = "";
+      document.getElementById("reviewerConfirmPwd").value = "";
+      document.getElementById("reviewerExistingPwd").value = "";
+      resetReviewerPwdUI();
+
+      state.ratings = { q1: 0, q2: 0, q3: 0, q4: 0, q5: 0 };
+      renderRatingQuestions();
+
+      if (state.isAdminLoggedIn) {
+        const badge = document.getElementById("totalCountBadge");
+        if (badge) badge.textContent = String(state.feedbacks.length);
+        renderResults();
+      }
+      showAlert("ok", "Feedback submitted and saved.");
+    }
+
+    function renderAdminPwdRequests() {
+      const listEl = document.getElementById("adminPwdRequestsList");
+      if (!listEl) return;
+
+      const requests = getReviewerPwdRequests();
+      if (!requests.length) {
+        listEl.innerHTML = `<p class="text-slate-500 m-0">No password recovery requests.</p>`;
+        return;
+      }
+
+      const saved = getSavedReviewerPasswords();
+      listEl.innerHTML = requests
+        .map((req, idx) => {
+          const emailKey = String(req.email || "").trim().toLowerCase();
+          const currentPwd = saved[emailKey] || "-";
+          return `
+            <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl bg-white border border-amber-200">
+              <div>
+                <div class="font-bold text-[#162033]">
+                  ${escapeHtml(req.reviewerName || "Reviewer")} — <span class="text-[#29489e]">${escapeHtml(req.email || "-")}</span>
+                </div>
+                <div class="text-[11px] text-slate-600">
+                  Current Password: <span class="font-mono font-bold text-emerald-700">${escapeHtml(currentPwd)}</span> &bull; Status: <span class="font-semibold text-amber-800">${escapeHtml(req.status || "Pending")}</span>
+                </div>
+              </div>
+              <div class="flex gap-1.5">
+                <button type="button" onclick="resetReviewerPasswordForRequest('${escapeHtml(emailKey)}', ${idx})" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold cursor-pointer">Allow Reset</button>
+                <button type="button" onclick="dismissPwdRequest(${idx})" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold cursor-pointer">Dismiss</button>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+    window.renderAdminPwdRequests = renderAdminPwdRequests;
+
+    function dismissPwdRequest(idx) {
+      const requests = getReviewerPwdRequests();
+      requests.splice(idx, 1);
+      localStorage.setItem(REVIEWER_PWD_REQUESTS_KEY, JSON.stringify(requests));
+      renderAdminPwdRequests();
+    }
+    window.dismissPwdRequest = dismissPwdRequest;
+
+    function resetReviewerPasswordForRequest(email, idx) {
+      const key = String(email || "").trim().toLowerCase();
+      if (key) {
+        const saved = getSavedReviewerPasswords();
+        delete saved[key];
+        localStorage.setItem(REVIEWER_PWD_KEY, JSON.stringify(saved));
+      }
+      dismissPwdRequest(idx);
+      renderResults();
+      showAlert("ok", `Password cleared for ${key}.`);
+    }
+    window.resetReviewerPasswordForRequest = resetReviewerPasswordForRequest;
+
+    function clearHandledPwdRequests() {
+      localStorage.setItem(REVIEWER_PWD_REQUESTS_KEY, JSON.stringify([]));
+      renderAdminPwdRequests();
+    }
+    window.clearHandledPwdRequests = clearHandledPwdRequests;
+
     function getPresenterStatsObject(presenterName) {
-      const key = String(presenterName || "").trim().toLowerCase();
+      const target = String(presenterName || "").trim().toLowerCase();
       const rows = state.feedbacks
         .map((r, i) => normalizeFeedbackRow(r, i))
-        .filter((r) => String(r.PresenterName || "").trim().toLowerCase() === key);
-
+        .filter((r) => String(r.PresenterName || "").trim().toLowerCase() === target);
       if (!rows.length) return null;
+
       const n = rows.length;
-      const avg = (k) => rows.reduce((a, r) => a + Number(r[k] || 0), 0) / n;
-      const avgQ1 = avg("Q1");
-      const avgQ2 = avg("Q2");
-      const avgQ3 = avg("Q3");
-      const avgQ4 = avg("Q4");
-      const avgQ5 = avg("Q5");
+      const avgQ1 = rows.reduce((a, r) => a + r.Q1, 0) / n;
+      const avgQ2 = rows.reduce((a, r) => a + r.Q2, 0) / n;
+      const avgQ3 = rows.reduce((a, r) => a + r.Q3, 0) / n;
+      const avgQ4 = rows.reduce((a, r) => a + r.Q4, 0) / n;
+      const avgQ5 = rows.reduce((a, r) => a + r.Q5, 0) / n;
       const overall = (avgQ1 + avgQ2 + avgQ3 + avgQ4 + avgQ5) / 5;
-      const subjects = [...new Set(rows.map((r) => r.Subject).filter((s) => s && s !== "-"))].join(", ") || "General Session";
 
       return {
         presenterName: rows[0].PresenterName,
-        subjects,
         reviewCount: n,
         overall,
         metrics: [
           { label: "Q1 Confidence", val: avgQ1, color: "#29489e" },
           { label: "Q2 Communication", val: avgQ2, color: "#0284c7" },
-          { label: "Q3 Presentation", val: avgQ3, color: "#7c3aed" },
-          { label: "Q4 Clarity", val: avgQ4, color: "#059669" },
+          { label: "Q3 Presentation", val: avgQ3, color: "#059669" },
+          { label: "Q4 Clarity", val: avgQ4, color: "#7c3aed" },
           { label: "Q5 Engagement", val: avgQ5, color: "#d97706" }
         ]
       };
@@ -1972,43 +2390,31 @@
 
     function openPresenterStatsModal(presenterName) {
       const stats = getPresenterStatsObject(presenterName);
-      if (!stats) {
-        showAlert("warn", "No stats available for this presenter yet.");
-        return;
-      }
       const modal = document.getElementById("presenterStatsModal");
-      const nameEl = document.getElementById("statsModalPresenterName");
-      const subEl = document.getElementById("statsModalSubtitle");
-      const bodyEl = document.getElementById("statsModalGraphBody");
-      const dlBtn = document.getElementById("statsModalDownloadBtn");
+      if (!stats || !modal) return;
 
-      if (nameEl) nameEl.textContent = stats.presenterName;
-      if (subEl) subEl.textContent = `${stats.subjects} • ${stats.reviewCount} Review(s) • Overall: ${stats.overall.toFixed(2)} / 5.00`;
-
-      if (bodyEl) {
-        bodyEl.innerHTML = stats.metrics
-          .map((m) => {
-            const pct = Math.max(0, Math.min(100, (m.val / 5) * 100));
-            return `
-              <div class="space-y-1">
-                <div class="flex items-center justify-between text-xs font-bold">
-                  <span class="text-[#162033]">${escapeHtml(m.label)}</span>
-                  <span style="color: ${m.color};">${m.val.toFixed(2)} / 5.00</span>
-                </div>
-                <div class="w-full h-3.5 rounded-full bg-slate-100 overflow-hidden">
-                  <div class="h-full rounded-full transition-all duration-300" style="width: ${pct}%; background: ${m.color};"></div>
-                </div>
+      document.getElementById("statsModalPresenterName").textContent = stats.presenterName;
+      document.getElementById("statsModalSubtitle").textContent = `${stats.reviewCount} Review(s) • Overall ${stats.overall.toFixed(2)} / 5.00`;
+      document.getElementById("statsModalGraphBody").innerHTML = stats.metrics
+        .map((m) => {
+          const pct = Math.max(0, Math.min(100, (m.val / 5) * 100));
+          return `
+            <div class="space-y-1">
+              <div class="flex justify-between text-xs font-bold">
+                <span>${escapeHtml(m.label)}</span>
+                <span style="color:${m.color}">${m.val.toFixed(2)} / 5.00</span>
               </div>
-            `;
-          })
-          .join("");
-      }
+              <div class="w-full h-3 rounded-full bg-slate-100 overflow-hidden">
+                <div class="h-full rounded-full" style="width:${pct}%;background:${m.color}"></div>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
 
-      if (dlBtn) {
-        dlBtn.onclick = () => downloadPresenterStat(stats.presenterName);
-      }
-
-      modal?.classList.remove("hidden");
+      const dlBtn = document.getElementById("statsModalDownloadBtn");
+      if (dlBtn) dlBtn.onclick = () => downloadPresenterStat(stats.presenterName);
+      modal.classList.remove("hidden");
     }
     window.openPresenterStatsModal = openPresenterStatsModal;
 
@@ -2017,183 +2423,245 @@
     }
     window.closePresenterStatsModal = closePresenterStatsModal;
 
-    function downloadPresenterStat(presenterName) {
-      const stats = getPresenterStatsObject(presenterName);
-      if (!stats) {
-        showAlert("warn", "No stats available to download.");
+    function sendGmailOtp(role) {
+      const targetRole = role === "presenter" ? "presenter" : "reviewer";
+      const emailInputId = targetRole === "presenter" ? "presenterLookupEmail" : "reviewerGmail";
+      const otpRowId = targetRole === "presenter" ? "presenterOtpRow" : "reviewerOtpRow";
+      const statusId = targetRole === "presenter" ? "presenterOtpStatus" : "reviewerOtpStatus";
+      const wrongEmailId = targetRole === "presenter" ? "presenterWrongEmailMsg" : "";
+
+      const email = String(document.getElementById(emailInputId)?.value || "").trim().toLowerCase();
+      const statusEl = document.getElementById(statusId);
+      const wrongEmailEl = wrongEmailId ? document.getElementById(wrongEmailId) : null;
+      const otpRowEl = document.getElementById(otpRowId);
+
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        if (wrongEmailEl) {
+          wrongEmailEl.textContent = "wrong email or name";
+          wrongEmailEl.classList.remove("hidden");
+        }
+        if (statusEl) {
+          statusEl.textContent = "wrong email or name";
+          statusEl.className = "text-[11px] font-bold mt-1 text-red-600";
+          statusEl.classList.remove("hidden");
+        }
         return;
       }
 
+      if (targetRole === "presenter") {
+        const nameQuery = String(document.getElementById("presenterLookupInput")?.value || "").trim().toLowerCase();
+        const matchedSession = (state.sessions || []).find(
+          (s) => String(s.presenterName || "").trim().toLowerCase() === nameQuery
+        );
+        const matchedFeedback = (state.feedbacks || [])
+          .map((r, i) => normalizeFeedbackRow(r, i))
+          .find((r) => String(r.PresenterName || "").trim().toLowerCase() === nameQuery);
+
+        const expectedEmail = String(
+          matchedSession?.presenterGmail ||
+          matchedSession?.gmail ||
+          matchedFeedback?.ReviewerGmail ||
+          ""
+        ).trim().toLowerCase();
+
+        if (!nameQuery || !matchedSession || !expectedEmail || expectedEmail !== email) {
+          state.otpState.presenter = { email: "", code: "", verified: false };
+          if (otpRowEl) otpRowEl.classList.add("hidden");
+          if (wrongEmailEl) {
+            wrongEmailEl.textContent = "wrong email or name";
+            wrongEmailEl.classList.remove("hidden");
+          }
+          if (statusEl) {
+            statusEl.textContent = "wrong email or name";
+            statusEl.className = "text-[11px] font-bold mt-1 text-red-600";
+            statusEl.classList.remove("hidden");
+          }
+          return;
+        }
+      }
+
+      if (wrongEmailEl) wrongEmailEl.classList.add("hidden");
+      const code = String(Math.floor(100000 + Math.random() * 900000));
+      state.otpState[targetRole] = { email, code, verified: false };
+
+      if (otpRowEl) otpRowEl.classList.remove("hidden");
+      if (statusEl) {
+        statusEl.textContent = `OTP sent to ${email}. Enter it below to verify.`;
+        statusEl.className = "text-[11px] font-bold mt-1 text-[#29489e]";
+        statusEl.classList.remove("hidden");
+      }
+
+      if (WEB_APP_URL) {
+        const sep = WEB_APP_URL.includes("?") ? "&" : "?";
+        fetch(`${WEB_APP_URL}${sep}action=sendOtp&email=${encodeURIComponent(email)}&otp=${encodeURIComponent(code)}&_t=${Date.now()}`, {
+          method: "GET",
+          mode: "no-cors",
+          redirect: "follow",
+          credentials: "omit"
+        }).catch(() => {});
+      }
+    }
+    window.sendGmailOtp = sendGmailOtp;
+
+    function verifyGmailOtp(role) {
+      const targetRole = role === "presenter" ? "presenter" : "reviewer";
+      const emailInputId = targetRole === "presenter" ? "presenterLookupEmail" : "reviewerGmail";
+      const otpInputId = targetRole === "presenter" ? "presenterOtpInput" : "reviewerOtpInput";
+      const statusId = targetRole === "presenter" ? "presenterOtpStatus" : "reviewerOtpStatus";
+
+      const email = String(document.getElementById(emailInputId)?.value || "").trim().toLowerCase();
+      const enteredOtp = String(document.getElementById(otpInputId)?.value || "").trim();
+      const statusEl = document.getElementById(statusId);
+      const current = state.otpState[targetRole] || { email: "", code: "", verified: false };
+
+      if (!current.code || current.email !== email) {
+        if (statusEl) {
+          statusEl.textContent = "Please click Send OTP first.";
+          statusEl.className = "text-[11px] font-bold mt-1 text-red-600";
+          statusEl.classList.remove("hidden");
+        }
+        return;
+      }
+
+      if (enteredOtp !== current.code) {
+        if (statusEl) {
+          statusEl.textContent = "Invalid OTP. Please try again.";
+          statusEl.className = "text-[11px] font-bold mt-1 text-red-600";
+          statusEl.classList.remove("hidden");
+        }
+        return;
+      }
+
+      state.otpState[targetRole] = { email, code: current.code, verified: true };
+      if (statusEl) {
+        statusEl.textContent = `Verified: ${email}`;
+        statusEl.className = "text-[11px] font-bold mt-1 text-emerald-700";
+        statusEl.classList.remove("hidden");
+      }
+    }
+    window.verifyGmailOtp = verifyGmailOtp;
+
+    function downloadPresenterStat(presenterName) {
+      const stats = getPresenterStatsObject(presenterName);
+      if (!stats) return;
+
       const canvas = document.createElement("canvas");
-      canvas.width = 900;
-      canvas.height = 540;
+      canvas.width = 720;
+      canvas.height = 420;
       const ctx = canvas.getContext("2d");
 
-      ctx.fillStyle = "#f4f6fb";
+      ctx.fillStyle = "#f8faff";
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      ctx.fillStyle = "#ffffff";
-      ctx.fillRect(36, 36, 828, 468);
-      ctx.strokeStyle = "#dbe2ee";
-      ctx.lineWidth = 2;
-      ctx.strokeRect(36, 36, 828, 468);
-
       ctx.fillStyle = "#1e3a8a";
-      ctx.fillRect(36, 36, 828, 108);
-
+      ctx.fillRect(0, 0, canvas.width, 90);
       ctx.fillStyle = "#ffffff";
-      ctx.font = "bold 30px Inter, Arial, sans-serif";
-      ctx.fillText(stats.presenterName, 68, 86);
+      ctx.font = "bold 26px Inter, sans-serif";
+      ctx.fillText(stats.presenterName, 32, 46);
+      ctx.font = "14px Inter, sans-serif";
+      ctx.fillText(`Reviews: ${stats.reviewCount}  |  Overall: ${stats.overall.toFixed(2)} / 5.00`, 32, 72);
 
-      ctx.fillStyle = "#dbeafe";
-      ctx.font = "16px Inter, Arial, sans-serif";
-      ctx.fillText(`${stats.subjects}  •  ${stats.reviewCount} Review(s)  •  Overall: ${stats.overall.toFixed(2)} / 5.00`, 68, 118);
-
-      ctx.fillStyle = "#162033";
-      ctx.font = "bold 18px Inter, Arial, sans-serif";
-      ctx.fillText("Performance Breakdown (Out of 5.00)", 68, 188);
-
-      let y = 232;
-      stats.metrics.forEach((m) => {
+      stats.metrics.forEach((m, i) => {
+        const y = 130 + i * 52;
         ctx.fillStyle = "#162033";
-        ctx.font = "bold 16px Inter, Arial, sans-serif";
-        ctx.fillText(m.label, 68, y);
-
-        ctx.fillStyle = m.color;
-        ctx.textAlign = "right";
-        ctx.fillText(`${m.val.toFixed(2)} / 5.00`, 832, y);
-        ctx.textAlign = "left";
+        ctx.font = "bold 14px Inter, sans-serif";
+        ctx.fillText(m.label, 32, y + 18);
 
         ctx.fillStyle = "#e2e8f0";
-        ctx.fillRect(68, y + 10, 764, 18);
+        ctx.fillRect(220, y, 360, 24);
 
         ctx.fillStyle = m.color;
-        const barW = Math.max(0, Math.min(764, (m.val / 5) * 764));
-        ctx.fillRect(68, y + 10, barW, 18);
+        ctx.fillRect(220, y, (m.val / 5) * 360, 24);
 
-        y += 56;
+        ctx.fillStyle = "#162033";
+        ctx.fillText(`${m.val.toFixed(2)}`, 595, y + 18);
       });
 
-      const safeName = String(stats.presenterName || "presenter")
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, "-");
-      const link = document.createElement("a");
-      link.download = `${safeName}-performance-stat.png`;
-      link.href = canvas.toDataURL("image/png");
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      showAlert("ok", `Downloaded performance stat for ${stats.presenterName}.`);
+      const a = document.createElement("a");
+      a.href = canvas.toDataURL("image/png");
+      a.download = `${stats.presenterName.replace(/\s+/g, "-").toLowerCase()}-stats.png`;
+      a.rel = "noopener";
+      a.style.display = "none";
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => {
+        if (a.parentNode) a.parentNode.removeChild(a);
+      }, 250);
     }
     window.downloadPresenterStat = downloadPresenterStat;
 
     function renderResults() {
-      const tbody = document.getElementById("resultsTableBody");
+      const normalized = state.feedbacks.map((r, i) => normalizeFeedbackRow(r, i));
+
       const monthSel = document.getElementById("filterMonth");
-      const presSel = document.getElementById("filterPresenter");
-      const revSel = document.getElementById("filterReviewer");
-      const pillsBox = document.getElementById("monthQuickPills");
-      const searchQ = (document.getElementById("searchBox")?.value || "").trim().toLowerCase();
+      const presenterSel = document.getElementById("filterPresenter");
+      const reviewerSel = document.getElementById("filterReviewer");
 
-      const allRows = state.feedbacks.map((r, i) => normalizeFeedbackRow(r, i));
-
-      const months = [...new Set(allRows.map((r) => r.Month).filter(Boolean))];
-      const presenters = [...new Set(allRows.map((r) => r.PresenterName).filter(Boolean))];
-      const reviewers = [...new Set(allRows.map((r) => r.SubmittedBy).filter(Boolean))];
-
-      const curMonth = monthSel?.value || "ALL";
-      const curPres = presSel?.value || "ALL";
-      const curRev = revSel?.value || "ALL";
+      const months = Array.from(new Set(normalized.map((r) => r.Month).filter(Boolean)));
+      const presenters = Array.from(new Set(normalized.map((r) => r.PresenterName).filter(Boolean)));
+      const reviewers = Array.from(new Set(normalized.map((r) => r.SubmittedBy).filter(Boolean)));
 
       if (monthSel) {
-        monthSel.innerHTML =
-          `<option value="ALL">All Months (${allRows.length})</option>` +
-          months.map((m) => `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`).join("");
-        monthSel.value = months.includes(curMonth) ? curMonth : "ALL";
+        const cur = monthSel.value || "ALL";
+        monthSel.innerHTML = `<option value="ALL">All Months</option>` + months.map((m) => `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`).join("");
+        monthSel.value = months.includes(cur) ? cur : "ALL";
       }
-      if (presSel) {
-        presSel.innerHTML =
-          `<option value="ALL">All Presenters</option>` +
-          presenters.map((p) => `<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`).join("");
-        presSel.value = presenters.includes(curPres) ? curPres : "ALL";
+      if (presenterSel) {
+        const cur = presenterSel.value || "ALL";
+        presenterSel.innerHTML = `<option value="ALL">All Presenters</option>` + presenters.map((p) => `<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`).join("");
+        presenterSel.value = presenters.includes(cur) ? cur : "ALL";
       }
-      if (revSel) {
-        revSel.innerHTML =
-          `<option value="ALL">All Reviewers</option>` +
-          reviewers.map((rv) => `<option value="${escapeHtml(rv)}">${escapeHtml(rv)}</option>`).join("");
-        revSel.value = reviewers.includes(curRev) ? curRev : "ALL";
-      }
-
-      if (pillsBox) {
-        pillsBox.innerHTML =
-          `<button type="button" onclick="quickFilterMonth('ALL')" class="px-3 py-1 rounded-full text-xs font-bold border cursor-pointer ${
-            (monthSel?.value || "ALL") === "ALL"
-              ? "bg-[#29489e] text-white border-[#29489e]"
-              : "bg-white text-[#5c6a82] border-[#dbe2ee]"
-          }">All Months (${allRows.length})</button>` +
-          months
-            .map((m) => {
-              const cnt = allRows.filter((r) => r.Month === m).length;
-              const active = (monthSel?.value || "ALL") === m;
-              return `<button type="button" onclick="quickFilterMonth('${escapeHtml(m)}')" class="px-3 py-1 rounded-full text-xs font-bold border cursor-pointer ${
-                active
-                  ? "bg-[#29489e] text-white border-[#29489e]"
-                  : "bg-white text-[#5c6a82] border-[#dbe2ee]"
-              }">${escapeHtml(m)} (${cnt})</button>`;
-            })
-            .join("");
+      if (reviewerSel) {
+        const cur = reviewerSel.value || "ALL";
+        reviewerSel.innerHTML = `<option value="ALL">All Reviewers</option>` + reviewers.map((rv) => `<option value="${escapeHtml(rv)}">${escapeHtml(rv)}</option>`).join("");
+        reviewerSel.value = reviewers.includes(cur) ? cur : "ALL";
       }
 
       const fMonth = monthSel?.value || "ALL";
-      const fPres = presSel?.value || "ALL";
-      const fRev = revSel?.value || "ALL";
+      const fPresenter = presenterSel?.value || "ALL";
+      const fReviewer = reviewerSel?.value || "ALL";
+      const searchQ = (document.getElementById("searchBox")?.value || "").trim().toLowerCase();
 
-      const filtered = allRows.filter((r) => {
+      const filtered = normalized.filter((r) => {
         if (fMonth !== "ALL" && r.Month !== fMonth) return false;
-        if (fPres !== "ALL" && r.PresenterName !== fPres) return false;
-        if (fRev !== "ALL" && r.SubmittedBy !== fRev) return false;
+        if (fPresenter !== "ALL" && r.PresenterName !== fPresenter) return false;
+        if (fReviewer !== "ALL" && r.SubmittedBy !== fReviewer) return false;
         if (searchQ) {
-          const hay = [r.ID, r.SubmittedAt, r.Month, r.SubmittedBy, r.ReviewerClass, r.PresenterName, r.Subject, r.Timing, r.Comments]
-            .join(" ")
-            .toLowerCase();
+          const hay = `${r.SubmittedBy} ${r.ReviewerClass} ${r.PresenterName} ${r.Subject} ${r.Comments}`.toLowerCase();
           if (!hay.includes(searchQ)) return false;
         }
         return true;
       });
 
-      const statTotal = document.getElementById("statTotal");
-      const statAvg = document.getElementById("statAvg");
-      const statRev = document.getElementById("statReviewers");
-      const statTop = document.getElementById("statTopPresenter");
+      const rankedPresenters = computePresenterLeaderboard(normalized);
+      const totalEl = document.getElementById("statTotal");
+      const avgEl = document.getElementById("statAvg");
+      const revEl = document.getElementById("statReviewers");
+      const topEl = document.getElementById("statTopPresenter");
 
-      if (statTotal) statTotal.textContent = String(filtered.length);
-      if (statAvg) {
-        const avg = filtered.length
-          ? filtered.reduce((acc, r) => acc + Number(r.OverallScore || 0), 0) / filtered.length
+      if (totalEl) totalEl.textContent = String(normalized.length);
+      if (avgEl) {
+        const avg = normalized.length
+          ? normalized.reduce((acc, r) => acc + Number(r.OverallScore || 0), 0) / normalized.length
           : 0;
-        statAvg.textContent = avg.toFixed(2);
+        avgEl.textContent = avg.toFixed(2);
       }
-      if (statRev) {
-        statRev.textContent = String(new Set(filtered.map((r) => r.SubmittedBy)).size);
-      }
+      if (revEl) revEl.textContent = String(reviewers.length);
+      if (topEl) topEl.textContent = rankedPresenters[0] ? rankedPresenters[0].presenterName : "—";
 
-      const rankedPresenters = computePresenterLeaderboard(filtered);
-
-      if (statTop) {
-        if (!rankedPresenters.length) {
-          statTop.innerHTML = "&mdash;";
-        } else {
-          const topPerformers = rankedPresenters.filter((p) => p.rank === 1);
-          if (topPerformers.length > 1) {
-            const names = topPerformers.map((p) => p.presenterName).join(" & ");
-            statTop.textContent = `#1 Joint Top: ${names} (${topPerformers[0].rawAvg.toFixed(2)})`;
-          } else {
-            const top = topPerformers[0];
-            statTop.textContent = `#1 ${top.presenterName} (${top.rawAvg.toFixed(2)} | Index ${top.weightedIndex.toFixed(3)})`;
-          }
-        }
+      const pillsHost = document.getElementById("monthQuickPills");
+      if (pillsHost) {
+        pillsHost.innerHTML =
+          `<button type="button" onclick="quickFilterMonth('ALL')" class="px-3 py-1 rounded-full text-xs font-bold border ${fMonth === "ALL" ? "bg-[#29489e] text-white border-[#29489e]" : "bg-white text-[#5c6a82] border-[#dbe2ee]"} cursor-pointer">All</button>` +
+          months
+            .map(
+              (m) =>
+                `<button type="button" onclick="quickFilterMonth('${escapeHtml(m)}')" class="px-3 py-1 rounded-full text-xs font-bold border ${fMonth === m ? "bg-[#29489e] text-white border-[#29489e]" : "bg-white text-[#5c6a82] border-[#dbe2ee]"} cursor-pointer">${escapeHtml(m)}</button>`
+            )
+            .join("");
       }
 
+      const tbody = document.getElementById("resultsTableBody");
       renderPresenterLeaderboard(rankedPresenters);
 
       if (!tbody) return;
@@ -2315,9 +2783,7 @@
           }, 0) / n;
         const stdDev = Math.sqrt(meanSqDiff);
         const consistencyScore = Math.max(0, 1 - stdDev / 5);
-
         const volumeFactor = n / (n + 1);
-
         const weightedIndex =
           weightedSkill * 0.96 + consistencyScore * 0.025 * 5 + volumeFactor * 0.015 * 5;
 
@@ -2627,8 +3093,34 @@
         }
 
         if (Array.isArray(data.sessions)) {
+          const prevSessionsMap = new Map(
+            state.sessions.map((s) => [String(s.id || ""), s])
+          );
+          const bgMap = getSavedSessionBgMap();
           const prevActiveSig = JSON.stringify(getActiveSession() || {});
-          state.sessions = data.sessions;
+          state.sessions = data.sessions.map((s) => {
+            const localMatch = prevSessionsMap.get(String(s.id || ""));
+            const nameKey = String(s.presenterName || "").trim().toLowerCase();
+            const sheetBg = String(s.bgImage || "").trim();
+            const localBg = String(localMatch?.bgImage || "").trim();
+            const mem = window.__sessionBgMemory || { byId: {}, byName: {}, latest: "" };
+            const mappedBg = String(
+              mem.byId?.[String(s.id || "")] ||
+              mem.byName?.[nameKey] ||
+              bgMap[`id:${String(s.id || "")}`] ||
+              bgMap[`name:${nameKey}`] ||
+              ""
+            ).trim();
+            const finalBg = sheetBg || localBg || mappedBg || "";
+            if (finalBg) {
+              saveSessionBgToMap(s.id, s.presenterName, finalBg);
+            }
+            return {
+              ...s,
+              department: String(s.department || "").trim() || localMatch?.department || "",
+              bgImage: finalBg
+            };
+          });
           const nextActiveSig = JSON.stringify(getActiveSession() || {});
           if (prevActiveSig !== nextActiveSig) {
             syncActiveSessionToFeedbackForm();
@@ -2661,8 +3153,8 @@
         const active = b.getAttribute("data-tab") === targetId;
         b.setAttribute("aria-selected", active ? "true" : "false");
         b.className = active
-          ? "tab-btn px-4 py-2.5 rounded-xl text-sm font-bold border bg-[#29489e] text-white border-[#29489e] shadow-sm transition cursor-pointer"
-          : "tab-btn px-4 py-2.5 rounded-xl text-sm font-bold border bg-white text-[#5c6a82] border-[#dbe2ee] hover:bg-slate-50 transition cursor-pointer";
+          ? "tab-btn px-4 py-2.5 rounded-xl text-sm font-bold border bg-[#01124E] text-white border-[#01124E] shadow-sm transition cursor-pointer"
+          : "tab-btn px-4 py-2.5 rounded-xl text-sm font-bold border bg-white text-[#4b5675] border-[#c7d1e8] hover:bg-[#f2f5fc] transition cursor-pointer";
       });
       document.querySelectorAll(".tab-panel").forEach((panel) => {
         panel.classList.toggle("hidden", panel.id !== targetId);
@@ -2721,20 +3213,34 @@
       document.getElementById("presenterLookupForm")?.addEventListener("submit", (e) => {
         e.preventDefault();
         const nameQuery = (document.getElementById("presenterLookupInput")?.value || "").trim().toLowerCase();
-        const emailVal = (document.getElementById("presenterLookupEmail")?.value || "").trim();
+        const emailVal = (document.getElementById("presenterLookupEmail")?.value || "").trim().toLowerCase();
         const resultsBox = document.getElementById("presenterFeedbackResults");
+        const wrongEmailEl = document.getElementById("presenterWrongEmailMsg");
         if (!resultsBox) return;
 
-        if (!nameQuery || !emailVal) {
+        const matchedSession = (state.sessions || []).find(
+          (s) => String(s.presenterName || "").trim().toLowerCase() === nameQuery
+        );
+        const expectedEmail = String(
+          matchedSession?.presenterGmail || matchedSession?.gmail || ""
+        ).trim().toLowerCase();
+
+        if (!nameQuery || !emailVal || !matchedSession || !expectedEmail || expectedEmail !== emailVal) {
+          if (wrongEmailEl) {
+            wrongEmailEl.textContent = "wrong email or name";
+            wrongEmailEl.classList.remove("hidden");
+          }
           resultsBox.innerHTML = `
-            <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs font-semibold text-amber-800">
-              Please enter both Presenter Name and Email.
+            <div class="p-3 rounded-xl bg-red-50 border border-red-200 text-xs font-bold text-red-700">
+              wrong email or name
             </div>
           `;
           return;
         }
 
-        if (!state.otpState.presenter.verified || state.otpState.presenter.email !== emailVal.toLowerCase()) {
+        if (wrongEmailEl) wrongEmailEl.classList.add("hidden");
+
+        if (!state.otpState.presenter.verified || state.otpState.presenter.email !== emailVal) {
           resultsBox.innerHTML = `
             <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs font-semibold text-amber-800">
               Please verify your Presenter Gmail via OTP first.
@@ -2750,7 +3256,7 @@
         if (!matches.length) {
           resultsBox.innerHTML = `
             <div class="p-3 rounded-xl bg-slate-50 border border-[#dbe2ee] text-xs text-[#5c6a82]">
-              No feedback found for "${escapeHtml(nameQuery)}".
+              No feedback found for presenter "<strong>${escapeHtml(nameQuery)}</strong>".
             </div>
           `;
           return;
@@ -2759,11 +3265,11 @@
         const stats = getPresenterStatsObject(matches[0].PresenterName);
         const statsCardHtml = stats
           ? `
-            <div class="p-3.5 rounded-xl bg-indigo-50/60 border border-[#c7d2fe] space-y-2.5">
+            <div class="p-3.5 rounded-xl bg-indigo-50/70 border border-[#c7d2fe] space-y-2.5">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <div class="text-xs font-extrabold text-[#162033]">${escapeHtml(stats.presenterName)} — Performance Graph</div>
-                  <div class="text-[11px] text-[#5c6a82]">${stats.reviewCount} Review(s) • Overall: <strong class="text-emerald-700">${stats.overall.toFixed(2)} / 5.00</strong></div>
+                  <div class="text-[11px] text-[#5c6a82]">${stats.reviewCount} Review(s) &bull; Overall: <strong>${stats.overall.toFixed(2)} / 5.00</strong></div>
                 </div>
                 <button
                   type="button"
@@ -2806,7 +3312,7 @@
                     <span class="font-extrabold text-emerald-700">Overall: ${Number(m.OverallScore).toFixed(2)} / 5.00</span>
                   </div>
                   <div class="text-[#5c6a82]">
-                    Subject: <strong class="text-[#162033]">${escapeHtml(m.Subject)}</strong> &bull; Ratings: <strong>${m.Q1}, ${m.Q2}, ${m.Q3}, ${m.Q4}, ${m.Q5}</strong>
+                    Ratings: <strong>${m.Q1}, ${m.Q2}, ${m.Q3}, ${m.Q4}, ${m.Q5}</strong>
                   </div>
                   <div class="text-[#162033]">
                     <span class="font-bold">Feedback:</span> ${escapeHtml(m.Comments || "-")}
@@ -2844,29 +3350,37 @@
         const presenterName = (document.getElementById("sessionPresenter")?.value || "").trim();
         const presenterGmail = (document.getElementById("sessionPresenterGmail")?.value || "").trim().toLowerCase();
         const presenterClass = (document.getElementById("sessionClass")?.value || "").trim();
+        const department = (document.getElementById("sessionDepartment")?.value || "").trim();
         const subject = (document.getElementById("sessionSubject")?.value || "").trim();
         const sessionDate = document.getElementById("sessionDatePicker")?.value || "";
         const startTime = document.getElementById("sessionStartPicker")?.value || "";
         const endTime = document.getElementById("sessionEndPicker")?.value || "";
 
-        if (!presenterName || !presenterGmail || !presenterClass || !subject || !sessionDate || !startTime || !endTime) {
-          showAlert("warn", "Please fill Presenter Name, Presenter Gmail, Class, Subject, Date, Start Time, and End Time.");
+        if (!presenterName || !presenterGmail || !presenterClass || !department || !subject || !sessionDate || !startTime || !endTime) {
+          showAlert("warn", "Please fill Presenter Name, Presenter Gmail, Class, Department Name, Subject, Date, Start Time, and End Time.");
           return;
         }
 
         const timing = `${formatDateReadable(sessionDate)} (${formatTime12Hour(startTime)} - ${formatTime12Hour(endTime)})`;
+        const uploadedBg = state.pendingBgImage || "";
         const newSession = {
           id: `SES-${Date.now()}`,
           presenterName,
           presenterGmail,
           presenterClass,
+          department,
           subject,
           sessionDate,
           startTime,
           endTime,
           timing,
+          bgImage: uploadedBg,
           active: true
         };
+
+        if (uploadedBg) {
+          saveSessionBgToMap(newSession.id, presenterName, uploadedBg);
+        }
 
         state.sessions = [newSession, ...state.sessions.map((s) => ({ ...s, active: false }))];
         saveCacheToStorage();
@@ -2876,11 +3390,13 @@
         document.getElementById("sessionPresenter").value = "";
         document.getElementById("sessionPresenterGmail").value = "";
         document.getElementById("sessionClass").value = "";
+        document.getElementById("sessionDepartment").value = "";
         document.getElementById("sessionSubject").value = "";
+        clearSessionBgUpload();
 
         postToGoogleSheet({ action: "syncSessions", sessions: state.sessions });
         setTimeout(() => syncFromGoogleSheet(false), 1200);
-        showAlert("ok", `Presenter changed to ${presenterName} — syncing to other phones.`);
+        showAlert("ok", `Presenter changed to ${presenterName} (${department}) — syncing to other phones.`);
       });
 
       ["filterMonth", "filterPresenter", "filterReviewer"].forEach((id) => {
